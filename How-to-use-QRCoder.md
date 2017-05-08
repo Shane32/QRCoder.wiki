@@ -65,10 +65,10 @@ That is everything you have to know, when creating simple QR Codes. If you want 
 Now, since you know the basic usage, let's have a look at the advanced "skills" of the QRCoder library. For further reading we divide these into two categories:
 
 ### Graphics related articles
-- Advanced usage: Different output formats / the renderers
-- Advanced usage: How to write your own QR Code renderer
+- [Advanced usage: Different output formats / the renderers](Advanced-usage---QR-Code-renderers)
+- Advanced usage: How to write your own QR Code renderer (*coming soon*)
 
 ### Content (payload) related articles
-- Advanced usage: The PayloadGenerator-class
+- Advanced usage: The PayloadGenerator-class (*coming soon*)
 
 Choose one of the links above to become a QRCoder expert! And don't forget - we appreciate your feedback.
