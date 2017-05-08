@@ -30,12 +30,95 @@ Before we have a look at each of the renderers, let's have a quick look onto the
 |SvgQRCode|In full .NET Framework environments|String (QR Coded as SVG vector graphic)|
 |UnityQRCode|In full .NET Framework environments|Texture2D (UnityEngine.Texture2D)|
 
+
 ## QRCode-Renderer in detail
+**Classname/Classfile:** QRCode/QRCode.cs
+
+#### When to use?
+Use it if you want a pixel-based image (=Bitmap) and if you are working with .NET Framework. Use it if you want to show the QR Code in your app, save the QR Code as image file or deliver the QR Code as download.
+
+#### How to use it - simple way
+```
+QRCodeGenerator qrGenerator = new QRCodeGenerator();
+QRCodeData qrCodeData = qrGenerator.CreateQrCode("The text which should be encoded.", QRCodeGenerator.ECCLevel.Q);
+QRCode qrCode = new QRCode(qrCodeData);
+Bitmap qrCodeImage = qrCode.GetGraphic(20);
+```
+
+#### Parameter table
+(*coming soon*)
+
+#### Good to know
+(*coming soon*)
+
 
 ## Base64QRCode-Renderer in detail
+**Classname/Classfile:** Base64QRCode / Base64QRCode.cs
+
+#### When to use?
+(*coming soon*)
+
+#### How to use it - simple way
+```
+coming soon
+```
+
+#### Parameter table
+(*coming soon*)
+
+#### Good to know
+(*coming soon*)
+
 
 ## BitmapByteQRCode-Renderer in detail
+**Classname/Classfile:** BitmapByteQRCode / BitmapByteQRCode.cs
+
+#### When to use?
+(*coming soon*)
+
+#### How to use it - simple way
+```
+coming soon
+```
+
+#### Parameter table
+(*coming soon*)
+
+#### Good to know
+(*coming soon*)
+
 
 ## SvgQRCode-Renderer in detail
+**Classname/Classfile:** SvgQRCode / SvgQRCode.cs
+
+#### When to use?
+(*coming soon*)
+
+#### How to use it - simple way
+```
+coming soon
+```
+
+#### Parameter table
+(*coming soon*)
+
+#### Good to know
+(*coming soon*)
+
 
 ## UnityQRCode-Renderer in detail
+**Classname/Classfile:** UnityQRCode / UnityQRCode.cs
+
+#### When to use?
+(*coming soon*)
+
+#### How to use it - simple way
+```
+coming soon
+```
+
+#### Parameter table
+(*coming soon*)
+
+#### Good to know
+(*coming soon*)
