@@ -1,4 +1,4 @@
-![QRCoder Logo](images/Logo.png)
+![QRCoder Logo](/codebude/QRCoder/wiki/images/Logo.png "QRCoder Logo")
 
 1. [What is QRCoder?](#what-is-qrcoder)
 2. [What can and can't QRCoder do for you?](#what-can-and-cant-qrcoder-do-for-you)
