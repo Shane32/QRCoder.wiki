@@ -1,0 +1,41 @@
+1. [Introduction to the "QR Code Renderers"](#introduction-to-the-qr-code-renderers)
+2. [Overview of the different Renderers](#overview-of-the-different-renderers)
+3. [QRCode-Renderer in detail](#qrcode-renderer-in-detail)
+4. [Base64QRCode-Renderer in detail](#base64qrcode-renderer-in-detail)
+5. [BitmapByteQRCode-Renderer in detail](#bitmapByteqrcode-renderer-in-detail)
+6. [SvgQRCode-Renderer in detail](#svgqrcode-renderer-in-detail)
+7. [UnityQRCode-Renderer in detail](#unityqrcode-renderer-in-detail)
+
+
+
+## Introduction to the "QR Code Renderers"
+As explained in the [architectural overview](/home#how-does-qrcoders-architecture-look), the QRCoder separates data/information from output/representation. So in data/core layer you create the QR Code information:
+
+```
+CodeGenerator qrGenerator = new QRCodeGenerator();
+QRCodeData qrCodeData = qrGenerator.CreateQrCode("The payload aka the text which should be encoded.", QRCodeGenerator.ECCLevel.Q);
+```
+
+Now you have to bringn this information into a representation you like - or better said - you have to convert this information into the output format you like. Therefore you can use the so called "QR Code renderers". This are classes of the QRCoder which help you to represent that QrCodeData the way you prefer.
+
+Before we have a look at each of the renderers, let's have a quick look onto the following comparison table which shows the benefits of each of the renderer classes. 
+
+## Overview of the different Renderers
+
+| Name | Where to use? | Output Format |
+| --- | --- | --- |
+|QRCode|In full .NET Framework environments|Bitmap-object (System.Drawing.Bitmap)|
+|Base64QRCode|In full .NET Framework environments|String (QR Code encoded as Base64)|
+|BitmapByteQRCode|In .NET Standard / .NET Core environments|Byte-Array containing RAW-Bitmap|
+|SvgQRCode|In full .NET Framework environments|String (QR Coded as SVG vector graphic)|
+|UnityQRCode|In full .NET Framework environments|Texture2D (UnityEngine.Texture2D)|
+
+## QRCode-Renderer in detail
+
+## Base64QRCode-Renderer in detail
+
+## BitmapByteQRCode-Renderer in detail
+
+## SvgQRCode-Renderer in detail
+
+## UnityQRCode-Renderer in detail
