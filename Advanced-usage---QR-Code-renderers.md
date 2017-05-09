@@ -49,11 +49,13 @@ Bitmap qrCodeImage = qrCode.GetGraphic(20);
 There are four different overloads:
 
 **Overload 1** *(Return type: Bitmap)*
+
 |Parameter name|Type|Default|Description|
 |---|---|---|---|
 |pixelsPerModule|int||The pixel size each b/w module is drawn|
 
 **Overload 2** *(Return type: Bitmap)*
+
 |Parameter name|Type|Default|Description|
 |---|---|---|---|
 |pixelsPerModule|int||The pixel size each b/w module is drawn|
@@ -62,6 +64,7 @@ There are four different overloads:
 |drawQuietZones|bool|true|If true a white border is drawn around the whole QR Code|
 
 **Overload 3** *(Return type: Bitmap)*
+
 |Parameter name|Type|Default|Description|
 |---|---|---|---|
 |pixelsPerModule|int||The pixel size each b/w module is drawn|
@@ -70,6 +73,7 @@ There are four different overloads:
 |drawQuietZones|bool|true|If true a white border is drawn around the whole QR Code|
 
 **Overload 4** *(Return type: Bitmap)*
+
 |Parameter name|Type|Default|Description|
 |---|---|---|---|
 |pixelsPerModule|int||The pixel size each b/w module is drawn|
@@ -103,11 +107,13 @@ string qrCodeImageAsBase64 = qrCode.GetGraphic(20);
 There are four different overloads:
 
 **Overload 1** *(Return type: string)*
+
 |Parameter name|Type|Default|Description|
 |---|---|---|---|
 |pixelsPerModule|int||The pixel size each b/w module is drawn|
 
 **Overload 2** *(Return type: string)*
+
 |Parameter name|Type|Default|Description|
 |---|---|---|---|
 |pixelsPerModule|int||The pixel size each b/w module is drawn|
@@ -117,6 +123,7 @@ There are four different overloads:
 |imgType|Base64QRCode.ImageType|Base64QRCode.ImageType.Png|Sets the image format of the image which is encoded in the Base64 string|
 
 **Overload 3** *(Return type: string)*
+
 |Parameter name|Type|Default|Description|
 |---|---|---|---|
 |pixelsPerModule|int||The pixel size each b/w module is drawn|
@@ -126,6 +133,7 @@ There are four different overloads:
 |imgType|Base64QRCode.ImageType|Base64QRCode.ImageType.Png|Sets the image format of the image which is encoded in the Base64 string|
 
 **Overload 4** *(Return type: string)*
+
 |Parameter name|Type|Default|Description|
 |---|---|---|---|
 |pixelsPerModule|int||The pixel size each b/w module is drawn|
