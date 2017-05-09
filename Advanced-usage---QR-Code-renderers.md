@@ -16,7 +16,7 @@ CodeGenerator qrGenerator = new QRCodeGenerator();
 QRCodeData qrCodeData = qrGenerator.CreateQrCode("The payload aka the text which should be encoded.", QRCodeGenerator.ECCLevel.Q);
 ```
 
-Now you have to bringn this information into a representation you like - or better said - you have to convert this information into the output format you like. Therefore you can use the so called "QR Code renderers". This are classes of the QRCoder which help you to represent that QrCodeData the way you prefer.
+Now you have to bring this information into a representation you like - or better said - you have to convert this information into the output format you like. Therefore you can use the so called "QR Code renderers". This are classes of the QRCoder which help you to represent that QrCodeData the way you prefer. Each renderer-class has a function called "GetGraphic" which returns the graphical representation of the QR Code.
 
 Before we have a look at each of the renderers, let's have a quick look onto the following comparison table which shows the benefits of each of the renderer classes. 
 
@@ -46,28 +46,105 @@ Bitmap qrCodeImage = qrCode.GetGraphic(20);
 ```
 
 #### Parameter table
-(*coming soon*)
+There are four different overloads:
+
+**Overload 1** *(Return type: Bitmap)*
+|Parameter name|Type|Default|Description|
+|---|---|---|---|
+|pixelsPerModule|int||The pixel size each b/w module is drawn|
+
+**Overload 2** *(Return type: Bitmap)*
+|Parameter name|Type|Default|Description|
+|---|---|---|---|
+|pixelsPerModule|int||The pixel size each b/w module is drawn|
+|darkColor|Color||The color of the dark/black modules|
+|lightColor|Color||The color of the light/white modules|
+|drawQuietZones|bool|true|If true a white border is drawn around the whole QR Code|
+
+**Overload 3** *(Return type: Bitmap)*
+|Parameter name|Type|Default|Description|
+|---|---|---|---|
+|pixelsPerModule|int||The pixel size each b/w module is drawn|
+|darkColorHtmlHex|string||The color of the dark/black modules in hex (e.g. #000000) representation|
+|lightColorHtmlHex|string||The color of the light/white modules in hex (e.g. #ffffff) representation|
+|drawQuietZones|bool|true|If true a white border is drawn around the whole QR Code|
+
+**Overload 4** *(Return type: Bitmap)*
+|Parameter name|Type|Default|Description|
+|---|---|---|---|
+|pixelsPerModule|int||The pixel size each b/w module is drawn|
+|darkColor|Color||The color of the dark/black modules|
+|lightColor|Color||The color of the light/white modules|
+|icon|Bitmap|null|If null, then ignored. If set, the Bitmap is drawn in the middle of the QR Code|
+|iconSizePercent|int|15|Value from 1-99. Sets how much % of the QR Code will be covered by the icon|
+|iconBorderWidth|int|6|Width of the border which is drawn around the icon. Minimum: 1|
+|drawQuietZones|bool|true|If true a white border is drawn around the whole QR Code|
+
 
 #### Good to know
-(*coming soon*)
+This renderer is the way to go, if you want to draw an icon onto the QR Code.In most cases this renderer fits the needs very well.
 
 
 ## Base64QRCode-Renderer in detail
 **Classname/Classfile:** Base64QRCode / Base64QRCode.cs
 
 #### When to use?
-(*coming soon*)
+Usually very helpful in web and database environments. You can embed the Base64 images into html code, easily trafer them via HTTP requests or write them into databases without any hassle.
 
 #### How to use it - simple way
 ```
-coming soon
+QRCodeGenerator qrGenerator = new QRCodeGenerator();
+QRCodeData qrCodeData = qrGenerator.CreateQrCode("The text which should be encoded.", QRCodeGenerator.ECCLevel.Q);
+Base64QRCode qrCode = new Base64QRCode(qrCodeData);
+string qrCodeImageAsBase64 = qrCode.GetGraphic(20);
 ```
 
 #### Parameter table
-(*coming soon*)
+There are four different overloads:
+
+**Overload 1** *(Return type: string)*
+|Parameter name|Type|Default|Description|
+|---|---|---|---|
+|pixelsPerModule|int||The pixel size each b/w module is drawn|
+
+**Overload 2** *(Return type: string)*
+|Parameter name|Type|Default|Description|
+|---|---|---|---|
+|pixelsPerModule|int||The pixel size each b/w module is drawn|
+|darkColor|Color||The color of the dark/black modules|
+|lightColor|Color||The color of the light/white modules|
+|drawQuietZones|bool|true|If true a white border is drawn around the whole QR Code|
+|imgType|Base64QRCode.ImageType|Base64QRCode.ImageType.Png|Sets the image format of the image which is encoded in the Base64 string|
+
+**Overload 3** *(Return type: string)*
+|Parameter name|Type|Default|Description|
+|---|---|---|---|
+|pixelsPerModule|int||The pixel size each b/w module is drawn|
+|darkColorHtmlHex|string||The color of the dark/black modules in hex (e.g. #000000) representation|
+|lightColorHtmlHex|string||The color of the light/white modules in hex (e.g. #ffffff) representation|
+|drawQuietZones|bool|true|If true a white border is drawn around the whole QR Code|
+|imgType|Base64QRCode.ImageType|Base64QRCode.ImageType.Png|Sets the image format of the image which is encoded in the Base64 string|
+
+**Overload 4** *(Return type: string)*
+|Parameter name|Type|Default|Description|
+|---|---|---|---|
+|pixelsPerModule|int||The pixel size each b/w module is drawn|
+|darkColor|Color||The color of the dark/black modules|
+|lightColor|Color||The color of the light/white modules|
+|icon|Bitmap|null|If null, then ignored. If set, the Bitmap is drawn in the middle of the QR Code|
+|iconSizePercent|int|15|Value from 1-99. Sets how much % of the QR Code will be covered by the icon|
+|iconBorderWidth|int|6|Width of the border which is drawn around the icon. Minimum: 1|
+|drawQuietZones|bool|true|If true a white border is drawn around the whole QR Code|
+|imgType|Base64QRCode.ImageType|Base64QRCode.ImageType.Png|Sets the image format of the image which is encoded in the Base64 string|
 
 #### Good to know
-(*coming soon*)
+The string returned by the *GetGraphic*-method just contains the image as Base64 string. It does **not** contain any HTML tags, etc. If you like to embed the image for example, you have to add the img-tag. E.g.
+``` 
+//...
+var imgType = Base64QRCode.ImageType.Jpeg;
+Base64QRCode qrCode = new Base64QRCode(qrCodeData);
+string qrCodeImageAsBase64 = GetGraphic(20,Color.Black, Color.White, true, imgType);
+var htmlPictureTag =  $"<img alt=\"Embedded QR Code\" src=\"data:image/{imgType.ToString().ToLower()};base64,{qrCodeImageAsBase64}\" />"; ```
 
 
 ## BitmapByteQRCode-Renderer in detail
