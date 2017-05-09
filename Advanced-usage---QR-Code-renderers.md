@@ -120,7 +120,7 @@ There are four different overloads:
 |darkColor|Color||The color of the dark/black modules|
 |lightColor|Color||The color of the light/white modules|
 |drawQuietZones|bool|true|If true a white border is drawn around the whole QR Code|
-|imgType|Base64QRCode.ImageType|Base64QRCode.ImageType.Png|Sets the image format of the image which is encoded in the Base64 string|
+|imgType|Base64QRCode.ImageType|Base64QRCode<br>.ImageType.Png|Sets the image format of the image which is encoded in the Base64 string|
 
 **Overload 3** *(Return type: string)*
 
@@ -130,7 +130,7 @@ There are four different overloads:
 |darkColorHtmlHex|string||The color of the dark/black modules in hex (e.g. #000000) representation|
 |lightColorHtmlHex|string||The color of the light/white modules in hex (e.g. #ffffff) representation|
 |drawQuietZones|bool|true|If true a white border is drawn around the whole QR Code|
-|imgType|Base64QRCode.ImageType|Base64QRCode.ImageType.Png|Sets the image format of the image which is encoded in the Base64 string|
+|imgType|Base64QRCode.ImageType|Base64QRCode<br>.ImageType.Png|Sets the image format of the image which is encoded in the Base64 string|
 
 **Overload 4** *(Return type: string)*
 
@@ -143,7 +143,7 @@ There are four different overloads:
 |iconSizePercent|int|15|Value from 1-99. Sets how much % of the QR Code will be covered by the icon|
 |iconBorderWidth|int|6|Width of the border which is drawn around the icon. Minimum: 1|
 |drawQuietZones|bool|true|If true a white border is drawn around the whole QR Code|
-|imgType|Base64QRCode.ImageType|Base64QRCode.ImageType.Png|Sets the image format of the image which is encoded in the Base64 string|
+|imgType|Base64QRCode.ImageType|Base64QRCode<br>.ImageType.Png|Sets the image format of the image which is encoded in the Base64 string|
 
 #### Good to know
 The string returned by the *GetGraphic*-method just contains the image as Base64 string. It does **not** contain any HTML tags, etc. If you like to embed the image for example, you have to add the img-tag. E.g.
@@ -152,7 +152,8 @@ The string returned by the *GetGraphic*-method just contains the image as Base64
 var imgType = Base64QRCode.ImageType.Jpeg;
 Base64QRCode qrCode = new Base64QRCode(qrCodeData);
 string qrCodeImageAsBase64 = GetGraphic(20,Color.Black, Color.White, true, imgType);
-var htmlPictureTag =  $"<img alt=\"Embedded QR Code\" src=\"data:image/{imgType.ToString().ToLower()};base64,{qrCodeImageAsBase64}\" />"; ```
+var htmlPictureTag =  $"<img alt=\"Embedded QR Code\" src=\"data:image/{imgType.ToString().ToLower()};base64,{qrCodeImageAsBase64}\" />";
+```
 
 
 ## BitmapByteQRCode-Renderer in detail
