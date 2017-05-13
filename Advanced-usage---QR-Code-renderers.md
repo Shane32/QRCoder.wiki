@@ -160,51 +160,160 @@ var htmlPictureTag =  $"<img alt=\"Embedded QR Code\" src=\"data:image/{imgType.
 **Classname/Classfile:** BitmapByteQRCode / BitmapByteQRCode.cs
 
 #### When to use?
-(*coming soon*)
+When using the PCL version of the QRCoder (e.g. in mobile projects) this is the only available renderer. It returns the QR code as byte-array which contains a Bitmap graphic. Since many of the platforms where the PCL library is available have different implementations of Bitmap class, but nearly any platform can create an image from byte[], this is some way of dealing with images cross-platforms.
 
 #### How to use it - simple way
 ```
-coming soon
+QRCodeGenerator qrGenerator = new QRCodeGenerator();
+QRCodeData qrCodeData = qrGenerator.CreateQrCode("The text which should be encoded.", QRCodeGenerator.ECCLevel.Q);
+BitmapByteQRCode qrCode = new BitmapByteQRCode(qrCodeData);
+byte[] qrCodeAsBitmapByteArr = qrCode.GetGraphic(20);
+
+//From here on, you can implement your platform-dependent byte[]-to-image code 
+
+//e.g. Windows 10 - Full .NET Framework
+Bitmap bmp;
+using (var ms = new MemoryStream(qrCodeAsBitmapByteArr))
+{
+    qrCodeImage = new Bitmap(ms);
+}
+
+//e.g. Windows 10 Universal App (UAP)
+using (InMemoryRandomAccessStream stream = new InMemoryRandomAccessStream())
+{
+    using (DataWriter writer = new DataWriter(stream.GetOutputStreamAt(0)))
+    {
+    	writer.WriteBytes(qrCodeImage);
+        await writer.StoreAsync();
+    }
+    var image = new BitmapImage();
+    await image.SetSourceAsync(stream);
+
+    imageViewer.Source = image;
+}
 ```
 
 #### Parameter table
-(*coming soon*)
+There is one overload:
+
+**Overload 1** *(Return type: byte[])*
+
+|Parameter name|Type|Default|Description|
+|---|---|---|---|
+|pixelsPerModule|int||The pixel size each b/w module is drawn|
 
 #### Good to know
-(*coming soon*)
+Since this method shall be 100% platform independent the Bitmap in the byte[] is created manually byte by byte. So this renderer doesn't offer any fancy parameters right now. If you are an Bitmap expert feel free to improve the code. If you aren't but want a cool QR code, use the QR code module matrix and create your own renderer.
 
 
 ## SvgQRCode-Renderer in detail
 **Classname/Classfile:** SvgQRCode / SvgQRCode.cs
 
 #### When to use?
-(*coming soon*)
+Use this if you want to print the QR code in a huge size or when dealing with scalable (in sense of screensize) web applications. The SvgQRCode returns a scalable vector graphic which never gets blurry by its nature.
 
 #### How to use it - simple way
 ```
-coming soon
+QRCodeGenerator qrGenerator = new QRCodeGenerator();
+QRCodeData qrCodeData = qrGenerator.CreateQrCode("The text which should be encoded.", QRCodeGenerator.ECCLevel.Q);
+SvgQRCode qrCode = new SvgQRCode(qrCodeData);
+string qrCodeAsSvg = qrCode.GetGraphic(20);
 ```
 
 #### Parameter table
-(*coming soon*)
+There are six overloads:
+
+**Overload 1** *(Return type: string)*
+
+|Parameter name|Type|Default|Description|
+|---|---|---|---|
+|pixelsPerModule|int||The pixel per b/w QR code module. This x module count = ViewBox size |
+
+**Overload 2** *(Return type: string)*
+
+|Parameter name|Type|Default|Description|
+|---|---|---|---|
+|viewBox|Size||Size of the SVG viewbox|
+|drawQuietZones|bool|true|If true a white border is drawn around the whole QR Code|
+
+**Overload 3** *(Return type: string)*
+
+|Parameter name|Type|Default|Description|
+|---|---|---|---|
+|pixelsPerModule|int||The pixel per b/w QR code module. This x module count = ViewBox size |
+|darkColor|Color||The color of the dark/black modules|
+|lightColor|Color||The color of the light/white modules|
+|drawQuietZones|bool|true|If true a white border is drawn around the whole QR Code|
+
+**Overload 4** *(Return type: string)*
+
+|Parameter name|Type|Default|Description|
+|---|---|---|---|
+|pixelsPerModule|int||The pixel per b/w QR code module. This x module count = ViewBox size |
+|darkColorHtmlHex|string||The color of the dark/black modules in hex (e.g. #000000) representation|
+|lightColorHtmlHex|string||The color of the light/white modules in hex (e.g. #ffffff) representation|
+|drawQuietZones|bool|true|If true a white border is drawn around the whole QR Code|
+
+**Overload 5** *(Return type: string)*
+
+|Parameter name|Type|Default|Description|
+|---|---|---|---|
+|viewBox|Size||Size of the SVG viewbox|
+|darkColor|Color||The color of the dark/black modules|
+|lightColor|Color||The color of the light/white modules|
+|drawQuietZones|bool|true|If true a white border is drawn around the whole QR Code|
+
+**Overload 6** *(Return type: string)*
+
+|Parameter name|Type|Default|Description|
+|---|---|---|---|
+|viewBox|Size||Size of the SVG viewbox|
+|darkColorHtmlHex|string||The color of the dark/black modules in hex (e.g. #000000) representation|
+|lightColorHtmlHex|string||The color of the light/white modules in hex (e.g. #ffffff) representation|
+|drawQuietZones|bool|true|If true a white border is drawn around the whole QR Code|
 
 #### Good to know
-(*coming soon*)
+The string returned just contains the plain SVG. You can save it to file via *StreamWriter*-class or *File.WriteAllText*-method or you can embed into a website. But don't forget to write the correct tags around the SVG string. (Have a look [here](https://www.sitepoint.com/add-svg-to-web-page/).)
 
 
 ## UnityQRCode-Renderer in detail
 **Classname/Classfile:** UnityQRCode / UnityQRCode.cs
 
 #### When to use?
-(*coming soon*)
+Use this renderer if you are working on an Unity-based app or game. This renderer return a Texture2D object for easier handling. It saves you some time, compared to the other renders.
 
 #### How to use it - simple way
 ```
-coming soon
+QRCodeGenerator qrGenerator = new QRCodeGenerator();
+QRCodeData qrCodeData = qrGenerator.CreateQrCode("The text which should be encoded.", QRCodeGenerator.ECCLevel.Q);
+UnityQRCode qrCode = new UnityQRCode(qrCodeData);
+Texture2D qrCodeAsTexture2D = qrCode.GetGraphic(20);
 ```
 
 #### Parameter table
-(*coming soon*)
+There are 3 overloads:
+
+**Overload 1** *(Return type: Texture2D)*
+
+|Parameter name|Type|Default|Description|
+|---|---|---|---|
+|pixelsPerModule|int||The pixel size each b/w module is drawn|
+
+**Overload 2** *(Return type: Texture2D)*
+
+|Parameter name|Type|Default|Description|
+|---|---|---|---|
+|pixelsPerModule|int||The pixel size each b/w module is drawn|
+|darkColorHtmlHex|string||The color of the dark/black modules in hex (e.g. #000000) representation|
+|lightColorHtmlHex|string||The color of the light/white modules in hex (e.g. #ffffff) representation|
+
+**Overload 3** *(Return type: Texture2D)*
+
+|Parameter name|Type|Default|Description|
+|---|---|---|---|
+|pixelsPerModule|int||The pixel size each b/w module is drawn|
+|darkColor|UnityEngine.Color||The color of the dark/black modules|
+|lightColor|UnityEngine.Color||The color of the light/white modules|
 
 #### Good to know
-(*coming soon*)
+This renderer is some kind of experimental. There are some reports that it sometimes is buggy on iOS devices, whilst Android, Windows and Linux should be working fine. So please test your project in an appropriate manner when using this renderer.
