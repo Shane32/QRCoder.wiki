@@ -1,14 +1,17 @@
-1. [Introduction](#introduction)
-2. [Installation](#installation)
-3. [Basic usage](#basic-usage)
-4. [Advanced usage](#advanced-usage)
+1. [Introduction](#1-introduction)
+2. [Installation](#2-installation)   
+   2.1. [Via NuGet Package Manager](#21-via-nuget-package-manager)    
+   2.2. [Latest/Nightly Builds](#22-latestnightly-builds)    
+   2.3. [Development and sourcecode](#23-development-and-sourcecode)
+3. [Basic usage](#3-basic-usage)
+4. [Advanced usage](#4-advanced-usage)
 
-## Introduction
+## 1. Introduction
 
 As described on the wiki's [home page](/home#how-does-qrcoders-architecture-look) the usage of QRCoder is really easy. To produce a QR Code you need only some lines of code. But if you want, you can parametrize nearly every thing. So this part of the wiki is split into simple- and advanced usage. For a quick start just read the next two paragraphs. If you want to go in detail, just have a look at the [advanced usage examples](#advanced-usage).
 
-## Installation
-### Via NuGet Package Manager
+## 2. Installation
+#### 2.1 Via NuGet Package Manager
 
 For common usage just install QRCoder via NuGet. You can do this either via the graphical NuGet package manager in Visiual Studio or by using the following command in the NuGet Package Manager console:
 
@@ -16,7 +19,7 @@ For common usage just install QRCoder via NuGet. You can do this either via the 
 PM> Install-Package QRCoder 
 ```
 
-### Latest/Nightly Builds
+#### 2.2 Latest/Nightly Builds
 
 If you're living on the edge and want to use the really latest release, you can use the development NuGet feeds which are available under the following urls:
 
@@ -24,11 +27,11 @@ If you're living on the edge and want to use the really latest release, you can 
 
 *NuGet V2 feed URL (Visual Studio 2012+):* ``` https://www.myget.org/F/qrcoder/api/v2 ```
 
-### Development and sourcecode
+#### 2.3 Development and sourcecode
 
 If you want to have a look into the source or develop a new feature, just fork the repository or download the source code from the [repository's main page](https://github.com/codebude/QRCoder).
 
-## Basic usage
+## 3. Basic usage
 After successful installtion of the QRCoder binary you can create your first QRCode with just a few lines of code. First import QRCoder via *using*-statement.
 
 	using QRCoder;
@@ -60,7 +63,7 @@ You may have wondered about the *QRCodeGenerator.ECCLevel.Q*-parameter in the *C
 
 That is everything you have to know, when creating simple QR Codes. If you want more special code, have a look at the next paragraph regarding the "advanced usage".
 
-## Advanced usage
+## 4. Advanced usage
 
 Now, since you know the basic usage, let's have a look at the advanced "skills" of the QRCoder library. For further reading we divide these into two categories:
 
