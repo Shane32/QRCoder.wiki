@@ -44,18 +44,19 @@ Right now there are 19 different payload generators. To get a quick overview, ha
 |ContactData|Adds a contact to the user's address book. Supports MeCard, vCard 2.1, vCard 3.0 and vCard 4.0 format.|[NTTdocomo MeCard](https://web.archive.org/web/20160304025131/https://www.nttdocomo.co.jp/english/service/developer/make/content/barcode/function/application/addressbook/index.html), [RFC 2425 (vCard 2.1)](https://tools.ietf.org/html/rfc2425), [RFC 2426 (vCard 3.0)](https://tools.ietf.org/html/rfc2426), [RFC 6350 (vCard 4.0)](https://tools.ietf.org/html/rfc6350)|
 |Geolocation|Opens the maps app and shows the given location or opens Google Maps in browser.|[RFC 5870](https://tools.ietf.org/rfc/rfc5870)|
 |Girocode|Opens the banking app for bank transfers. It's common in the European region and competes with the less common BezahlCode.|[EPC069-12](http://www.europeanpaymentscouncil.eu/index.cfm/knowledge-bank/epc-documents/quick-response-code-guidelines-to-enable-data-capture-for-the-initiation-of-a-sepa-credit-transfer/epc069-12-quick-response-code-guidelines-to-enable-data-capture-for-the-initiation-of-a-sepa-credit-transfer1/)|
-|Mail|Opens the default email app and composes a new message. Supports *mailto:*, *MATMSG:* and *smtp:* format.|[RFCRFC 6068](https://tools.ietf.org/html/rfc6068), [NTTdocomo MATMSG](https://translate.google.com/translate?hl=de&sl=ja&tl=en&u=https%3A%2F%2Fwww.nttdocomo.co.jp%2Fservice%2Fdeveloper%2Fmake%2Fcontent%2Fbarcode%2Ffunction%2Fapplication%2Fmail%2F), [smtp uri scheme](https://www.iana.org/assignments/uri-schemes/prov/smtp)|
+|Mail|Opens the default email app and composes a new message. Supports *mailto:*, *MATMSG:* and *smtp:* format.|[RFCRFC 6068](https://tools.ietf.org/html/rfc6068), [NTTdocomo MATMSG](https://translate.google.com/translate?hl=de&sl=ja&tl=en&u=https%3A%2F%2Fwww.nttdocomo.co.jp%2Fservice%2Fdeveloper%2Fmake%2Fcontent%2Fbarcode%2Ffunction%2Fapplication%2Fmail%2F), [smtp URI scheme](https://www.iana.org/assignments/uri-schemes/prov/smtp)|
 |MMS|Opens the standard messaging app and composes a new MMS. Either in *mmsto:* or in *mms:* format.|[RFC draft (mmsto)](https://tools.ietf.org/html/draft-wugofski-mms-uri-scheme-00), [Data Services: Whitepaper (mms)](https://ns-cdn.neustar.biz/creative_services/biz/neustar/www/resources/whitepapers/data-services/npac-uri-format-whitepaper.pdf)|
-|MoneroTransaction| | |
-|OneTimePassword| | |
-|PhoneNumber| | |
-|ShadowSocksConfig| | |
-|SkypeCall| | |
-|SMS| | |
-|SwissQrCode| | |
-|Url| | |
-|WhatsAppMessage| | |
-|WiFi| | |
+|MoneroTransaction|Opens the Monero wallet with transaction details.|[Monero URI scheme](https://github.com/monero-project/monero/wiki/URI-Formatting)|
+|OneTimePassword|Encoded secret keys. May be used in combination with Google Authenticator for example.|[Key URI Format](https://github.com/google/google-authenticator/wiki/Key-Uri-Format)|
+|PhoneNumber|Opens the phone's dialer app with given number.|[RFC 3966](https://tools.ietf.org/html/rfc3966)|
+|ShadowSocksConfig|Opens ShadowSocks app with given configuration.|[ShadowSocks URI scheme](https://github.com/shadowsocks/shadowsocks/wiki/Generate-QR-Code-for-Android-or-iOS-Clients)|
+|SkypeCall|Opens Skype app and calls given contact.|[Skype URI API reference](https://msdn.microsoft.com/en-us/library/office/dn745882.aspx)|
+|SMS|Open SMS app and composes new message. Supports *sms:*, *sms:* (for iOS) and *SMSTO:* format.|[RFC 5724 (sms)](https://tools.ietf.org/html/rfc5724), [sms URI for iOS](http://stackoverflow.com/a/39572784/251719), [SMSTO (not common)](https://books.google.de/books?id=znquwoVIPGwC&pg=PA319&lpg=PA319&dq=%22smsto%22+specification&source=bl&ots=y3M-NvOaY8&sig=9VmWcLLa1nhYh84PNfwL9-TIegY&hl=en&sa=X&ved=0ahUKEwjvxsfft_LTAhVDnRoKHeMBCUMQ6AEIWzAI#v=onepage&q=%22smsto%22%20specification&f=false)|
+|SwissQrCode|Opens a banking app for bank transfer or donations. Mostly common in Switzerland. Will be part of the new "QR-Rechnung" (former Einzahlungsschein).|[ISO 20022](https://www.paymentstandards.ch/dam/downloads/ig-qr-bill-de.pdf)|
+|Url|Opens the given URL in default webbrowser.|[RFC 3986](https://tools.ietf.org/html/rfc3986)|
+|WhatsAppMessage|Open whatsapp, lets you choose a contact and composes a new message with given text.|[WhatsApp URL Scheme](https://www.whatsapp.com/faq/en/iphone/23559013)|
+|WiFi|When scanned, the scanning device can login to the given WiFi without typing the credentials.|[Short description](https://www.reddit.com/r/InternetIsBeautiful/comments/33evqp/generate_a_qr_code_for_wifi_networks/cqkhhoa/)|
+
 
 ## 3. Usage of the payload generators
 ### 3.1 BezahlCode
