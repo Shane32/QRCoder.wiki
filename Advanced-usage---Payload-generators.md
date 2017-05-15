@@ -37,15 +37,15 @@ Right now there are 19 different payload generators. To get a quick overview, ha
 
 | (Class-)Name | What does it do, when scanned? | Specification |
 | --- | --- | --- |
-|BezahlCode| | |
-|BitcoinAddress| | |
-|Bookmark| | |
-|CalendarEvent| | |
-|ContactData| | |
-|Geolocation| | |
-|Girocode| | |
-|Mail| | |
-|MMS| | |
+|BezahlCode|Opens the banking app for bank transfers, debits and banker's order. It's common in German-speaking countries and competes with the more common GiroCode.|[Bezahlcode specification](http://www.bezahlcode.de/wp-content/uploads/BezahlCode_TechDok.pdf)|
+|BitcoinAddress|Starts Bitcoin app for transfers.|[BIP 0021](https://github.com/bitcoin/bips/blob/master/bip-0021.mediawiki)|
+|Bookmark|Saves a bookmark to the default webbrowser.|[NTTdocomo MEBKM](https://translate.google.com/translate?sl=auto&tl=en&js=y&prev=_t&hl=de&ie=UTF-8&u=https%3A%2F%2Fwww.nttdocomo.co.jp%2Fservice%2Fdeveloper%2Fmake%2Fcontent%2Fbarcode%2Ffunction%2Fapplication%2Fbookmark%2F&edit-text=)|
+|CalendarEvent|Adds an event to the user's calendar. Supports iCal and vEvent format.|[RFC 5545](https://tools.ietf.org/html/rfc5545)|
+|ContactData|Adds a contact to the user's address book. Supports MeCard, vCard 2.1, vCard 3.0 and vCard 4.0 format.|[NTTdocomo MeCard](https://web.archive.org/web/20160304025131/https://www.nttdocomo.co.jp/english/service/developer/make/content/barcode/function/application/addressbook/index.html), [RFC 2425 (vCard 2.1)](https://tools.ietf.org/html/rfc2425), [RFC 2426 (vCard 3.0)](https://tools.ietf.org/html/rfc2426), [RFC 6350 (vCard 4.0)](https://tools.ietf.org/html/rfc6350)|
+|Geolocation|Opens the maps app and shows the given location or opens Google Maps in browser.|[RFC 5870](https://tools.ietf.org/rfc/rfc5870)|
+|Girocode|Opens the banking app for bank transfers. It's common in the European region and competes with the less common BezahlCode.|[EPC069-12](http://www.europeanpaymentscouncil.eu/index.cfm/knowledge-bank/epc-documents/quick-response-code-guidelines-to-enable-data-capture-for-the-initiation-of-a-sepa-credit-transfer/epc069-12-quick-response-code-guidelines-to-enable-data-capture-for-the-initiation-of-a-sepa-credit-transfer1/)|
+|Mail|Opens the default email app and composes a new message. Supports *mailto:*, *MATMSG:* and *smtp:* format.|[RFCRFC 6068](https://tools.ietf.org/html/rfc6068), [NTTdocomo MATMSG](https://translate.google.com/translate?hl=de&sl=ja&tl=en&u=https%3A%2F%2Fwww.nttdocomo.co.jp%2Fservice%2Fdeveloper%2Fmake%2Fcontent%2Fbarcode%2Ffunction%2Fapplication%2Fmail%2F), [smtp uri scheme](https://www.iana.org/assignments/uri-schemes/prov/smtp)|
+|MMS|Opens the standard messaging app and composes a new MMS. Either in *mmsto:* or in *mms:* format.|[RFC draft (mmsto)](https://tools.ietf.org/html/draft-wugofski-mms-uri-scheme-00), [Data Services: Whitepaper (mms)](https://ns-cdn.neustar.biz/creative_services/biz/neustar/www/resources/whitepapers/data-services/npac-uri-format-whitepaper.pdf)|
 |MoneroTransaction| | |
 |OneTimePassword| | |
 |PhoneNumber| | |
