@@ -72,6 +72,7 @@ Now, since you know the basic usage, let's have a look at the advanced "skills" 
 - Advanced usage: How to write your own QR Code renderer (*coming soon*)
 
 ### Content (payload) related articles
-- Advanced usage: The PayloadGenerator-class (*coming soon*)
+- [Advanced usage: The PayloadGenerator-class](Advanced-usage---Payload-generators)
+- Advanced usage: How to add new payload generators (*coming soon*)
 
 Choose one of the links above to become a QRCoder expert! And don't forget - we appreciate your feedback.
