@@ -1,14 +1,14 @@
-1. [Introduction to the "QR Code Renderers"](#introduction-to-the-qr-code-renderers)
-2. [Overview of the different Renderers](#overview-of-the-different-renderers)
-3. [QRCode-Renderer in detail](#qrcode-renderer-in-detail)
-4. [Base64QRCode-Renderer in detail](#base64qrcode-renderer-in-detail)
-5. [BitmapByteQRCode-Renderer in detail](#bitmapByteqrcode-renderer-in-detail)
-6. [SvgQRCode-Renderer in detail](#svgqrcode-renderer-in-detail)
-7. [UnityQRCode-Renderer in detail](#unityqrcode-renderer-in-detail)
+1. [Introduction to the "QR Code Renderers"](#1-introduction-to-the-qr-code-renderers)
+2. [Overview of the different Renderers](#2-overview-of-the-different-renderers)  
+   2.1. [QRCode-Renderer in detail](#21-qrcode-renderer-in-detail)    
+   2.2. [Base64QRCode-Renderer in detail](#22-base64qrcode-renderer-in-detail)    
+   2.3. [BitmapByteQRCode-Renderer in detail](#23-bitmapbyteqrcode-renderer-in-detail)    
+   2.4. [SvgQRCode-Renderer in detail](#24-svgqrcode-renderer-in-detail)    
+   2.5. [UnityQRCode-Renderer in detail](#25-unityqrcode-renderer-in-detail)    
 
 
 
-## Introduction to the "QR Code Renderers"
+## 1. Introduction to the "QR Code Renderers"
 As explained in the [architectural overview](/home#how-does-qrcoders-architecture-look), the QRCoder separates data/information from output/representation. So in data/core layer you create the QR Code information:
 
 ```
@@ -20,7 +20,7 @@ Now you have to bring this information into a representation you like - or bette
 
 Before we have a look at each of the renderers, let's have a quick look onto the following comparison table which shows the benefits of each of the renderer classes. 
 
-## Overview of the different Renderers
+## 2. Overview of the different Renderers
 
 | Name | Where to use? | Output Format |
 | --- | --- | --- |
@@ -31,7 +31,7 @@ Before we have a look at each of the renderers, let's have a quick look onto the
 |UnityQRCode|In full .NET Framework environments|Texture2D (UnityEngine.Texture2D)|
 
 
-## QRCode-Renderer in detail
+## 2.1 QRCode-Renderer in detail
 **Classname/Classfile:** QRCode/QRCode.cs
 
 #### When to use?
@@ -89,7 +89,7 @@ There are four different overloads:
 This renderer is the way to go, if you want to draw an icon onto the QR Code.In most cases this renderer fits the needs very well.
 
 
-## Base64QRCode-Renderer in detail
+## 2.2 Base64QRCode-Renderer in detail
 **Classname/Classfile:** Base64QRCode / Base64QRCode.cs
 
 #### When to use?
@@ -156,7 +156,7 @@ var htmlPictureTag =  $"<img alt=\"Embedded QR Code\" src=\"data:image/{imgType.
 ```
 
 
-## BitmapByteQRCode-Renderer in detail
+## 2.3 BitmapByteQRCode-Renderer in detail
 **Classname/Classfile:** BitmapByteQRCode / BitmapByteQRCode.cs
 
 #### When to use?
@@ -206,7 +206,7 @@ There is one overload:
 Since this method shall be 100% platform independent the Bitmap in the byte[] is created manually byte by byte. So this renderer doesn't offer any fancy parameters right now. If you are an Bitmap expert feel free to improve the code. If you aren't but want a cool QR code, use the QR code module matrix and create your own renderer.
 
 
-## SvgQRCode-Renderer in detail
+## 2.4 SvgQRCode-Renderer in detail
 **Classname/Classfile:** SvgQRCode / SvgQRCode.cs
 
 #### When to use?
@@ -276,7 +276,7 @@ There are six overloads:
 The string returned just contains the plain SVG. You can save it to file via *StreamWriter*-class or *File.WriteAllText*-method or you can embed into a website. But don't forget to write the correct tags around the SVG string. (Have a look [here](https://www.sitepoint.com/add-svg-to-web-page/).)
 
 
-## UnityQRCode-Renderer in detail
+## 2.5 UnityQRCode-Renderer in detail
 **Classname/Classfile:** UnityQRCode / UnityQRCode.cs
 
 #### When to use?
