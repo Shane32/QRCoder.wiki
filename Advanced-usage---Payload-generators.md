@@ -201,7 +201,74 @@ Description: Creates a Bitcoin address with or without amount to transfer and me
 If you want to share only the Bitcoin address without any amount of Bitcoins, set the variable *amount* to *null*.
 
 ### 3.3 Bookmark
+
+**Classname/Classfile:** Bookmark / PayloadGenerator.cs
+
+#### When to use?
+Use this payload, when you want to place a bookmark in the user's default webbrowser.
+
+#### How to use it - simple way
+
+```
+Bookmark generator = new Bookmark("http://code-bude.net", "Blog of QRCoder's father");
+string payload = generator.ToString();
+
+QRCodeGenerator qrGenerator = new QRCodeGenerator();
+QRCodeData qrCodeData = qrGenerator.CreateQrCode(payload, QRCodeGenerator.ECCLevel.Q);
+QRCode qrCode = new QRCode(qrCodeData);
+var qrCodeAsBitmap = qrCode.GetGraphic(20);
+```
+
+#### Parameter table
+There is 1 overload:
+
+**Overload 1**   
+Description: Creates a bookmark payload including the bookmark title.
+|Parameter name|Type|Default|Description|
+|---|---|---|---|
+|url|string||Url of the bookmark|
+|title|string||Title of the bookmark|
+
+#### Good to know
+- nothing special -
+
 ### 3.4 Calendar events (iCal/vEvent)
+
+**Classname/Classfile:** CalendarEvent / PayloadGenerator.cs
+
+#### When to use?
+Use this payload to place an event to the user's calendar application.
+
+#### How to use it - simple way
+
+```
+CalendarEvent generator = new CalendarEvent("Birthday party", "Join QRCoder's fourth birthday!", "51.26118, 6.6717", new DateTime(2017,10,13), new DateTime(2017,10,13), true);
+string payload = generator.ToString();
+
+QRCodeGenerator qrGenerator = new QRCodeGenerator();
+QRCodeData qrCodeData = qrGenerator.CreateQrCode(payload, QRCodeGenerator.ECCLevel.Q);
+QRCode qrCode = new QRCode(qrCodeData);
+var qrCodeAsBitmap = qrCode.GetGraphic(20);
+```
+
+#### Parameter table
+There is 1 overload:
+
+**Overload 1**   
+Description: Creates an calendar event.   
+|Parameter name|Type|Default|Description|
+|---|---|---|---|
+|subject|string||Subject/title of the calender event|
+|description|string||Description of the event|
+|location|string||Location (lat:long or address) of the event|
+|start|DateTime||Start time of the event|
+|end|DateTime||End time of the event|
+|allDayEvent|bool||Is it a full day event?|
+|encoding|EventEncoding|EventEncoding.Universal|Type of encoding (universal or iCal)|
+
+#### Good to know
+The parameters *description* and *location* are optional. They can be set to *null* or *string.Empty*. If you want to place an event to Apple users you should use *iCal* instead of *Universal* as *encoding*.
+
 ### 3.5 ContactData (MeCard/vCard)
 ### 3.6 Geolocation
 ### 3.7 Girocode
