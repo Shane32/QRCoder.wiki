@@ -81,7 +81,7 @@ var qrCodeAsBitmap = qrCode.GetGraphic(20);
 #### Parameter table
 There are four overloads:
 
-**Overload 1** *(Return type: string)*   
+**Overload 1**   
 Description: Creates a payload for SEPA-based payments and transfers
 
 |Parameter name|Type|Default|Description|
@@ -103,7 +103,7 @@ Description: Creates a payload for SEPA-based payments and transfers
 |currency|Currency|Currency.EUR|Currency (Währung)|
 |executionDate|DateTime?|null|Execution date (Ausführungsdatum)||
 
-**Overload 2** *(Return type: string)*   
+**Overload 2**   
 Description: Creates a payload for non SEPA-based payments and transfers
 
 |Parameter name|Type|Default|Description|
@@ -123,7 +123,7 @@ Description: Creates a payload for non SEPA-based payments and transfers
 |executionDate|DateTime?|null|Execution date (Ausführungsdatum)|
 
 
-**Overload 3** *(Return type: string)*   
+**Overload 3**   
 Description: Creates a payload for exchange of bank/payment contact data
 
 |Parameter name|Type|Default|Description|
@@ -136,7 +136,7 @@ Description: Creates a payload for exchange of bank/payment contact data
 |bic|string|""|BIC|
 |reason|string|""|Reason (Verwendungszweck)|
 
-**Overload 4** *(Return type: string)*   
+**Overload 4**   
 Description: Generic constructor used by overload 1 and 2. 
 
 |Parameter name|Type|Default|Description|
@@ -187,7 +187,7 @@ var qrCodeAsBitmap = qrCode.GetGraphic(20);
 #### Parameter table
 There is 1 overload:
 
-**Overload 1** *(Return type: string)*   
+**Overload 1**   
 Description: Creates a Bitcoin address with or without amount to transfer and message.
 
 |Parameter name|Type|Default|Description|
