@@ -32,6 +32,8 @@ To help you to create these special formatted payload strings, we implemented th
 
 **Info:** *Keep in mind, that all payload types stand and fall with the commitment between QR encoders and QR scanner apps. Special payload types aren't defined in the QR code standard (ISO/IEC 18004). Most of the QR code scanner apps are able to interpret the payload types described on this page. But in a real world application you should test your QR codes against the scanners your users will use.*
 
+***
+
 ## 2. Overview of the different payload types
 Right now there are 19 different payload generators. To get a quick overview, have a look at the following table.
 
@@ -57,6 +59,7 @@ Right now there are 19 different payload generators. To get a quick overview, ha
 |WhatsAppMessage|Open whatsapp, lets you choose a contact and composes a new message with given text.|[WhatsApp URL Scheme](https://www.whatsapp.com/faq/en/iphone/23559013)|
 |WiFi|When scanned, the scanning device can login to the given WiFi without typing the credentials.|[Short description](https://www.reddit.com/r/InternetIsBeautiful/comments/33evqp/generate_a_qr_code_for_wifi_networks/cqkhhoa/)|
 
+***
 
 ## 3. Usage of the payload generators
 ### 3.1 BezahlCode
@@ -165,6 +168,8 @@ Description: Generic constructor used by overload 1 and 2.
 #### Good to know
 BezahlCode is a format which competes with the GiroCode. Both can be used for banking purposes but GiroCode is a little more common and newer. Nevertheless BezahlCode has some more features like periodic transfer and debits. So before choose one of both, check which one fits your needs and which one is better supported by your users and their QR code scanner apps.
 
+***
+
 ### 3.2 Bitcoin Payment Address
 
 **Classname/Classfile:** BitcoinAddress / PayloadGenerator.cs
@@ -200,6 +205,8 @@ Description: Creates a Bitcoin address with or without amount to transfer and me
 #### Good to know
 If you want to share only the Bitcoin address without any amount of Bitcoins, set the variable *amount* to *null*.
 
+***
+
 ### 3.3 Bookmark
 
 **Classname/Classfile:** Bookmark / PayloadGenerator.cs
@@ -233,6 +240,8 @@ Description: Creates a bookmark payload including the bookmark title.
 #### Good to know   
 n/a
 
+***
+
 ### 3.4 Calendar events (iCal/vEvent)
 
 **Classname/Classfile:** CalendarEvent / PayloadGenerator.cs
@@ -243,7 +252,7 @@ Use this payload to place an event to the user's calendar application.
 #### How to use it - simple way
 
 ```
-CalendarEvent generator = new CalendarEvent("Birthday party", "Join QRCoder's fourth birthday!", "51.26118, 6.6717", new DateTime(2017,10,13), new DateTime(2017,10,13), true);
+CalendarEvent generator = new CalendarEvent("Birthday party", "Join QRCoder's fourth birthday!", "51.26118,6.6717", new DateTime(2017,10,13), new DateTime(2017,10,13), true);
 string payload = generator.ToString();
 
 QRCodeGenerator qrGenerator = new QRCodeGenerator();
@@ -271,10 +280,193 @@ Description: Creates an calendar event.
 #### Good to know
 The parameters *description* and *location* are optional. They can be set to *null* or *string.Empty*. If you want to place an event to Apple users you should use *iCal* instead of *Universal* as *encoding*.
 
+***
+
 ### 3.5 ContactData (MeCard/vCard)
+
+
+**Classname/Classfile:** ContactData / PayloadGenerator.cs
+
+#### When to use?
+Use it, when you want to share contact data/business cards. A QR code with this payload type will add the contact data to the user's address book.
+
+#### How to use it - simple way
+
+```
+ContactData generator = new ContactData(ContactData.ContactOutputType.VCard3, "John", "Doe");
+string payload = generator.ToString();
+
+
+QRCodeGenerator qrGenerator = new QRCodeGenerator();
+QRCodeData qrCodeData = qrGenerator.CreateQrCode(payload, QRCodeGenerator.ECCLevel.Q);
+QRCode qrCode = new QRCode(qrCodeData);
+var qrCodeAsBitmap = qrCode.GetGraphic(20);
+```
+
+#### Parameter table
+There is 1 overload:
+
+**Overload 1**   
+Description:   Generates contact data payload in different formats.
+
+|Parameter name|Type|Default|Description|
+|---|---|---|---|
+|outputType|ContactOutputType||Payload output type|
+|firstname|string||The firstname|
+|lastname|string||The lastname|
+|nickname|string|null|The displayname|
+|phone|string|null|Normal phone number|
+|mobilePhone|string|null|Mobile phone|
+|workPhone|string|null|Office phone number|
+|email|string|null|E-Mail address|
+|birthday|DateTime?|null|Birthday|
+|website|string|null|Website / Homepage|
+|street|string|null|Street|
+|houseNumber|string|null|Housenumber|
+|city|string|null|City|
+|zipCode|string|null|Zip code|
+|country|string|null|Country|
+|note|string|null|Memo text / notes|
+
+#### Good to know
+Via the parameter *outputType* you can choose between different formats. Supported formats are: vCard 2.1, vCard 3.0, vCard 4.0 and MeCard. Choose the format which fits your needs. Right now vCard 3.0 is the most used format.
+
+***
+
 ### 3.6 Geolocation
+
+**Classname/Classfile:** Geolocation / PayloadGenerator.cs
+
+#### When to use?
+Use this payload type when you want to share a location. You can choose between the geo-format and Google Maps links.
+
+#### How to use it - simple way
+
+```
+Geolocation generator = new Geolocation("51.26118", "6.6717");
+string payload = generator.ToString();
+
+QRCodeGenerator qrGenerator = new QRCodeGenerator();
+QRCodeData qrCodeData = qrGenerator.CreateQrCode(payload, QRCodeGenerator.ECCLevel.Q);
+QRCode qrCode = new QRCode(qrCodeData);
+var qrCodeAsBitmap = qrCode.GetGraphic(20);
+```
+
+#### Parameter table
+There is 1 overload:
+
+**Overload 1**   
+Description: The payload encodes a (geo-)location by its coordinates.
+
+|Parameter name|Type|Default|Description|
+|---|---|---|---|
+|latitude|string||Latitude with . as splitter|
+|longitude|string||Longitude with . as splitter|
+|encoding|GeolocationEncoding|GeolocationEncoding.GEO|Encoding type - GEO or GoogleMaps|
+
+#### Good to know
+If you use the geo-format the QR scanner app must support this tag. Most scanners do so. But if you want to be 100% on the safe side, choose Google Maps format because this generates a Google Maps (web-)link which can be interpreted by nearly any QR code scanner.
+
+***
+
 ### 3.7 Girocode
+
+
+**Classname/Classfile:** Girocode / PayloadGenerator.cs
+
+#### When to use?
+Use this payload type if you want to share payment contact information and/or bank transfer data. The Girocode is an European standard and supports SEPA payments.
+
+#### How to use it - simple way
+
+```
+Girocode generator = new Girocode("DE33100205000001194700", "BFSWDE33BER", "Wikimedia", 1337.99m);
+string payload = generator.ToString();
+
+QRCodeGenerator qrGenerator = new QRCodeGenerator();
+QRCodeData qrCodeData = qrGenerator.CreateQrCode(payload, QRCodeGenerator.ECCLevel.Q);
+QRCode qrCode = new QRCode(qrCodeData);
+var qrCodeAsBitmap = qrCode.GetGraphic(20);
+```
+
+#### Parameter table
+There is 1 overload:
+
+**Overload 1**   
+Description: Generates the Girocode payload with different options.
+
+|Parameter name|Type|Default|Description|
+|---|---|---|---|
+|iban|string||Account number of the Beneficiary. Only IBAN is allowed.|
+|bic|string||BIC of the Beneficiary Bank.|
+|name|string||Name of the Beneficiary.|
+|amount|decimal||Amount of the Credit Transfer in Euro. (Amount must be more than 0.01 and less than 999999999.99)|
+|remittanceInformation|string|""|Remittance Information (Purpose-/reference text). (optional)|
+|typeOfRemittance|TypeOfRemittance|TypeOfRemittance.Unstructured|Type of remittance information. Either structured (e.g. ISO 11649 RF Creditor Reference) and max. 35 chars or unstructured and max. 140 chars.|
+|purposeOfCreditTransfer|string|""|Purpose of the Credit Transfer (optional)|
+|messageToGirocodeUser|string|""|Beneficiary to originator information. (optional)|
+|version|GirocodeVersion|GirocodeVersion.Version1|Girocode version. Either 001 or 002. Default: 001.|
+|encoding|GirocodeEncoding|GirocodeEncoding.ISO_8859_1|Encoding of the Girocode payload. Default: ISO-8859-1|
+
+#### Good to know
+Girocode competes (atleast for German-speaking countries) with the Bezahlcode. Even if Girocode has less features, it is more common than Bezahlcode. So choose the right payload type in respect of your users and the features you want to use.
+
+***
+
 ### 3.8 Mail
+
+**Classname/Classfile:** XXX / PayloadGenerator.cs
+
+#### When to use?
+Use it when you want to prepare/compose an email. Once scanned the code opens the default mail client with the given information like receiver, subject and message.
+
+#### How to use it - simple way
+
+```
+Mail generator = new Mail("john@doe.com", "Look at this!", "Hi John, have a look at this QRCoder library!");
+string payload = generator.ToString();
+
+QRCodeGenerator qrGenerator = new QRCodeGenerator();
+QRCodeData qrCodeData = qrGenerator.CreateQrCode(payload, QRCodeGenerator.ECCLevel.Q);
+QRCode qrCode = new QRCode(qrCodeData);
+var qrCodeAsBitmap = qrCode.GetGraphic(20);
+```
+
+#### Parameter table   
+There are 3 overloads:
+
+**Overload 1**   
+Description: Composes an empty/new mail.
+
+|Parameter name|Type|Default|Description|
+|---|---|---|---|
+|mailReceiver|string||Receiver's email address|
+|encoding|MailEncoding|MailEncoding.MAILTO|Payload encoding type. Choose dependent on your QR Code scanner app.|
+
+**Overload 2**   
+Description: Creates a new mail with subject.
+
+|Parameter name|Type|Default|Description|
+|---|---|---|---|
+|mailReceiver|string||Receiver's email address|
+|subject|string||Subject line of the email|
+|encoding|MailEncoding|MailEncoding.MAILTO|Payload encoding type. Choose dependent on your QR Code scanner app.|
+
+**Overload 3**   
+Description: Creates a new mail with subject and body/message.
+
+|Parameter name|Type|Default|Description|
+|---|---|---|---|
+|mailReceiver|string||Receiver's email address|
+|subject|string||Subject line of the email|
+|message|string||Message content of the email|
+|encoding|MailEncoding|MailEncoding.MAILTO|Payload encoding type. Choose dependent on your QR Code scanner app.|
+
+#### Good to know
+n/a
+
+***
+
 ### 3.9 MMS
 ### 3.10 Monero address/payment
 ### 3.11 One-Time-Password
