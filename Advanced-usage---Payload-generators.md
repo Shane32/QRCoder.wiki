@@ -224,6 +224,7 @@ There is 1 overload:
 
 **Overload 1**   
 Description: Creates a bookmark payload including the bookmark title.
+
 |Parameter name|Type|Default|Description|
 |---|---|---|---|
 |url|string||Url of the bookmark|
@@ -255,7 +256,8 @@ var qrCodeAsBitmap = qrCode.GetGraphic(20);
 There is 1 overload:
 
 **Overload 1**   
-Description: Creates an calendar event.   
+Description: Creates an calendar event.
+
 |Parameter name|Type|Default|Description|
 |---|---|---|---|
 |subject|string||Subject/title of the calender event|
