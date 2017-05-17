@@ -230,8 +230,8 @@ Description: Creates a bookmark payload including the bookmark title.
 |url|string||Url of the bookmark|
 |title|string||Title of the bookmark|
 
-#### Good to know
-- nothing special -
+#### Good to know   
+n/a
 
 ### 3.4 Calendar events (iCal/vEvent)
 
