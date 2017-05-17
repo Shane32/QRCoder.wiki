@@ -415,7 +415,7 @@ Girocode competes (atleast for German-speaking countries) with the Bezahlcode. E
 
 ### 3.8 Mail
 
-**Classname/Classfile:** XXX / PayloadGenerator.cs
+**Classname/Classfile:** Mail / PayloadGenerator.cs
 
 #### When to use?
 Use it when you want to prepare/compose an email. Once scanned the code opens the default mail client with the given information like receiver, subject and message.
@@ -468,8 +468,131 @@ n/a
 ***
 
 ### 3.9 MMS
+
+**Classname/Classfile:** MMS / PayloadGenerator.cs
+
+#### When to use?
+Use it when you want to compose a MMS (message). You can choose if you want to prepare the message or just let the QR code open the messaging app with the right phonenumber.
+
+#### How to use it - simple way
+
+```
+MMS generator = new MMS("+491701234567", "Hi John, have a look at this QRCoder library!");
+string payload = generator.ToString();
+
+QRCodeGenerator qrGenerator = new QRCodeGenerator();
+QRCodeData qrCodeData = qrGenerator.CreateQrCode(payload, QRCodeGenerator.ECCLevel.Q);
+QRCode qrCode = new QRCode(qrCodeData);
+var qrCodeAsBitmap = qrCode.GetGraphic(20);
+```
+
+#### Parameter table
+There are 2 overloads:
+
+**Overload 1**   
+Description: Generates a new MMS for the given contact.
+
+|Parameter name|Type|Default|Description|
+|---|---|---|---|
+|number|string||Receiver phone number|
+|encoding|MMSEncoding|MMSEncoding.MMS|Encoding type|
+
+**Overload 2**   
+Description: (Pre-)composes a new MMS for the given contact with the given message (=subject).
+
+|Parameter name|Type|Default|Description|
+|---|---|---|---|
+|number|string||Receiver phone number|
+|subject|string||Text of the MMS|
+|encoding|MMSEncoding|MMSEncoding.MMS|Encoding type|
+
+#### Good to know
+This payload type supports (as some of the other payload types, too) different output formats. In most cases/regions you should use the *MMSEncoding.MMS*-type.
+
+***
+
 ### 3.10 Monero address/payment
+
+**Classname/Classfile:** XXX / PayloadGenerator.cs
+
+#### When to use?
+This payload opens the user's Monero client/app and prefills its dialog with the given data. Either you pass only the Monero address or you add complete payment/transaction details.
+
+#### How to use it - simple way
+
+```
+MoneroTransaction generator = new MoneroTransaction("46BeWrHpwXmHDpDEUmZBWZfoQpdc6HaERCNmx1pEYL2rAcuwufPN9rXHHtyUA4QVy66qeFQkn6sfK8aHYjA3jk3o1Bv16em");
+string payload = generator.ToString();
+
+QRCodeGenerator qrGenerator = new QRCodeGenerator();
+QRCodeData qrCodeData = qrGenerator.CreateQrCode(payload, QRCodeGenerator.ECCLevel.Q);
+QRCode qrCode = new QRCode(qrCodeData);
+var qrCodeAsBitmap = qrCode.GetGraphic(20);
+```
+
+#### Parameter table
+There is 1 overload:
+
+**Overload 1**   
+Description: Generates a Monero payload.
+
+|Parameter name|Type|Default|Description|
+|---|---|---|---|
+|address|string||Receiver's monero address|
+|txAmount|float?|null|Amount to transfer|
+|txPaymentId|string|null|Payment id|
+|recipientName|string|null|Receipient's name|
+|txDescription|string|null|Reference text / payment description|
+
+#### Good to know
+n/a
+
+***
+
 ### 3.11 One-Time-Password
+
+**Classname/Classfile:** OneTimePassword / PayloadGenerator.cs
+
+#### When to use?
+This payload generates a one-time-password QR code which is used for credential-exchange and authentification. You may use it in combination with the Google Authenticator.
+
+#### How to use it - simple way
+
+```
+OneTimePassword generator = new OneTimePassword()
+{
+	Secret = "pwq6 5q55",
+	Issuer = "Google",
+	Label = "test@google.com",
+};
+string payload = generator.ToString();
+
+QRCodeGenerator qrGenerator = new QRCodeGenerator();
+QRCodeData qrCodeData = qrGenerator.CreateQrCode(payload, QRCodeGenerator.ECCLevel.Q);
+QRCode qrCode = new QRCode(qrCodeData);
+var qrCodeAsBitmap = qrCode.GetGraphic(20);
+```
+
+#### Parameter table
+There are 0 special overloads. As can be seen in the example above these generator takes it values via properties.
+
+
+|Property name|Type|Default|Description|
+|---|---|---|---|
+|Type|OneTimePasswordAuthType|OneTimePasswordAuthType.TOTP|Type of the one-time-password. Either TOTP or HOTP|
+|Algorithm|OoneTimePasswordAuthAlgorithm|OoneTimePasswordAuthAlgorithm.SHA1|Algorith of the one-time-password. Either SHA1, SHA256 or SHA512|
+|Issuer|string||The issuer's name|
+|Secret|string||The Base32 encoded secret key|
+|Label|string||The label|
+|Digits|int|6|Number of digits |
+|Counter|int?|null|Shall a counter be used?|
+|Period|int?|30|Valid period|
+
+#### Good to know
+The payload generator builds the correct payload for you, but it can't/doesn't calculate the TOTP/HOTP secret for you.
+
+***
+
 ### 3.12 Phonenumber
 ### 3.13 Shadowsocks configuration
 ### 3.14 Skype call
