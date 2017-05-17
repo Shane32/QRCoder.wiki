@@ -60,7 +60,146 @@ Right now there are 19 different payload generators. To get a quick overview, ha
 
 ## 3. Usage of the payload generators
 ### 3.1 BezahlCode
+
+**Classname/Classfile:** BezahlCode / PayloadGenerator.cs
+
+#### When to use?
+Use it for banking (inlcuding bank transfers, debits, bank contacts and banker's order). It's used in German-speaking countries and competes with the more common GiroCode.
+
+#### How to use it - simple way
+The following code generates a payload for a simple SEPA payment to Wikimedia.
+```
+BezahlCode generator = new BezahlCode(BezahlCode.AuthorityType.singlepaymentsepa, "Wikimedia", iban: "DE33100205000001194700", bic: "BFSWDE33BER", amount: 25.00m);
+string payload = generator.ToString();
+
+QRCodeGenerator qrGenerator = new QRCodeGenerator();
+QRCodeData qrCodeData = qrGenerator.CreateQrCode(payload, QRCodeGenerator.ECCLevel.Q);
+QRCode qrCode = new QRCode(qrCodeData);
+var qrCodeAsBitmap = qrCode.GetGraphic(20);
+```
+
+#### Parameter table
+There are four overloads:
+
+**Overload 1** *(Return type: string)*   
+Description: Creates a payload for SEPA-based payments and transfers
+
+|Parameter name|Type|Default|Description|
+|---|---|---|---|
+|authority|AuthorityType||Type of the bank transfer|
+|name|string||Name of the receiver (Empfänger)|
+|iban|string||IBAN|
+|bic|string||BIC|
+|amount|decimal||Amount (Betrag)|
+|periodicTimeunit|string|""|Unit of intervall for payment ('M' = monthly, 'W' = weekly)|
+|periodicTimeunitRotation|int|0|Intervall for payment. This value is combined with 'periodicTimeunit'|
+|periodicFirstExecutionDate|DateTime?|null|Date of first periodic execution|
+|periodicLastExecutionDate|DateTime?|null|Date of last periodic execution|
+|creditorId|string|""|Creditor id (Gläubiger ID)|
+|mandateId|string|""|Manadate id (Mandatsreferenz)|
+|dateOfSignature|DateTime?|null|Signature date (Erteilungsdatum des Mandats)|
+|reason|string|""|Reason (Verwendungszweck)|
+|sepaReference|string|""|SEPA reference (SEPA-Referenz)|
+|currency|Currency|Currency.EUR|Currency (Währung)|
+|executionDate|DateTime?|null|Execution date (Ausführungsdatum)||
+
+**Overload 2** *(Return type: string)*   
+Description: Creates a payload for non SEPA-based payments and transfers
+
+|Parameter name|Type|Default|Description|
+|---|---|---|---|
+|authority|AuthorityType||Type of the bank transfer|
+|name|string||Name of the receiver (Empfänger)|
+|account|string||Bank account (Kontonummer)|
+|bnc|string||Bank institute (Bankleitzahl)|
+|amount|decimal||Amount (Betrag)|
+|periodicTimeunit|string|""|Unit of intervall for payment ('M' = monthly, 'W' = weekly)|
+|periodicTimeunitRotation|int|0|Intervall for payment. This value is combined with 'periodicTimeunit'|
+|periodicFirstExecutionDate|DateTime?|null|Date of first periodic execution|
+|periodicLastExecutionDate|DateTime?|null|Date of last periodic execution|
+|reason|string|""|Reason (Verwendungszweck)|
+|postingKey|int|0|Transfer Key (Textschlüssel, z.B. Spendenzahlung = 69)|
+|currency|Currency|Currency.EUR|Currency (Währung)|
+|executionDate|DateTime?|null|Execution date (Ausführungsdatum)|
+
+
+**Overload 3** *(Return type: string)*   
+Description: Creates a payload for exchange of bank/payment contact data
+
+|Parameter name|Type|Default|Description|
+|---|---|---|---|
+|authority|AuthorityType||Type of the bank transfer|
+|name|string||Name of the receiver (Empfänger)|
+|account|string|""|Bank account (Kontonummer)|
+|bnc|string|""|Bank institute (Bankleitzahl)|
+|iban|string|""|IBAN|
+|bic|string|""|BIC|
+|reason|string|""|Reason (Verwendungszweck)|
+
+**Overload 4** *(Return type: string)*   
+Description: Generic constructor used by overload 1 and 2. 
+
+|Parameter name|Type|Default|Description|
+|---|---|---|---|
+|authority|AuthorityType||Type of the bank transfer|
+|name|string||Name of the receiver (Empfänger)|
+|account|string||Bank account (Kontonummer)|
+|bnc|string||Bank institute (Bankleitzahl)|
+|iban|string||IBAN|
+|bic|string||BIC|
+|amount|decimal||Amount (Betrag)|
+|periodicTimeunit|string|""|Unit of intervall for payment ('M' = monthly, 'W' = weekly)|
+|periodicTimeunitRotation|int|0|Intervall for payment. This value is combined with 'periodicTimeunit'|
+|periodicFirstExecutionDate|DateTime?|null|Date of first periodic execution|
+|periodicLastExecutionDate|DateTime?|null|Date of last periodic execution|
+|creditorId|string|""|Creditor id (Gläubiger ID)|
+|mandateId|string|""|Manadate id (Mandatsreferenz)|
+|dateOfSignature|DateTime?|null|Signature date (Erteilungsdatum des Mandats)|
+|reason|string|""|Reason (Verwendungszweck)|
+|postingKey|int|0|Transfer Key (Textschlüssel, z.B. Spendenzahlung = 69)|
+|sepaReference|string|""|SEPA reference (SEPA-Referenz)|
+|currency|Currency|Currency.EUR|Currency (Währung)|
+|executionDate|DateTime?|null|Execution date (Ausführungsdatum)|
+|internalMode|int|0|Only used for internal state handdling|
+
+#### Good to know
+BezahlCode is a format which competes with the GiroCode. Both can be used for banking purposes but GiroCode is a little more common and newer. Nevertheless BezahlCode has some more features like periodic transfer and debits. So before choose one of both, check which one fits your needs and which one is better supported by your users and their QR code scanner apps.
+
 ### 3.2 Bitcoin Payment Address
+
+**Classname/Classfile:** BitcoinAddress / PayloadGenerator.cs
+
+#### When to use?
+Use this payload to share Bitcoin addresses or initiate  Bitcoin payments.
+
+#### How to use it - simple way
+
+```
+BitcoinAddress generator = new PayloadGenerator.BitcoinAddress("175tWpb8K1S7NmH4Zx6rewF9WQrcZv245W", 1.5d);
+string payload = generator.ToString();
+
+QRCodeGenerator qrGenerator = new QRCodeGenerator();
+QRCodeData qrCodeData = qrGenerator.CreateQrCode(payload, QRCodeGenerator.ECCLevel.Q);
+QRCode qrCode = new QRCode(qrCodeData);
+var qrCodeAsBitmap = qrCode.GetGraphic(20);
+```
+
+#### Parameter table
+There is 1 overload:
+
+**Overload 1** *(Return type: string)*   
+Description: Creates a Bitcoin address with or without amount to transfer and message.
+
+|Parameter name|Type|Default|Description|
+|---|---|---|---|
+|address|string||Bitcoin address of the payment receiver|
+|amount|double?||Amount of Bitcoins to transfer|
+|label|string|null|Reference label|
+|message|string|null|Referece text aka message|
+
+#### Good to know
+If you want to share only the Bitcoin address without any amount of Bitcoins, set the variable *amount* to *null*.
+
 ### 3.3 Bookmark
 ### 3.4 Calendar events (iCal/vEvent)
 ### 3.5 ContactData (MeCard/vCard)
