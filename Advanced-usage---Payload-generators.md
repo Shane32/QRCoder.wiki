@@ -402,11 +402,11 @@ Description: Generates the Girocode payload with different options.
 |name|string||Name of the Beneficiary.|
 |amount|decimal||Amount of the Credit Transfer in Euro. (Amount must be more than 0.01 and less than 999999999.99)|
 |remittanceInformation|string|""|Remittance Information (Purpose-/reference text). (optional)|
-|typeOfRemittance|TypeOfRemittance|TypeOfRemittance.Unstructured|Type of remittance information. Either structured (e.g. ISO 11649 RF Creditor Reference) and max. 35 chars or unstructured and max. 140 chars.|
+|typeOfRemittance|TypeOfRemittance|TypeOfRemittance. Unstructured|Type of remittance information. Either structured (e.g. ISO 11649 RF Creditor Reference) and max. 35 chars or unstructured and max. 140 chars.|
 |purposeOfCreditTransfer|string|""|Purpose of the Credit Transfer (optional)|
 |messageToGirocodeUser|string|""|Beneficiary to originator information. (optional)|
-|version|GirocodeVersion|GirocodeVersion.Version1|Girocode version. Either 001 or 002. Default: 001.|
-|encoding|GirocodeEncoding|GirocodeEncoding.ISO_8859_1|Encoding of the Girocode payload. Default: ISO-8859-1|
+|version|GirocodeVersion|GirocodeVersion. Version1|Girocode version. Either 001 or 002. Default: 001.|
+|encoding|GirocodeEncoding|GirocodeEncoding. ISO_8859_1|Encoding of the Girocode payload. Default: ISO-8859-1|
 
 #### Good to know
 **Important:** As per official specification QR codes with Girocode payloads have to be generated with ECC-Level M (15%).
