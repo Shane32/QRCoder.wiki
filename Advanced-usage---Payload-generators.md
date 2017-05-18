@@ -581,8 +581,8 @@ There are 0 special overloads. As can be seen in the example above these generat
 
 |Property name|Type|Default|Description|
 |---|---|---|---|
-|Type|OneTimePasswordAuthType|OneTimePasswordAuthType.TOTP|Type of the one-time-password. Either TOTP or HOTP|
-|Algorithm|OoneTimePasswordAuthAlgorithm|OoneTimePasswordAuthAlgorithm.SHA1|Algorith of the one-time-password. Either SHA1, SHA256 or SHA512|
+|Type|OneTimePassword AuthType|OneTimePasswordAuth Type.TOTP|Type of the one-time-password. Either TOTP or HOTP|
+|Algorithm|OoneTimePassword AuthAlgorithm|OoneTimePasswordAuth Algorithm.SHA1|Algorith of the one-time-password. Either SHA1, SHA256 or SHA512|
 |Issuer|string||The issuer's name|
 |Secret|string||The Base32 encoded secret key|
 |Label|string||The label|
@@ -746,8 +746,161 @@ This payload supports different output formats. In most cases/regions you should
 ***
 
 ### 3.16 SwissQrCode (ISO-20022)
+
+**Classname/Classfile:** WiFi / PayloadGenerator.cs
+
+#### When to use?
+Use it when you want to share WiFi credentials. Good for meetings, house partys and conventions.
+
+#### How to use it - simple way
+
+```
+SwissQrCode.Contact contactGeneral = new SwissQrCode.Contact("John Doe", "3003", "Bern", "CH", "Parlamentsgebäude", "1");
+SwissQrCode.Iban iban = new SwissQrCode.Iban("CH2609000000857666015", PayloadGenerator.SwissQrCode.Iban.IbanType.Iban);
+SwissQrCode.Reference reference = new SwissQrCode.Reference(SwissQrCode.Reference.ReferenceType.QRR, "990005000000000320071012303", SwissQrCode.Reference.ReferenceTextType.QrReference);
+SwissQrCode.Currency currency = SwissQrCode.Currency.CHF;
+decimal amount = 100.25m;
+
+SwissQrCode generator = new SwissQrCode(iban, currency, contactGeneral, reference, null, amount, null, null);
+string payload = generator.ToString();
+
+QRCodeGenerator qrGenerator = new QRCodeGenerator();
+QRCodeData qrCodeData = qrGenerator.CreateQrCode(payload, QRCodeGenerator.ECCLevel.M);
+QRCode qrCode = new QRCode(qrCodeData);
+var qrCodeAsBitmap = qrCode.GetGraphic(20, Color.Black, Color.White, (Bitmap)Bitmap.FromFile(Application.StartupPath + "\\CH-Kreuz_7mm.png"), 14, 1);
+```
+
+#### Parameter table
+There is 1 overload:
+
+**Overload 1**   
+Description: Generates a new Swiss Qr code.
+
+|Parameter name|Type|Default|Description|
+|---|---|---|---|
+|iban|Iban||IBAN object|
+|currency|Currency||Currency (either EUR or CHF)|
+|creditor|Contact||Creditor (payee) information|
+|reference|Reference||Reference information|
+|debitor|Contact|null|Debitor (payer) information|
+|amount|decimal?|null|Amount|
+|requestedDateOfPayment|DateTime?|null|Requested date of debitor's payment|
+|ultimateCreditor|Contact|null|Ultimate creditor information (use only in consultation with your bank!)|
+|alternativeProcedure1|string|null|Optional command for alternative processing mode - line 1|
+|alternativeProcedure2|string|null|Optional command for alternative processing mode - line 2|
+
+
+#### Good to know
+
+- **Important:** As per official specification Swiss QR codes have to be generated with ECC-Level M (15%).
+- **Important:** As per official specification a Swiss cross logo (can be downloaded [here](https://www.paymentstandards.ch/dam/downloads/swiss-cross.zip)) has to be drawn on the code with a size of ~14%. (Per spec the Swiss cross has to be 7mm per side and the Swiss Qr code should be printed with 46mm without queit zones or 49,2mm per side with quietzones. So we get 7/(49,2/100) = 14% icon size.)
+
+***
+
 ### 3.17 URL
+
+**Classname/Classfile:** Url / PayloadGenerator.cs
+
+#### When to use?
+Use it to share links/websites.
+
+#### How to use it - simple way
+
+```
+Url generator = new Url("https://github.com/codebude/QRCoder/");
+string payload = generator.ToString();
+
+QRCodeGenerator qrGenerator = new QRCodeGenerator();
+QRCodeData qrCodeData = qrGenerator.CreateQrCode(payload, QRCodeGenerator.ECCLevel.Q);
+QRCode qrCode = new QRCode(qrCodeData);
+var qrCodeAsBitmap = qrCode.GetGraphic(20);
+```
+
+#### Parameter table
+There is 1 overload:
+
+**Overload 1**   
+Description: Generates a link payload.
+
+|Parameter name|Type|Default|Description|
+|---|---|---|---|
+|url|string||Link url target|
+
+#### Good to know
+If you a domain (without http:// or https://) is given, the payload generater prefixes the given *url* with http://.
+
+***
+
 ### 3.18 WhatsAppMessage
+
+**Classname/Classfile:** WhatsAppMessage / PayloadGenerator.cs
+
+#### When to use?
+Use it to share your WhatApp pre-composed WhatsAppMessages. Once scanned, the QR code opens a WhatsApp chat with the given message.
+
+#### How to use it - simple way
+
+```
+WhatsAppMessage generator = new WhatsAppMessage("Hi John, what do you think about QR codes?");
+string payload = generator.ToString();
+
+QRCodeGenerator qrGenerator = new QRCodeGenerator();
+QRCodeData qrCodeData = qrGenerator.CreateQrCode(payload, QRCodeGenerator.ECCLevel.Q);
+QRCode qrCode = new QRCode(qrCodeData);
+var qrCodeAsBitmap = qrCode.GetGraphic(20);
+```
+
+#### Parameter table
+There is 1 overload:
+
+**Overload 1**   
+Description: Generates a new WhatsApp message.
+
+|Parameter name|Type|Default|Description|
+|---|---|---|---|
+|message|string||The message text|
+
+#### Good to know
+Unfortunately it is impossible to handover a contact/phonenumber, because WhatsApp only accepts its internal contact ids, which can't be known at time of QR code creation.
+
+***
+
 ### 3.19 WiFi
+
+**Classname/Classfile:** WiFi / PayloadGenerator.cs
+
+#### When to use?
+Use it when you want to share WiFi credentials. Good for meetings, house partys and conventions.
+
+#### How to use it - simple way
+
+```
+WiFi generator = new WiFi("My-WiFis-Name", "s3cr3t-p4ssw0rd", WiFi.Authentication.WPA);
+string payload = generator.ToString();
+
+QRCodeGenerator qrGenerator = new QRCodeGenerator();
+QRCodeData qrCodeData = qrGenerator.CreateQrCode(payload, QRCodeGenerator.ECCLevel.Q);
+QRCode qrCode = new QRCode(qrCodeData);
+var qrCodeAsBitmap = qrCode.GetGraphic(20);
+```
+
+#### Parameter table
+There is 1 overload:
+
+**Overload 1**   
+Description: Generates WiFi login credentials.
+
+|Parameter name|Type|Default|Description|
+|---|---|---|---|
+|ssid|string||SSID of the WiFi network|
+|password|string||Password of the WiFi network|
+|authenticationMode|Authentication||Authentification mode (WEP, WPA, WPA2)|
+|isHiddenSSID|bool|false|Set flag, if the WiFi network hides its SSID|
+
+
+#### Good to know
+Don't get confused when choosing *authenticationMode*-parameter. The value *WiFi.Authentication.WPA* also includes not only WPA but also WPA2!
+
+***
 
 ## 4. Development of own payload types
