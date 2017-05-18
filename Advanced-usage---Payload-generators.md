@@ -747,10 +747,10 @@ This payload supports different output formats. In most cases/regions you should
 
 ### 3.16 SwissQrCode (ISO-20022)
 
-**Classname/Classfile:** WiFi / PayloadGenerator.cs
+**Classname/Classfile:** SwissQRCode / PayloadGenerator.cs
 
 #### When to use?
-Use it when you want to share WiFi credentials. Good for meetings, house partys and conventions.
+Opens a banking app for bank transfer or donations. Mostly common in Switzerland. Will be part of the new "QR-Rechnung" (former Einzahlungsschein). Note: Take care of the advices from the "Good to know" section.
 
 #### How to use it - simple way
 
