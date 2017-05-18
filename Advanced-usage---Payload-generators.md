@@ -384,7 +384,7 @@ Girocode generator = new Girocode("DE33100205000001194700", "BFSWDE33BER", "Wiki
 string payload = generator.ToString();
 
 QRCodeGenerator qrGenerator = new QRCodeGenerator();
-QRCodeData qrCodeData = qrGenerator.CreateQrCode(payload, QRCodeGenerator.ECCLevel.Q);
+QRCodeData qrCodeData = qrGenerator.CreateQrCode(payload, QRCodeGenerator.ECCLevel.M);
 QRCode qrCode = new QRCode(qrCodeData);
 var qrCodeAsBitmap = qrCode.GetGraphic(20);
 ```
@@ -409,6 +409,8 @@ Description: Generates the Girocode payload with different options.
 |encoding|GirocodeEncoding|GirocodeEncoding.ISO_8859_1|Encoding of the Girocode payload. Default: ISO-8859-1|
 
 #### Good to know
+**Important:** As per official specification QR codes with Girocode payloads have to be generated with ECC-Level M (15%).
+
 Girocode competes (atleast for German-speaking countries) with the Bezahlcode. Even if Girocode has less features, it is more common than Bezahlcode. So choose the right payload type in respect of your users and the features you want to use.
 
 ***
@@ -472,7 +474,7 @@ n/a
 **Classname/Classfile:** MMS / PayloadGenerator.cs
 
 #### When to use?
-Use it when you want to compose a MMS (message). You can choose if you want to prepare the message or just let the QR code open the messaging app with the right phonenumber.
+Use it when you want to compose a MMS (message). You can choose if you want to prepare the message or just let the QR code open the messaging app with the correct phonenumber.
 
 #### How to use it - simple way
 
@@ -513,7 +515,7 @@ This payload type supports (as some of the other payload types, too) different o
 
 ### 3.10 Monero address/payment
 
-**Classname/Classfile:** XXX / PayloadGenerator.cs
+**Classname/Classfile:** MoneroTransaction / PayloadGenerator.cs
 
 #### When to use?
 This payload opens the user's Monero client/app and prefills its dialog with the given data. Either you pass only the Monero address or you add complete payment/transaction details.
@@ -594,9 +596,155 @@ The payload generator builds the correct payload for you, but it can't/doesn't c
 ***
 
 ### 3.12 Phonenumber
+
+**Classname/Classfile:** PhoneNumber / PayloadGenerator.cs
+
+#### When to use?
+Use it, when you wan't to share a phonenumber or when you want to use the QR code as CTA (call-to-action). Once scanned, the code opens the dialer app on the phone.
+
+#### How to use it - simple way
+
+```
+PhoneNumber generator = new PhoneNumber("+491701234567");
+string payload = generator.ToString();
+
+QRCodeGenerator qrGenerator = new QRCodeGenerator();
+QRCodeData qrCodeData = qrGenerator.CreateQrCode(payload, QRCodeGenerator.ECCLevel.Q);
+QRCode qrCode = new QRCode(qrCodeData);
+var qrCodeAsBitmap = qrCode.GetGraphic(20);
+```
+
+#### Parameter table
+There is 1 overload:
+
+**Overload 1**   
+Description: Generates a phone call payload.
+
+|Parameter name|Type|Default|Description|
+|---|---|---|---|
+|number|string||Phonenumber of the receiver|
+
+#### Good to know
+There is no right or wrong formatting of the given phonenumber. Type the number in this way, you would type it into your phone's dialer.
+
+***
+
 ### 3.13 Shadowsocks configuration
+
+**Classname/Classfile:** ShadowSocksConfig / PayloadGenerator.cs
+
+#### When to use?
+Use it to share ShadowSocks (Proxy) configurations. When scanned, the QR scanner app should start the ShadowSocks with the given configuration.
+
+#### How to use it - simple way
+
+```
+ShadowSocksConfig generator = new ShadowSocksConfig("45.78.47.87", 443, "laozhang", ShadowSocksConfig.Method.Aes256Cb);
+string payload = generator.ToString();
+
+QRCodeGenerator qrGenerator = new QRCodeGenerator();
+QRCodeData qrCodeData = qrGenerator.CreateQrCode(payload, QRCodeGenerator.ECCLevel.Q);
+QRCode qrCode = new QRCode(qrCodeData);
+var qrCodeAsBitmap = qrCode.GetGraphic(20);
+```
+
+#### Parameter table
+There is 1 overload:
+
+**Overload 1**   
+Description: Generates a ShadowSocks configuration QR code payload.
+
+|Parameter name|Type|Default|Description|
+|---|---|---|---|
+|hostname|string||Hostname of the ShadowSocks proxy|
+|port|int||Port of the ShadowSocks proxy|
+|password|string||Password of the SS proxy|
+|method|Method||Encryption type|
+|tag|string|null|Optional tag line|
+
+#### Good to know
+The value of *port* must be in the range within 1 and 65535. The *tag* parameter is optional.
+
+***
+
 ### 3.14 Skype call
+
+**Classname/Classfile:** SkypeCall / PayloadGenerator.cs
+
+#### When to use?
+Use it when you want to initiate Skype calls. When scanned, the QR scanner app opens skype and calls the user given to the payload generator.
+
+#### How to use it - simple way
+
+```
+SkypeCall generator = new SkypeCall("johndoe");
+string payload = generator.ToString();
+
+QRCodeGenerator qrGenerator = new QRCodeGenerator();
+QRCodeData qrCodeData = qrGenerator.CreateQrCode(payload, QRCodeGenerator.ECCLevel.Q);
+QRCode qrCode = new QRCode(qrCodeData);
+var qrCodeAsBitmap = qrCode.GetGraphic(20);
+```
+
+#### Parameter table
+There is 1 overload:
+
+**Overload 1**   
+Description: Creates a skype call action payload.
+
+|Parameter name|Type|Default|Description|
+|---|---|---|---|
+|skypeUsername|string||Skype username which will be called|
+
+#### Good to know
+n/a
+
+***
+
 ### 3.15 SMS
+
+**Classname/Classfile:** SMS / PayloadGenerator.cs
+
+#### When to use?
+Use it when you want to compose a SMS (message). You can choose if you want to create the message including text or just let the QR code open the messaging app with the given phonenumber.
+
+#### How to use it - simple way
+
+```
+SMS generator = new SMS("+491701234567", "Hi John, do you remember SMS?");
+string payload = generator.ToString();
+
+QRCodeGenerator qrGenerator = new QRCodeGenerator();
+QRCodeData qrCodeData = qrGenerator.CreateQrCode(payload, QRCodeGenerator.ECCLevel.Q);
+QRCode qrCode = new QRCode(qrCodeData);
+var qrCodeAsBitmap = qrCode.GetGraphic(20);
+```
+
+#### Parameter table
+There are 2 overloads:
+
+**Overload 1**   
+Description: Generates a new SMS for the given contact.
+
+|Parameter name|Type|Default|Description|
+|---|---|---|---|
+|number|string||Receiver phone number|
+|encoding|SMSEncoding|SMSEncoding.SMS|Encoding type|
+
+**Overload 2**   
+Description: (Pre-)composes a new SMS for the given contact with the given message (=subject).
+
+|Parameter name|Type|Default|Description|
+|---|---|---|---|
+|number|string||Receiver phone number|
+|subject|string||Text of the SMS|
+|encoding|SMSEncoding|SMSEncoding.SMS|Encoding type|
+
+#### Good to know
+This payload supports different output formats. In most cases/regions you should use the *SMSEncoding.SMS*-type, which should work with the most scanner apps.
+
+***
+
 ### 3.16 SwissQrCode (ISO-20022)
 ### 3.17 URL
 ### 3.18 WhatsAppMessage
