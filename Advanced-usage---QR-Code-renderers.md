@@ -91,7 +91,7 @@ There are four different overloads:
 This renderer is the way to go, if you want to draw an icon onto the QR Code.In most cases this renderer fits the needs very well.
 
 
-## 2.3 AsciiQRCode-Renderer in detail
+## 2.2 AsciiQRCode-Renderer in detail
 **Classname/Classfile:** AsciiQRCode / AsciiQRCode.cs
 
 #### When to use?
