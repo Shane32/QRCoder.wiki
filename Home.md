@@ -40,6 +40,7 @@ If you don't like flexibility or just want to get fast results, don't panic. For
 At the moment the following renderers are implemented:
 
 * QRCode (Returns a Bitmap object which can be saved as .bmp, .jpg, .png, .gif, ...)
+* AsciiQRCode (Returns a string or string[] which contains the QR code as "ASCII art", build just out of ASCII chars.)
 * Base64QRCode (Returns the QR Code as Base64 image which can be embedded in websites, etc.)
 * BitmapByteQRCode (Returns a Byte-Array which contains a Bitmap. This works as best on platforms which don't support System.Drawing)
 * SvgQRCode (Returns a String which contains the QR Code as SVG vector graphic)
