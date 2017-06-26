@@ -1,11 +1,11 @@
 1. [Introduction to the "QR Code Renderers"](#1-introduction-to-the-qr-code-renderers)
 2. [Overview of the different Renderers](#2-overview-of-the-different-renderers)  
    2.1. [QRCode-Renderer in detail](#21-qrcode-renderer-in-detail)    
-   2.2. [AsciiQrCode-Renderer in detail](#21-asciiqrcode-renderer-in-detail)    
-   2.3. [Base64QRCode-Renderer in detail](#22-base64qrcode-renderer-in-detail)    
-   2.4. [BitmapByteQRCode-Renderer in detail](#23-bitmapbyteqrcode-renderer-in-detail)    
-   2.5. [SvgQRCode-Renderer in detail](#24-svgqrcode-renderer-in-detail)    
-   2.6. [UnityQRCode-Renderer in detail](#25-unityqrcode-renderer-in-detail)    
+   2.2. [AsciiQrCode-Renderer in detail](#22-asciiqrcode-renderer-in-detail)    
+   2.3. [Base64QRCode-Renderer in detail](#23-base64qrcode-renderer-in-detail)    
+   2.4. [BitmapByteQRCode-Renderer in detail](#24-bitmapbyteqrcode-renderer-in-detail)    
+   2.5. [SvgQRCode-Renderer in detail](#25-svgqrcode-renderer-in-detail)    
+   2.6. [UnityQRCode-Renderer in detail](#26-unityqrcode-renderer-in-detail)    
 
 
 
