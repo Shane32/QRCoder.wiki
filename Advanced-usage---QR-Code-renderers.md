@@ -1,10 +1,11 @@
 1. [Introduction to the "QR Code Renderers"](#1-introduction-to-the-qr-code-renderers)
 2. [Overview of the different Renderers](#2-overview-of-the-different-renderers)  
    2.1. [QRCode-Renderer in detail](#21-qrcode-renderer-in-detail)    
-   2.2. [Base64QRCode-Renderer in detail](#22-base64qrcode-renderer-in-detail)    
-   2.3. [BitmapByteQRCode-Renderer in detail](#23-bitmapbyteqrcode-renderer-in-detail)    
-   2.4. [SvgQRCode-Renderer in detail](#24-svgqrcode-renderer-in-detail)    
-   2.5. [UnityQRCode-Renderer in detail](#25-unityqrcode-renderer-in-detail)    
+   2.2. [AsciiQrCode-Renderer in detail](#21-asciiqrcode-renderer-in-detail)    
+   2.3. [Base64QRCode-Renderer in detail](#22-base64qrcode-renderer-in-detail)    
+   2.4. [BitmapByteQRCode-Renderer in detail](#23-bitmapbyteqrcode-renderer-in-detail)    
+   2.5. [SvgQRCode-Renderer in detail](#24-svgqrcode-renderer-in-detail)    
+   2.6. [UnityQRCode-Renderer in detail](#25-unityqrcode-renderer-in-detail)    
 
 
 
@@ -25,6 +26,7 @@ Before we have a look at each of the renderers, let's have a quick look onto the
 | Name | Where to use? | Output Format |
 | --- | --- | --- |
 |QRCode|In full .NET Framework environments|Bitmap-object (System.Drawing.Bitmap)|
+|AsciiQrCode|In .NET Standard / .NET Core environments|String (QR Code encoded as ASCII chars)|
 |Base64QRCode|In full .NET Framework environments|String (QR Code encoded as Base64)|
 |BitmapByteQRCode|In .NET Standard / .NET Core environments|Byte-Array containing RAW-Bitmap|
 |SvgQRCode|In full .NET Framework environments|String (QR Coded as SVG vector graphic)|
@@ -89,7 +91,59 @@ There are four different overloads:
 This renderer is the way to go, if you want to draw an icon onto the QR Code.In most cases this renderer fits the needs very well.
 
 
-## 2.2 Base64QRCode-Renderer in detail
+## 2.3 AsciiQRCode-Renderer in detail
+**Classname/Classfile:** AsciiQRCode / AsciiQRCode.cs
+
+#### When to use?
+Useful for web- and retro-environments. By use of this encoder you get a QR code encoded as string just build out of ASCII chars.
+
+#### How to use it - simple way
+```
+QRCodeGenerator qrGenerator = new QRCodeGenerator();
+QRCodeData qrCodeData = qrGenerator.CreateQrCode("The text which should be encoded.", QRCodeGenerator.ECCLevel.Q);
+AsciiQRCode qrCode = new AsciiQRCode(qrCodeData);
+string qrCodeAsAsciiArt = qrCode.GetGraphic(1);
+```
+
+#### Parameter table
+There are four different overloads:
+
+**Overload 1** *(Return type: string)*
+
+|Parameter name|Type|Default|Description|
+|---|---|---|---|
+|repeatPerModule|int||Number of repeated darkColorString/whiteSpaceString per module.|
+
+**Overload 2** *(Return type: string)*
+
+|Parameter name|Type|Default|Description|
+|---|---|---|---|
+|repeatPerModule|int||Number of repeated darkColorString/whiteSpaceString per module.|
+|darkColorString|string||String for use as dark color modules. In case of string make sure whiteSpaceString has the same length.|
+|whiteSpaceString|string||String for use as white modules (whitespace). In case of string make sure darkColorString has the same length.|
+|endOfLine|string|"\n"|End of line separator. (Default: \n)|
+
+**Overload 3** *(Return type: string[])*
+
+|Parameter name|Type|Default|Description|
+|---|---|---|---|
+|repeatPerModule|int||Number of repeated darkColorString/whiteSpaceString per module.|
+
+
+**Overload 4** *(Return type: string[])*
+
+|Parameter name|Type|Default|Description|
+|---|---|---|---|
+|repeatPerModule|int||Number of repeated darkColorString/whiteSpaceString per module.|
+|darkColorString|string||String for use as dark color modules. In case of string make sure whiteSpaceString has the same length.|
+|whiteSpaceString|string||String for use as white modules (whitespace). In case of string make sure darkColorString has the same length.|
+
+
+#### Good to know
+If you use overload 2 or 4 you should take care that the string length of *darkColorString* equals the string length of *whiteSpaceString*. Also you should keep in mind that this type of rendering only works when shown in a so called "Monospace" font.
+
+
+## 2.3 Base64QRCode-Renderer in detail
 **Classname/Classfile:** Base64QRCode / Base64QRCode.cs
 
 #### When to use?
@@ -156,7 +210,7 @@ var htmlPictureTag =  $"<img alt=\"Embedded QR Code\" src=\"data:image/{imgType.
 ```
 
 
-## 2.3 BitmapByteQRCode-Renderer in detail
+## 2.4 BitmapByteQRCode-Renderer in detail
 **Classname/Classfile:** BitmapByteQRCode / BitmapByteQRCode.cs
 
 #### When to use?
@@ -206,7 +260,7 @@ There is one overload:
 Since this method shall be 100% platform independent the Bitmap in the byte[] is created manually byte by byte. So this renderer doesn't offer any fancy parameters right now. If you are an Bitmap expert feel free to improve the code. If you aren't but want a cool QR code, use the QR code module matrix and create your own renderer.
 
 
-## 2.4 SvgQRCode-Renderer in detail
+## 2.5 SvgQRCode-Renderer in detail
 **Classname/Classfile:** SvgQRCode / SvgQRCode.cs
 
 #### When to use?
@@ -276,7 +330,7 @@ There are six overloads:
 The string returned just contains the plain SVG. You can save it to file via *StreamWriter*-class or *File.WriteAllText*-method or you can embed into a website. But don't forget to write the correct tags around the SVG string. (Have a look [here](https://www.sitepoint.com/add-svg-to-web-page/).)
 
 
-## 2.5 UnityQRCode-Renderer in detail
+## 2.6 UnityQRCode-Renderer in detail
 **Classname/Classfile:** UnityQRCode / UnityQRCode.cs
 
 #### When to use?
