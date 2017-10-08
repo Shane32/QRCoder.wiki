@@ -4,8 +4,9 @@
    2.2. [AsciiQrCode-Renderer in detail](#22-asciiqrcode-renderer-in-detail)    
    2.3. [Base64QRCode-Renderer in detail](#23-base64qrcode-renderer-in-detail)    
    2.4. [BitmapByteQRCode-Renderer in detail](#24-bitmapbyteqrcode-renderer-in-detail)    
-   2.5. [SvgQRCode-Renderer in detail](#25-svgqrcode-renderer-in-detail)    
-   2.6. [UnityQRCode-Renderer in detail](#26-unityqrcode-renderer-in-detail)    
+   2.5. [PngByteQRCode-Renderer in detail](#25-pngbyteqrcode-renderer-in-detail)    
+   2.6. [SvgQRCode-Renderer in detail](#26-svgqrcode-renderer-in-detail)    
+   2.7. [UnityQRCode-Renderer in detail](#27-unityqrcode-renderer-in-detail)    
 
 
 
@@ -26,9 +27,10 @@ Before we have a look at each of the renderers, let's have a quick look onto the
 | Name | Where to use? | Output Format |
 | --- | --- | --- |
 |QRCode|In full .NET Framework environments|Bitmap-object (System.Drawing.Bitmap)|
-|AsciiQrCode|In .NET Standard / .NET Core environments|String (QR Code encoded as ASCII chars)|
+|AsciiQrCode|In .NET Standard/.NET Core/Third-Party environments|String (QR Code encoded as ASCII chars)|
 |Base64QRCode|In full .NET Framework environments|String (QR Code encoded as Base64)|
-|BitmapByteQRCode|In .NET Standard / .NET Core environments|Byte-Array containing RAW-Bitmap|
+|BitmapByteQRCode|In .NET Standard/.NET Core/Third-Party environments|Byte-Array containing raw Bitmap|
+|PngByteQRCode|In .NET Standard/.NET Core/Third-Party environments|Byte-Array containing raw PNG image|
 |SvgQRCode|In full .NET Framework environments|String (QR Coded as SVG vector graphic)|
 |UnityQRCode|In full .NET Framework environments|Texture2D (UnityEngine.Texture2D)|
 
@@ -214,7 +216,7 @@ var htmlPictureTag =  $"<img alt=\"Embedded QR Code\" src=\"data:image/{imgType.
 **Classname/Classfile:** BitmapByteQRCode / BitmapByteQRCode.cs
 
 #### When to use?
-When using the PCL version of the QRCoder (e.g. in mobile projects) this is the only available renderer. It returns the QR code as byte-array which contains a Bitmap graphic. Since many of the platforms where the PCL library is available have different implementations of Bitmap class, but nearly any platform can create an image from byte[], this is some way of dealing with images cross-platforms.
+When using the PCL version of the QRCoder (e.g. in mobile projects) this is, besides *PngByteQRCode*, the only available renderer. It returns the QR code as byte-array which contains a Bitmap graphic. Since many of the platforms where the PCL library is available have different implementations of Bitmap class, but nearly any platform can create an image from byte[], this is some way of dealing with images cross-platforms.
 
 #### How to use it - simple way
 ```
@@ -248,7 +250,7 @@ using (InMemoryRandomAccessStream stream = new InMemoryRandomAccessStream())
 ```
 
 #### Parameter table
-There is one overload:
+There are two overloads:
 
 **Overload 1** *(Return type: byte[])*
 
@@ -256,11 +258,79 @@ There is one overload:
 |---|---|---|---|
 |pixelsPerModule|int||The pixel size each b/w module is drawn|
 
+**Overload 2** *(Return type: byte[])*
+
+|Parameter name|Type|Default|Description|
+|---|---|---|---|
+|pixelsPerModule|int||The pixel size each b/w module is drawn|
+|darkColorRgba|byte[]||The color of the dark modules, as RGB array|
+|lightColorRgba|byte[]||The color of the light modules, as RGB array|
+
+
 #### Good to know
 Since this method shall be 100% platform independent the Bitmap in the byte[] is created manually byte by byte. So this renderer doesn't offer any fancy parameters right now. If you are an Bitmap expert feel free to improve the code. If you aren't but want a cool QR code, use the QR code module matrix and create your own renderer.
 
 
-## 2.5 SvgQRCode-Renderer in detail
+## 2.5 PngByteQRCode-Renderer in detail
+**Classname/Classfile:** PngByteQRCode / PngByteQRCode.cs
+
+#### When to use?
+When using the PCL version of the QRCoder (e.g. in mobile projects) this is, besides *BitmapByteQRCode*, the available renderer. It returns the QR code as byte-array which contains a PNG graphic. Since many of the platforms where the PCL library is available have different implementations of Imaging classes, but nearly any platform can create an image from byte[] (or write a byte-array to file), this is some way of dealing with images cross-platforms.
+
+#### How to use it - simple way
+```
+QRCodeGenerator qrGenerator = new QRCodeGenerator();
+QRCodeData qrCodeData = qrGenerator.CreateQrCode("The text which should be encoded.", QRCodeGenerator.ECCLevel.Q);
+PngByteQRCode qrCode = new PngByteQRCode(qrCodeData);
+byte[] qrCodeAsPngByteArr = qrCode.GetGraphic(20);
+
+//From here on, you can implement your platform-dependent byte[]-to-image code 
+
+//e.g. Windows 10 - Full .NET Framework
+Bitmap bmp;
+using (var ms = new MemoryStream(qrCodeAsPngByteArr))
+{
+    qrCodeImage = new Bitmap(ms);
+}
+
+//e.g. Windows 10 Universal App (UAP)
+using (InMemoryRandomAccessStream stream = new InMemoryRandomAccessStream())
+{
+    using (DataWriter writer = new DataWriter(stream.GetOutputStreamAt(0)))
+    {
+    	writer.WriteBytes(qrCodeAsPngByteArr);
+        await writer.StoreAsync();
+    }
+    var image = new BitmapImage();
+    await image.SetSourceAsync(stream);
+
+    imageViewer.Source = image;
+}
+```
+
+#### Parameter table
+There are two overloads:
+
+**Overload 1** *(Return type: byte[])*
+
+|Parameter name|Type|Default|Description|
+|---|---|---|---|
+|pixelsPerModule|int||The pixel size each b/w module is drawn|
+
+**Overload 2** *(Return type: byte[])*
+
+|Parameter name|Type|Default|Description|
+|---|---|---|---|
+|pixelsPerModule|int||The pixel size each b/w module is drawn|
+|darkColorRgba|byte[]||The color of the dark modules, as RGB array|
+|lightColorRgba|byte[]||The color of the light modules, as RGB array|
+
+
+#### Good to know
+Since this method shall be 100% platform independent the Png in the byte[] is created manually byte by byte. So this renderer doesn't offer any fancy parameters right now. If you are an Png expert feel free to improve the code. If you aren't but want a cool QR code, use the QR code module matrix and create your own renderer.
+
+
+## 2.6 SvgQRCode-Renderer in detail
 **Classname/Classfile:** SvgQRCode / SvgQRCode.cs
 
 #### When to use?
@@ -330,7 +400,7 @@ There are six overloads:
 The string returned just contains the plain SVG. You can save it to file via *StreamWriter*-class or *File.WriteAllText*-method or you can embed into a website. But don't forget to write the correct tags around the SVG string. (Have a look [here](https://www.sitepoint.com/add-svg-to-web-page/).)
 
 
-## 2.6 UnityQRCode-Renderer in detail
+## 2.7 UnityQRCode-Renderer in detail
 **Classname/Classfile:** UnityQRCode / UnityQRCode.cs
 
 #### When to use?
