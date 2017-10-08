@@ -43,6 +43,7 @@ At the moment the following renderers are implemented:
 * AsciiQRCode (Returns a string or string[] which contains the QR code as "ASCII art", build just out of ASCII chars.)
 * Base64QRCode (Returns the QR Code as Base64 image which can be embedded in websites, etc.)
 * BitmapByteQRCode (Returns a Byte-Array which contains a Bitmap. This works as best on platforms which don't support System.Drawing)
+* PngByteQRCode (Returns a Byte-Array which contains a PNG image. This works as best on platforms which don't support System.Drawing)
 * SvgQRCode (Returns a String which contains the QR Code as SVG vector graphic)
 * UnityQRCode (Returns a Texture2D object for usage in Unity projects)
 
@@ -51,6 +52,6 @@ We would be proud to see your renderer in this list, too. So feel free to write 
 ## 5. What makes QRCoder special?
 Let us just list some points:
 * Single .dll solution
-* Multi-platform (through .NET 3.5, .NET 4.0 and PCL versions)
+* Multi-platform (through .NET 3.5, .NET 4.0, .NET Standard 2.0 and PCL versions - all included in the main NuGET package)
 * Multiple output formats (see the paragraph about renderers above)
 * Massive payload generator which support a lot of special payload types 
