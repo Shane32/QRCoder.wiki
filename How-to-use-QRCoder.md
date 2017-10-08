@@ -8,7 +8,7 @@
 
 ## 1. Introduction
 
-As described on the wiki's [home page](/home#how-does-qrcoders-architecture-look) the usage of QRCoder is really easy. To produce a QR Code you need only some lines of code. But if you want, you can parametrize nearly every thing. So this part of the wiki is split into simple- and advanced usage. For a quick start just read the next two paragraphs. If you want to go in detail, just have a look at the [advanced usage examples](#advanced-usage).
+As described on the wiki's [home page](/home#how-does-qrcoders-architecture-look) the usage of QRCoder is really easy. To produce a QR Code you need only some lines of code. But if you want, you can parametrize nearly every thing. So this part of the wiki is split into simple- and advanced usage. For a quick start just read the next two paragraphs. If you want to go in detail, just have a look at the [advanced usage examples](#4-advanced-usage).
 
 ## 2. Installation
 #### 2.1 Via NuGet Package Manager
