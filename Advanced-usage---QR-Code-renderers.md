@@ -322,8 +322,8 @@ There are two overloads:
 |Parameter name|Type|Default|Description|
 |---|---|---|---|
 |pixelsPerModule|int||The pixel size each b/w module is drawn|
-|darkColorRgba|byte[]||The color of the dark modules, as RGB array|
-|lightColorRgba|byte[]||The color of the light modules, as RGB array|
+|darkColorRgba|byte[]||The color of the dark modules, as RGB(A) array|
+|lightColorRgba|byte[]||The color of the light modules, as RGB(A) array|
 
 
 #### Good to know
