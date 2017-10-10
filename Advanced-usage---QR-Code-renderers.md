@@ -11,7 +11,7 @@
 
 
 ## 1. Introduction to the "QR Code Renderers"
-As explained in the [architectural overview](/home#how-does-qrcoders-architecture-look), the QRCoder separates data/information from output/representation. So in data/core layer you create the QR Code information:
+As explained in the [architectural overview](https://github.com/codebude/QRCoder/wiki#4-how-does-qrcoders-architecture-look), the QRCoder separates data/information from output/representation. So in data/core layer you create the QR Code information:
 
 ```
 CodeGenerator qrGenerator = new QRCodeGenerator();
