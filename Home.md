@@ -1,7 +1,7 @@
 ![QRCoder Logo](/codebude/QRCoder/wiki/images/Logo.png "QRCoder Logo")
 
 1. [What is QRCoder?](#1-what-is-qrcoder)  
-1.1 [How to use QRCoder?](#11-how-to-use-qrcoder)  
+1.1. [How to use QRCoder?](#11-how-to-use-qrcoder)  
 2. [What can and can't QRCoder do for you?](#2-what-can-and-cant-qrcoder-do-for-you)
 3. [On which systems is QRCoder available?](#3-on-which-systems-is-qrcoder-available)
 4. [How does QRCoder's architecture look?](#4-how-does-qrcoders-architecture-look)
@@ -12,7 +12,7 @@ QRCoder is a .NET library, completely written in C#, which enables you to genera
 
 Although simplicity is one of the main goals, QRCoder is really flexible - in both "output formats" as well as in "payload types". Payload types? Yes, QRCoder brings its own "payload generator", which helps you to create a big list of different payload types to generate special QR codes like "WiFi QR Codes", "Girocodes", "SwissQRCodes" and many more (see [full list of payload generators](https://github.com/codebude/QRCoder/wiki/Advanced-usage---Payload-generators)).
 
-### 1.1 How to use QRCoder?
+### 1.1. How to use QRCoder?
 
 If you are not interested in general-/background information, but want to start coding right now, then have a look at our ["How to"-Page](https://github.com/codebude/QRCoder/wiki/How-to-use-QRCoder).
 
