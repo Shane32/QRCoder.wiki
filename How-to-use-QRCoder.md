@@ -69,6 +69,7 @@ Now, since you know the basic usage, let's have a look at the advanced "skills" 
 
 ### Graphics related articles
 - [Advanced usage: Different output formats / the renderers](Advanced-usage---QR-Code-renderers)
+- [Advanced usage: QR Code raw data export](Advanced-usage---QR-Code-raw-data-export)
 - Advanced usage: How to write your own QR Code renderer (*coming soon*)
 
 ### Content (payload) related articles
