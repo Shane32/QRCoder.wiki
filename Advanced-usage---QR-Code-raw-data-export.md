@@ -57,14 +57,14 @@ The third byte has the value 0x00 - always. It's used as terminator between the 
 **Byte[4]:**
 The fourth byte contains the side length of the QR code which is saved in the raw data file. For example have a look at the following image. It consists out of 8 white "border blocks" (=quietZone) + 21 QR code modules per row. In this case the fourth byte had a value of 29.  
 
-![QR code sample side-length](https://abload.de/img/qr-code-sidelengthviu7i.png)
+![QR code sample side-length](https://raw.githubusercontent.com/codebude/QRCoder/master/.github/docu/qr-code-sidelength.png)
 
 **Bytes[5-n]:**
 The bytes from index 5 up to the end of file contains the modules. Each byte contains 8 modules - one per bit. Whereby a one means that the module is black and a 0 means that a module is white.
 
 To read the QR code data simply read the bytes from the 5th byte to the end, bit-wise and print them from left to right. Every X (X = sidelength = 4th byte of raw file) bit, begin a new row while plotting the modules. To get a better understanding let's have a look onto the following picture:  
 
-![QR code sample encoding](https://abload.de/img/qr-code-raw-format-exioucs.png)
+![QR code sample encoding](https://raw.githubusercontent.com/codebude/QRCoder/master/.github/docu/qr-code-raw-format-example.png)
 The image shows one sample byte of encoded raw data. If you would read a byte with decimal value 91 then this would correspond to the binary value of 01011011 which again can be interpreted as QR code modules as show in the picture.
 
 
