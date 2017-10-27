@@ -1,79 +1,77 @@
 1. [What is the "raw data"-export](#1-what-is-the-raw-data-export)
 2. [When to use raw data export?](#2-when-to-use-raw-data-export)  
-3. [Structure of the raw data (file format)](#3-structure-of-the-raw-data-file-format)   
+3. [Byte Structure of the raw data (file format)](#3-byte-structure-of-the-raw-data-file-format)   
 4. [How to export raw data](#4-how-to-export-raw-data)  
 5. [How to import raw data](#5-how-to-import-raw-data)  
 
 ***
 
 ## 1. What is the "raw data"-export  
-The raw data export is a functionalty of the QRCoder lib which enables you to export the raw QRCode data. To understand what this raw data contains, let's have a look at process when creating QR codes with QRCoder. It contains three simple steps.
+The raw data export is a functionalty of the QRCoder lib which enables exporting raw QRCode data in a small, optionally compressed, logical format which can be imported for later renders.
 
-1. Instantiate *QRCodeGenerator*-class.
-2. Call *CreateQrCode*-method of the generator and pass your text-to-be-encoded (=payload) and parameters to it. It will return a QRCodeData-object.
-3. Pass the QRCodeData-object, which contains the information about all modules (=black and white dots of the QR code), to one of the renderer classes (e.g. QRCode), call *GetGraphic*-method and get back a QR code image.
+To do this,
+1. Instantiate *QRCodeGenerator*-class
+2. Call the *CreateQrCode*-method of *QRCodeGenerator* and pass in your text-to-be-encoded (=payload) and parameters. This will return a QRCodeData-object
+3. Pass the *QRCodeData*-object, which contains the information, to one of the renderer classes (e.g. QRCode)
+4. Call *GetGraphic*-method and get back a *Bitmap*-object QR Code image  
 
-In code this three steps look like:
+In code, these four steps look like:
 ```
 //Step 1
 QRCodeGenerator qrGenerator = new QRCodeGenerator();
 //Step 2
 QRCodeData qrCodeData = qrGenerator.CreateQrCode("Text to be encoded.", QRCodeGenerator.ECCLevel.Q);
-//Step 3
+//Step 3 & 4
 QRCode qrCode = new QRCode(qrCodeData);
 Bitmap qrCodeImage = qrCode.GetGraphic(20);
 ```
-So the *QRCodeGenerator* does all the hard calculation work for us. QRCodeData is the almost ready QR code in a standardized format, so that every rendering class can expect the same input.
+The *QRCodeGenerator* does all the hard calculation work. *QRCodeData* is data, in a standardized format, so each rendering class can expect the same input.  
 
-So now let's clarify what's behind the **raw data**-export. It's a functionalty of the QRCodeData-class. It allows you to export the calculated QR code to a file in it's normalized form.
+**raw data**-export is a functionalty of the *QRCodeData*-class. It allows exporting calculated QR codes to a files in a logical format.  
 
   
 ## 2. When to use raw data export?  
-Now that we know what the raw data is, let's have a look what we can do with it. The raw data export comes into play, when you...
-a) want to calculate/generate QR codes in QRCoder, but render them in another software. 
-b) want to pre-calculate QR codes, store them in a standard format and render them later.
+The raw data export comes into play when needing to...  
+a) calculate/generate QR codes in QRCoder, but render them in another software  
+b) pre-calculate QR codes, store them in a standard format and render them later  
+c) store the data using small amounts of disk space  
 
-The raw export allows you to easily share pre-calculated QR codes with other programns/software. Just do step 1 and 2 of the above show example, then export the data and pass it to another program/process/person.
+The raw export allows sharing pre-calculated QR codes easily with other programs/software.  
 
   
-## 3. Structure of the raw data (file format)  
-If you want to read the exported raw data with another application, you should know the file structure. So let's have a quick dive into this topic.
+## 3. Byte Structure of the raw data (file format)  
+Reading the data into other programs without QR Coder requires knowledge of the file's bytes.
 
-| Byte index| Description |
+**Note about compression:** *When exporting files, a choice to optionally compress the raw data with either *Deflate* or *GZip* is present. In that case, the complete raw file will be compressed. The file will need to be uncompressed before it can be recognized as a QR Code file. Keep this in mind if exporting compressed data.*
+
+| Byte Indices| Description |
 | --- | --- |
-| 0-2 | Signature (QRR) |
-| 3 | Signature terminator (0x00/NUL) |
-| 4 | QR code side length |
-| 5-n | Payload |
+| 0-3 | Signature {'Q', 'R', 'R', '\0'} |
+| 4 | QR Code Side Length |
+| 5-n | Blob Data |
 
-The raw data format was wilfully kept as small and simple as possible. (For one thing to keep its size small and for another thing to make it easily usable.)
-
-**Bytes[0-2]:**
-The first three bytes of each raw export file contain the bytes 0x51, 0x52 and 0x52. The byte-values are equivalent to the Ascii chars "QRR". They are the file's signature. You can use them to check, if the file you read is really an QRCoder raw file and in addition to that, you can easily identify raw data files by open them with any text editor.
-
-**Byte[3]:**
-The third byte has the value 0x00 - always. It's used as terminator between the signature and the rest of the file's content.
+**Bytes[0-3]:**  
+The first three bytes of each raw export file contain the bytes 0x51, 0x52 and 0x52. The byte-values are equivalent to the Ascii chars "QRR". They are the file's signature. Use them to check if a file to be read is really a QRCoder raw file, which can easily be identified by opening one with any text editor (unless it is Gzipped). The third byte has the value 0x00 - always. It's used as terminator between the signature and the header.
 
 **Byte[4]:**
-The fourth byte contains the side length of the QR code which is saved in the raw data file. For example have a look at the following image. It consists out of 8 white "border blocks" (=quietZone) + 21 QR code modules per row. In this case the fourth byte had a value of 29.  
+The fourth byte, the only byte of the header, contains the side length of a QR Code which is saved in the data blob. For example, look at the following image.
 
 ![QR code sample side-length](https://raw.githubusercontent.com/codebude/QRCoder/master/.github/docu/qr-code-sidelength.png)
+*There are 8 white "border blocks" (=quietZone) + 21 QR code modules per row. In this case the fourth byte had a value of 29.*  
 
 **Bytes[5-n]:**
-The bytes from index 5 up to the end of file contains the modules. Each byte contains 8 modules - one per bit. Whereby a one means that the module is black and a 0 means that a module is white.
+The bytes from index 5 to the end of file contains the modules. Each byte contains 8 modules - one per bit, colloquially bit-packed data. A one indicates module is black and a 0 is white.  
 
-To read the QR code data simply read the bytes from the 5th byte to the end, bit-wise and print them from left to right. Every X (X = sidelength = 4th byte of raw file) bit, begin a new row while plotting the modules. To get a better understanding let's have a look onto the following picture:  
+To read the QR code data, process the bits of the bytes by looping over all bytes and converting them into the data needed. For example, an array of `8 * side_length` bytes - one per module, an array of `3 * (8 * side_length)` bytes - one RGB color per module, etc.  
 
 ![QR code sample encoding](https://raw.githubusercontent.com/codebude/QRCoder/master/.github/docu/qr-code-raw-format-example.png)
-The image shows one sample byte of encoded raw data. If you would read a byte with decimal value 91 then this would correspond to the binary value of 01011011 which again can be interpreted as QR code modules as show in the picture.
-
-
-
-**Note about compression:** *When you export a file (see next paragraph) you can (optionally) compress the raw data with either *Deflate* or *GZip*. In this case the complete raw file as described above will be compressed. So if you open a compressed raw file, you can't read the file signature before decompressing the file. Keep this in mind - if you exported compressed, then the first step before parsing the file is decompression!*
+*Displays one sample byte of encoded raw data. 91 == 01011011, which is interpreted as above.*  
 
   
 ## 4. How to export raw data  
-To export raw data you can use two different functions of the QRCodeData-class which will be described below. The simplest case would look as follows:
+Two functions of QRCodeData-class export QR files.
+
+The simplest case would look as follows:
 ```
 //Create QR data
 QRCodeGenerator qrGenerator = new QRCodeGenerator();
@@ -82,15 +80,14 @@ QRCodeData qrCodeData = qrGenerator.CreateQrCode("Text to be encoded.", QRCodeGe
 //Export raw data
 qrCodeData.SaveRawData("C:\\mypath\\my-raw-file.qrr");
 ```
-This code would export the raw data in an uncompressed manner into a file called "my-raw-file.qrr".
+This code exports the raw data, in an uncompressed, logical format, into a file called "my-raw-file.qrr".
 
-**Note about file-extentions:** *When you export raw data uncompressed, you should use the file-extentions **.qrr.**, when using deflate compression **.zz** and when using gzip compression **.gz**.*
-
+**Note about file-extentions:** *When exporting raw data uncompressed, use the proper file-extention.*  
 | Export mode | File-extention |
 | --- | --- |
-| Uncompressed | .qrr |
-| Deflate | .zz |
-| Gzip | .gz |
+| Uncompressed | xyz.qrr |
+| Deflate | xyz.zz |
+| Gzip | xyz.gz |
 
 Now let's have a look onto the both export functions and their parameters. One returns the raw data as byte[] the other saves the raw data as file. (Note: The file-writing method isn't available in PCL version of the QRCoder.)
   
