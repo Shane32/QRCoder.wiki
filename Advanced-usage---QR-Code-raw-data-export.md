@@ -82,10 +82,11 @@ qrCodeData.SaveRawData("C:\\mypath\\my-raw-file.qrr");
 ```
 This code exports the raw data, in an uncompressed, logical format, into a file called "my-raw-file.qrr".
 
-**Note about file-extentions:** *When exporting raw data uncompressed, use the proper file-extention.*  
-| Export mode | File-extention |
-| --- | --- |
-| Uncompressed | xyz.qrr |
+**Note about file-extentions:** *When exporting raw data uncompressed, use the proper file-extention.*   
+
+| Export mode | File-extention |  
+| --- | --- |  
+| Uncompressed | xyz.qrr |  
 | Deflate | xyz.zz |
 | Gzip | xyz.gz |
 
