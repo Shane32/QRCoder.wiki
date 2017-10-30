@@ -56,7 +56,7 @@ The first three bytes of each raw export file contain the bytes 0x51, 0x52 and 0
 **Byte[4]:**
 The fourth byte, the only byte of the header, contains the side length of a QR Code which is saved in the data blob. For example, look at the following image.
 
-![QR code sample side-length](https://raw.githubusercontent.com/codebude/QRCoder/master/.github/docu/qr-code-sidelength.png)
+![QR code sample side-length](https://raw.githubusercontent.com/codebude/QRCoder/master/.github/docu/qr-code-sidelength.png)  
 *There are 8 white "border blocks" (=quietZone) + 21 QR code modules per row. In this case the fourth byte had a value of 29.*  
 
 **Bytes[5-n]:**
@@ -64,7 +64,7 @@ The bytes from index 5 to the end of file contains the modules. Each byte contai
 
 To read the QR code data, process the bits of the bytes by looping over all bytes and converting them into the data needed. For example, an array of `8 * side_length` bytes - one per module, an array of `3 * (8 * side_length)` bytes - one RGB color per module, etc.  
 
-![QR code sample encoding](https://raw.githubusercontent.com/codebude/QRCoder/master/.github/docu/qr-code-raw-format-example.png)
+![QR code sample encoding](https://raw.githubusercontent.com/codebude/QRCoder/master/.github/docu/qr-code-raw-format-example.png)  
 *Displays one sample byte of encoded raw data. 91 == 01011011, which is interpreted as above.*  
 
   
@@ -90,41 +90,21 @@ This code exports the raw data, in an uncompressed, logical format, into a file 
 | Deflate | xyz.zz |
 | Gzip | xyz.gz |
 
-Now let's have a look onto the both export functions and their parameters. One returns the raw data as byte[] the other saves the raw data as file. (Note: The file-writing method isn't available in PCL version of the QRCoder.)
+One export function returns raw data as a byte[] array, but the other saves the raw data as file. (Note: The file-writing method isn't available in PCL version of the QRCoder.)
   
+| Return Type | Calling Name | Parameters | |
+| --- | --- | --- | --- |
+| byte[] | **GetRawData**(*QRCodeData.Compression*) | *Uncompressed*, *Deflate*, *GZip* | |
+| void | **SaveRawData**(*String*, *QRCodeData.Compression*) | String path to export file | *Uncompressed*, *Deflate*, *GZip* |
 
-**GetRawData** *(Return type: byte[])*
-
-|Parameter name|Type|Description|
-|---|---|---|
-|compressMode|QRCodeDate.Compression|The type of compression. Possible values: *Uncompressed*,*Deflate*,*GZip*|
-  
-  
-**SaveRawData** *(Return type: void)*
-
-|Parameter name|Type|Description|
-|---|---|---|
-|filePath|string|Path and filename (=fullpath) where the export shall by saved|
-|compressMode|QRCodeDate.Compression|The type of compression. Possible values: *Uncompressed*,*Deflate*,*GZip*|
- 
 
 ## 5. How to import raw data  
-If you want to import raw data into the QRCoder, then you can just use one of two optional overloads of *QRCodeData*-class' constructor.
+To import a raw data file, use one of the optional overloads of the *QRCodeData*-class constructor.
 
-**Overload 1** *(Return type: void)*
-
-|Parameter name|Type|Description|
-|---|---|---|
-|pathToRawData|string|Path and filename (=fullpath) to the raw file to be imported|
-|compressMode|QRCodeDate.Compression|The type of used compression. Possible values: *Uncompressed*,*Deflate*,*GZip*|
-  
-  
-**Overload 2** *(Return type: void)*
-
-|Parameter name|Type|Description|
-|---|---|---|
-|rawData|byte[]|Raw data as byte-array.|
-|compressMode|QRCodeDate.Compression|The type of used compression. Possible values: *Uncompressed*,*Deflate*,*GZip*|
+| Overload | Calling Name | Parameters | |
+| --- | --- | --- | --- |
+| 1 | (*String*, *QRCodeData.Compression*) | String path to exported file | *Uncompressed*, *Deflate*, *GZip* |
+| 2 | (*byte[]*, *QRCodeDate.Compression*) | Raw data as byte[] array, | *Uncompressed*, *Deflate*, *GZip* |
 
 **Example:**
 ```
@@ -136,4 +116,3 @@ QRCode qrCode = new QRCode(qrCodeData);
 Bitmap qrCodeImage = qrCode.GetGraphic(20);
 ```
 
-If you want to import the raw data into another application, just read the [paragraph about the file format](#3-structure-of-the-raw-data-file-format) and implement a "read-raw-data"-function in your application.
