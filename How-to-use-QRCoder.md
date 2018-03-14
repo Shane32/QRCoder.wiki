@@ -39,7 +39,7 @@ After successful installtion of the QRCoder binary you can create your first QRC
 Then create an instance of the *QRCodeGenerator*-class and call the *CreateQrCode*-method with the payload (text) you want to encode into the QR Code.
 
 ```
-CodeGenerator qrGenerator = new QRCodeGenerator();
+QRCodeGenerator qrGenerator = new QRCodeGenerator();
 QRCodeData qrCodeData = qrGenerator.CreateQrCode("The payload aka the text which should be encoded.", QRCodeGenerator.ECCLevel.Q);
 ```
 
