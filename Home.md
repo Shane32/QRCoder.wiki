@@ -52,6 +52,7 @@ At the moment the following renderers are implemented:
 * PngByteQRCode (Returns a Byte-Array which contains a PNG image. This works as best on platforms which don't support System.Drawing)
 * SvgQRCode (Returns a String which contains the QR Code as SVG vector graphic)
 * UnityQRCode (Returns a Texture2D object for usage in Unity projects)
+* XamlQRCode (Returns a scalable vector XAML object tree to be used in XAML-based apps like WPF, Silverlight, ...)
 
 We would be proud to see your renderer in this list, too. So feel free to write a new renderer and contribute it to this project.
 
