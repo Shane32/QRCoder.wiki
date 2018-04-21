@@ -4,7 +4,7 @@
 1.1. [How to use QRCoder?](#11-how-to-use-qrcoder)  
 2. [What can and can't QRCoder do for you?](#2-what-can-and-cant-qrcoder-do-for-you)
 3. [On which systems is QRCoder available?](#3-on-which-systems-is-qrcoder-available)
-4. [How does QRCoder's architecture look?](#4-how-does-qrcoders-architecture-look)
+4. [How does QRCoder's architecture look?](#4-how-does-qrcoders-architecture-look-like)
 5. [What makes QRCoder special?](#5-what-makes-qrcoder-special)
 
 ## 1. What is QRCoder?
