@@ -7,6 +7,7 @@
    2.5. [PngByteQRCode-Renderer in detail](#25-pngbyteqrcode-renderer-in-detail)    
    2.6. [SvgQRCode-Renderer in detail](#26-svgqrcode-renderer-in-detail)    
    2.7. [UnityQRCode-Renderer in detail](#27-unityqrcode-renderer-in-detail)    
+   2.8. [XamlQRCode-Renderer in detail](#26-xamlqrcode-renderer-in-detail)    
 
 
 
@@ -239,7 +240,7 @@ using (InMemoryRandomAccessStream stream = new InMemoryRandomAccessStream())
 {
     using (DataWriter writer = new DataWriter(stream.GetOutputStreamAt(0)))
     {
-    	writer.WriteBytes(qrCodeImage);
+        writer.WriteBytes(qrCodeImage);
         await writer.StoreAsync();
     }
     var image = new BitmapImage();
@@ -298,7 +299,7 @@ using (InMemoryRandomAccessStream stream = new InMemoryRandomAccessStream())
 {
     using (DataWriter writer = new DataWriter(stream.GetOutputStreamAt(0)))
     {
-    	writer.WriteBytes(qrCodeAsPngByteArr);
+        writer.WriteBytes(qrCodeAsPngByteArr);
         await writer.StoreAsync();
     }
     var image = new BitmapImage();
@@ -441,3 +442,62 @@ There are 3 overloads:
 
 #### Good to know
 This renderer is some kind of experimental. There are some reports that it sometimes is buggy on iOS devices, whilst Android, Windows and Linux should be working fine. So please test your project in an appropriate manner when using this renderer.
+
+
+## 2.6 XamlQRCode-Renderer in detail
+**Classname/Classfile:** XamlQRCode / XamlQRCode.cs
+
+#### When to use?
+Use this if you want to print the QR code in an XAML application (e.g. WPF, Silverlight). The XamlQRCode returns a scalable vector XAML object tree which never gets blurry by its nature.
+
+#### How to use it - simple way
+```
+QRCodeGenerator qrGenerator = new QRCodeGenerator();
+QRCodeData qrCodeData = qrGenerator.CreateQrCode("The text which should be encoded.", QRCodeGenerator.ECCLevel.Q);
+XamlQRCode qrCode = new XamlQRCode(qrCodeData);
+DrawingImage qrCodeAsXaml = qrCode.GetGraphic(20);
+```
+
+#### Parameter table
+There are five overloads:
+
+**Overload 1** *(Return type: System.Windows.Media.DrawingImage)*
+
+|Parameter name|Type|Default|Description|
+|---|---|---|---|
+|pixelsPerModule|int||The pixel per b/w QR code module. This x module count = ViewBox size |
+
+**Overload 2** *(Return type: System.Windows.Media.DrawingImage)*
+
+|Parameter name|Type|Default|Description|
+|---|---|---|---|
+|pixelsPerModule|int||The pixel per b/w QR code module. This x module count = ViewBox size |
+|drawQuietZones|bool||If true a white border is drawn around the whole QR Code|
+
+**Overload 3** *(Return type: System.Windows.Media.DrawingImage)*
+
+|Parameter name|Type|Default|Description|
+|---|---|---|---|
+|viewBox|Size||Size of the SVG viewbox|
+|drawQuietZones|bool|true|If true a white border is drawn around the whole QR Code|
+
+**Overload 4** *(Return type: System.Windows.Media.DrawingImage)*
+
+|Parameter name|Type|Default|Description|
+|---|---|---|---|
+|pixelsPerModule|int||The pixel per b/w QR code module. This x module count = ViewBox size |
+|darkColorHex|string||The color of the dark/black modules in hex (e.g. #000000) representation|
+|lightColorHex|string||The color of the light/white modules in hex (e.g. #ffffff) representation|
+|drawQuietZones|bool|true|If true a white border is drawn around the whole QR Code|
+
+**Overload 5** *(Return type: System.Windows.Media.DrawingImage)*
+
+|Parameter name|Type|Default|Description|
+|---|---|---|---|
+|viewBox|Size||Size of the SVG viewbox|
+|darkBrush|Brush||The brush of the dark/black modules|
+|lightBrush|Brush||The brush of the light/white modules|
+|drawQuietZones|bool|true|If true a white border is drawn around the whole QR Code|
+
+#### Good to know
+The object tree returned can be assigned to an System.Windows.Controls.Image (<Image> in XAML) element's Source property. In the MVVM approach, the Source property can be bound to a model's string property and QR generation code can be implemented as an IValueConverter to convert a string value to QR code and return the System.Windows.Media.DrawingImage generated.
