@@ -73,7 +73,7 @@ Use it for banking (inlcuding bank transfers, debits, bank contacts and banker's
 
 #### How to use it - simple way
 The following code generates a payload for a simple SEPA payment to Wikimedia.
-```
+```csharp
 BezahlCode generator = new BezahlCode(BezahlCode.AuthorityType.singlepaymentsepa, "Wikimedia", iban: "DE33100205000001194700", bic: "BFSWDE33BER", amount: 25.00m);
 string payload = generator.ToString();
 
@@ -181,7 +181,7 @@ Use this payload to share Bitcoin addresses or initiate  Bitcoin payments.
 
 #### How to use it - simple way
 
-```
+```csharp
 BitcoinAddress generator = new PayloadGenerator.BitcoinAddress("175tWpb8K1S7NmH4Zx6rewF9WQrcZv245W", 1.5d);
 string payload = generator.ToString();
 
@@ -218,7 +218,7 @@ Use this payload, when you want to place a bookmark in the user's default webbro
 
 #### How to use it - simple way
 
-```
+```csharp
 Bookmark generator = new Bookmark("http://code-bude.net", "Blog of QRCoder's father");
 string payload = generator.ToString();
 
@@ -253,7 +253,7 @@ Use this payload to place an event to the user's calendar application.
 
 #### How to use it - simple way
 
-```
+```csharp
 CalendarEvent generator = new CalendarEvent("Birthday party", "Join QRCoder's fourth birthday!", "51.26118,6.6717", new DateTime(2017,10,13), new DateTime(2017,10,13), true);
 string payload = generator.ToString();
 
@@ -294,7 +294,7 @@ Use it, when you want to share contact data/business cards. A QR code with this 
 
 #### How to use it - simple way
 
-```
+```csharp
 ContactData generator = new ContactData(ContactData.ContactOutputType.VCard3, "John", "Doe");
 string payload = generator.ToString();
 
@@ -344,7 +344,7 @@ Use this payload type when you want to share a location. You can choose between 
 
 #### How to use it - simple way
 
-```
+```csharp
 Geolocation generator = new Geolocation("51.26118", "6.6717");
 string payload = generator.ToString();
 
@@ -381,7 +381,7 @@ Use this payload type if you want to share payment contact information and/or ba
 
 #### How to use it - simple way
 
-```
+```csharp
 Girocode generator = new Girocode("DE33100205000001194700", "BFSWDE33BER", "Wikimedia", 1337.99m);
 string payload = generator.ToString();
 
@@ -426,7 +426,7 @@ Use it when you want to prepare/compose an email. Once scanned the code opens th
 
 #### How to use it - simple way
 
-```
+```csharp
 Mail generator = new Mail("john@doe.com", "Look at this!", "Hi John, have a look at this QRCoder library!");
 string payload = generator.ToString();
 
@@ -480,7 +480,7 @@ Use it when you want to compose a MMS (message). You can choose if you want to p
 
 #### How to use it - simple way
 
-```
+```csharp
 MMS generator = new MMS("+491701234567", "Hi John, have a look at this QRCoder library!");
 string payload = generator.ToString();
 
@@ -524,7 +524,7 @@ This payload opens the user's Monero client/app and prefills its dialog with the
 
 #### How to use it - simple way
 
-```
+```csharp
 MoneroTransaction generator = new MoneroTransaction("46BeWrHpwXmHDpDEUmZBWZfoQpdc6HaERCNmx1pEYL2rAcuwufPN9rXHHtyUA4QVy66qeFQkn6sfK8aHYjA3jk3o1Bv16em");
 string payload = generator.ToString();
 
@@ -562,7 +562,7 @@ This payload generates a one-time-password QR code which is used for credential-
 
 #### How to use it - simple way
 
-```
+```csharp
 OneTimePassword generator = new OneTimePassword()
 {
 	Secret = "pwq6 5q55",
@@ -606,7 +606,7 @@ Use it, when you wan't to share a phonenumber or when you want to use the QR cod
 
 #### How to use it - simple way
 
-```
+```csharp
 PhoneNumber generator = new PhoneNumber("+491701234567");
 string payload = generator.ToString();
 
@@ -640,7 +640,7 @@ Use it to share ShadowSocks (Proxy) configurations. When scanned, the QR scanner
 
 #### How to use it - simple way
 
-```
+```csharp
 ShadowSocksConfig generator = new ShadowSocksConfig("45.78.47.87", 443, "laozhang", ShadowSocksConfig.Method.Aes256Cb);
 string payload = generator.ToString();
 
@@ -678,7 +678,7 @@ Use it when you want to initiate Skype calls. When scanned, the QR scanner app o
 
 #### How to use it - simple way
 
-```
+```csharp
 SkypeCall generator = new SkypeCall("johndoe");
 string payload = generator.ToString();
 
@@ -775,7 +775,7 @@ Use it when you want to compose a SMS (message). You can choose if you want to c
 
 #### How to use it - simple way
 
-```
+```csharp
 SMS generator = new SMS("+491701234567", "Hi John, do you remember SMS?");
 string payload = generator.ToString();
 
@@ -819,7 +819,7 @@ Opens a banking app for bank transfer or donations. Mostly common in Switzerland
 
 #### How to use it - simple way
 
-```
+```csharp
 SwissQrCode.Contact contactGeneral = new SwissQrCode.Contact("John Doe", "3003", "Bern", "CH", "Parlamentsgebäude", "1");
 SwissQrCode.Iban iban = new SwissQrCode.Iban("CH2609000000857666015", PayloadGenerator.SwissQrCode.Iban.IbanType.Iban);
 SwissQrCode.Reference reference = new SwissQrCode.Reference(SwissQrCode.Reference.ReferenceType.QRR, "990005000000000320071012303", SwissQrCode.Reference.ReferenceTextType.QrReference);
@@ -871,7 +871,7 @@ Use it to share links/websites.
 
 #### How to use it - simple way
 
-```
+```csharp
 Url generator = new Url("https://github.com/codebude/QRCoder/");
 string payload = generator.ToString();
 
@@ -905,7 +905,7 @@ Use it to share your WhatApp pre-composed WhatsAppMessages. Once scanned, the QR
 
 #### How to use it - simple way
 
-```
+```csharp
 WhatsAppMessage generator = new WhatsAppMessage("Hi John, what do you think about QR codes?");
 string payload = generator.ToString();
 
@@ -939,7 +939,7 @@ Use it when you want to share WiFi credentials. Good for meetings, house partys 
 
 #### How to use it - simple way
 
-```
+```csharp
 WiFi generator = new WiFi("My-WiFis-Name", "s3cr3t-p4ssw0rd", WiFi.Authentication.WPA);
 string payload = generator.ToString();
 
