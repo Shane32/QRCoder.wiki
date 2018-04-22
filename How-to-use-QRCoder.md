@@ -15,7 +15,7 @@ As described on the wiki's [home page](/home#how-does-qrcoders-architecture-look
 
 For common usage just install QRCoder via NuGet. You can do this either via the graphical NuGet package manager in Visiual Studio or by using the following command in the NuGet Package Manager console:
 
-``` 
+```bash 
 PM> Install-Package QRCoder 
 ```
 
@@ -38,14 +38,14 @@ After successful installtion of the QRCoder binary you can create your first QRC
 
 Then create an instance of the *QRCodeGenerator*-class and call the *CreateQrCode*-method with the payload (text) you want to encode into the QR Code.
 
-```
+```csharp
 QRCodeGenerator qrGenerator = new QRCodeGenerator();
 QRCodeData qrCodeData = qrGenerator.CreateQrCode("The payload aka the text which should be encoded.", QRCodeGenerator.ECCLevel.Q);
 ```
 
 Now you have the nearly ready to use QR Code inside the *qrCodeData*-variable. Now let's choose a "renderer", a Class which helps to represent this QR Code data as Graphic.
 
-```
+```csharp
 QRCode qrCode = new QRCode(qrCodeData);
 Bitmap qrCodeImage = qrCode.GetGraphic(20);
 ```
