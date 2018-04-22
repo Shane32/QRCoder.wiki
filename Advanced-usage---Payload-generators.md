@@ -15,11 +15,12 @@
    3.12 [Phonenumber](#312-phonenumber)   
    3.13 [Shadowsocks configuration](#313-shadowsocks-configuration)   
    3.14 [Skype call](#314-skype-call)   
-   3.15 [SMS](#315-sms)   
-   3.16 [SwissQrCode (ISO-20022)](#316-swissqrcode-iso-20022)   
-   3.17 [URL](#317-url)   
-   3.18 [WhatsAppMessage](#318-whatsappmessage)   
-   3.19 [WiFi](#319-wifi)   
+   3.15 [Slovenian QR Code for UPN QR Forms](#315-slovenianupnqr)   
+   3.16 [SMS](#316-sms)   
+   3.17 [SwissQrCode (ISO-20022)](#317-swissqrcode-iso-20022)   
+   3.18 [URL](#318-url)   
+   3.19 [WhatsAppMessage](#319-whatsappmessage)   
+   3.20 [WiFi](#320-wifi)   
 4. [Development of own payload types](#4-development-of-own-payload-types)
 
 
@@ -53,6 +54,7 @@ Right now there are 19 different payload generators. To get a quick overview, ha
 |PhoneNumber|Opens the phone's dialer app with given number.|[RFC 3966](https://tools.ietf.org/html/rfc3966)|
 |ShadowSocksConfig|Opens ShadowSocks app with given configuration.|[ShadowSocks URI scheme](https://github.com/shadowsocks/shadowsocks/wiki/Generate-QR-Code-for-Android-or-iOS-Clients)|
 |SkypeCall|Opens Skype app and calls given contact.|[Skype URI API reference](https://msdn.microsoft.com/en-us/library/office/dn745882.aspx)|
+|SlovenianUpnQr|Used for creation of Slovenian QR Code for UPN QR Forms (UPN = __Univerzalni plačilni nalog__ - Universal Payment Order).|[Technical description](https://www.upn-qr.si/uploads/files/Tehnicni%20standard%20UPN%20QR.pdf), [Advice for programmers](https://www.upn-qr.si/uploads/files/NavodilaZaProgramerjeUPNQR.pdf)|
 |SMS|Open SMS app and composes new message. Supports *sms:*, *sms:* (for iOS) and *SMSTO:* format.|[RFC 5724 (sms)](https://tools.ietf.org/html/rfc5724), [sms URI for iOS](http://stackoverflow.com/a/39572784/251719), [SMSTO (not common)](https://books.google.de/books?id=znquwoVIPGwC&pg=PA319&lpg=PA319&dq=%22smsto%22+specification&source=bl&ots=y3M-NvOaY8&sig=9VmWcLLa1nhYh84PNfwL9-TIegY&hl=en&sa=X&ved=0ahUKEwjvxsfft_LTAhVDnRoKHeMBCUMQ6AEIWzAI#v=onepage&q=%22smsto%22%20specification&f=false)|
 |SwissQrCode|Opens a banking app for bank transfer or donations. Mostly common in Switzerland. Will be part of the new "QR-Rechnung" (former Einzahlungsschein).|[ISO 20022](https://www.paymentstandards.ch/dam/downloads/ig-qr-bill-de.pdf)|
 |Url|Opens the given URL in default webbrowser.|[RFC 3986](https://tools.ietf.org/html/rfc3986)|
@@ -701,7 +703,70 @@ n/a
 
 ***
 
-### 3.15 SMS
+
+### 3.15 SlovenianUpnQr
+
+**Classname/Classfile:** SlovenianUpnQr / PayloadGenerator.cs
+
+#### When to use?
+Used for creation of Slovenian QR Code for UPN QR Forms (UPN = __Univerzalni plačilni nalog__ - Universal Payment Order)
+
+#### How to use it - simple way
+
+```csharp
+var payload = new PayloadGenerator.SlovenianUpnQr(payerName, payerAddress, payerPlace, 
+                                    recipientName, recipientAddress, recipientPlace, 
+                                    recipientIban, 
+                                    description, 
+                                    amount, 
+                                    recipientSiModel, recipientSiReference, 
+                                    code);
+//or if you need requested date of debitor’s payment (payment deadline) included
+var payload = new PayloadGenerator.SlovenianUpnQr(payerName, payerAddress, payerPlace, 
+                                    recipientName, recipientAddress, recipientPlace, 
+                                    recipientIban, 
+                                    description, 
+                                    amount, 
+                                    deadline,
+                                    recipientSiModel, recipientSiReference, 
+                                    code);
+
+QRCodeData qrCodeData = qrGenerator.CreateQrCode(payload.ToString(), QRCodeGenerator.ECCLevel.M, 
+                                     false, false, 
+                                     QRCodeGenerator.EciMode.Iso8859_2,
+                                     15);
+//or overloaded method                                     
+QRCodeData qrCodeData = qrGenerator.CreateQrCode(payload);
+
+QRCode qrCode = new QRCode(qrCodeData);
+Bitmap qrCodeImage = qrCode.GetGraphic(5);
+qrCodeImage.Save(@"GeneratedQRCode.bmp");
+```
+
+#### Parameter table
+
+|Parameter name|Type|Max Length|Default|Description|
+|---|---|---|---|---|
+|payerName|string|33||Debitor (payer) name|
+|payerAddress|string|33||Debitor (payer) address (Street name and house number)|
+|payerPlace|string|33||Debitor (payer) place (Postal code and name)|
+|recipientName|string|33||Creditor (payee) name|
+|recipientAddress|string|33||Creditor (payee) address (Street name and house number)|
+|recipientPlace|string|33||Creditor (payee) place (Postal code and name)|
+|recipientIban|string|34||Creditor's IBAN|
+|description|string|42||Description/Comment|
+|amount|double|||Amount (in EUR)|
+|deadline|DateTime?|||Requested date of debitor's payment|
+|recipientSiModel|string|4|SI99|SI model|
+|recipientSiReference|string|22||SI reference|
+|code|string|4|OTHR|Purpose of Payment Code|
+
+#### Good to know
+**Important:** As per official specification Slovenian UPN QR codes have to be generated with ECC-Level M (15%), ECI Mode set to ISO8859-2, Byte mode and QR Version of 15. If you pass the Payload-class itself to the QRCoder (as shown in the last example) then you don't have to set this parameters, since the Payload-class does this automatically.
+
+***
+
+### 3.16 SMS
 
 **Classname/Classfile:** SMS / PayloadGenerator.cs
 
@@ -745,7 +810,7 @@ This payload supports different output formats. In most cases/regions you should
 
 ***
 
-### 3.16 SwissQrCode (ISO-20022)
+### 3.17 SwissQrCode (ISO-20022)
 
 **Classname/Classfile:** SwissQRCode / PayloadGenerator.cs
 
@@ -797,7 +862,7 @@ Description: Generates a new Swiss Qr code.
 
 ***
 
-### 3.17 URL
+### 3.18 URL
 
 **Classname/Classfile:** Url / PayloadGenerator.cs
 
@@ -831,7 +896,7 @@ If you a domain (without http:// or https://) is given, the payload generater pr
 
 ***
 
-### 3.18 WhatsAppMessage
+### 3.19 WhatsAppMessage
 
 **Classname/Classfile:** WhatsAppMessage / PayloadGenerator.cs
 
@@ -865,7 +930,7 @@ Unfortunately it is impossible to handover a contact/phonenumber, because WhatsA
 
 ***
 
-### 3.19 WiFi
+### 3.20 WiFi
 
 **Classname/Classfile:** WiFi / PayloadGenerator.cs
 
