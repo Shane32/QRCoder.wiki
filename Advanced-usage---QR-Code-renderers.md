@@ -360,6 +360,7 @@ There are six overloads:
 |---|---|---|---|
 |viewBox|Size||Size of the SVG viewbox|
 |drawQuietZones|bool|true|If true a white border is drawn around the whole QR Code|
+|sizingMode|SizingMode|SizingMode.WidthHeightAttribute|Changes how the size attributes of main `<svg>`-tag are created. Either `width="xxx" height="xxx"` (=*SizingMode.WidthHeightAttribute*) or `viewBox="0 0 xxx xxx"` (=*SizingMode.ViewBoxAttribute*) is used.|
 
 **Overload 3** *(Return type: string)*
 
@@ -369,6 +370,7 @@ There are six overloads:
 |darkColor|Color||The color of the dark/black modules|
 |lightColor|Color||The color of the light/white modules|
 |drawQuietZones|bool|true|If true a white border is drawn around the whole QR Code|
+|sizingMode|SizingMode|SizingMode.WidthHeightAttribute|Changes how the size attributes of main `<svg>`-tag are created. Either `width="xxx" height="xxx"` (=*SizingMode.WidthHeightAttribute*) or `viewBox="0 0 xxx xxx"` (=*SizingMode.ViewBoxAttribute*) is used.|
 
 **Overload 4** *(Return type: string)*
 
@@ -378,6 +380,7 @@ There are six overloads:
 |darkColorHtmlHex|string||The color of the dark/black modules in hex (e.g. #000000) representation|
 |lightColorHtmlHex|string||The color of the light/white modules in hex (e.g. #ffffff) representation|
 |drawQuietZones|bool|true|If true a white border is drawn around the whole QR Code|
+|sizingMode|SizingMode|SizingMode.WidthHeightAttribute|Changes how the size attributes of main `<svg>`-tag are created. Either `width="xxx" height="xxx"` (=*SizingMode.WidthHeightAttribute*) or `viewBox="0 0 xxx xxx"` (=*SizingMode.ViewBoxAttribute*) is used.|
 
 **Overload 5** *(Return type: string)*
 
@@ -387,6 +390,7 @@ There are six overloads:
 |darkColor|Color||The color of the dark/black modules|
 |lightColor|Color||The color of the light/white modules|
 |drawQuietZones|bool|true|If true a white border is drawn around the whole QR Code|
+|sizingMode|SizingMode|SizingMode.WidthHeightAttribute|Changes how the size attributes of main `<svg>`-tag are created. Either `width="xxx" height="xxx"` (=*SizingMode.WidthHeightAttribute*) or `viewBox="0 0 xxx xxx"` (=*SizingMode.ViewBoxAttribute*) is used.|
 
 **Overload 6** *(Return type: string)*
 
@@ -396,6 +400,7 @@ There are six overloads:
 |darkColorHtmlHex|string||The color of the dark/black modules in hex (e.g. #000000) representation|
 |lightColorHtmlHex|string||The color of the light/white modules in hex (e.g. #ffffff) representation|
 |drawQuietZones|bool|true|If true a white border is drawn around the whole QR Code|
+|sizingMode|SizingMode|SizingMode.WidthHeightAttribute|Changes how the size attributes of main `<svg>`-tag are created. Either `width="xxx" height="xxx"` (=*SizingMode.WidthHeightAttribute*) or `viewBox="0 0 xxx xxx"` (=*SizingMode.ViewBoxAttribute*) is used.|
 
 #### Good to know
 The string returned just contains the plain SVG. You can save it to file via *StreamWriter*-class or *File.WriteAllText*-method or you can embed into a website. But don't forget to write the correct tags around the SVG string. (Have a look [here](https://www.sitepoint.com/add-svg-to-web-page/).)
