@@ -16,7 +16,7 @@ To do this,
 4. Call *GetGraphic*-method and get back a *Bitmap*-object QR Code image  
 
 In code, these four steps look like:
-```
+```csharp
 //Step 1
 QRCodeGenerator qrGenerator = new QRCodeGenerator();
 //Step 2
@@ -72,7 +72,7 @@ To read the QR code data, process the bits of the bytes by looping over all byte
 Two functions of QRCodeData-class export QR files.
 
 The simplest case would look as follows:
-```
+```csharp
 //Create QR data
 QRCodeGenerator qrGenerator = new QRCodeGenerator();
 QRCodeData qrCodeData = qrGenerator.CreateQrCode("Text to be encoded.", QRCodeGenerator.ECCLevel.Q);
@@ -107,7 +107,7 @@ To import a raw data file, use one of the optional overloads of the *QRCodeData*
 | 2 | (*byte[]*, *QRCodeDate.Compression*) | Raw data as byte[] array, | *Uncompressed*, *Deflate*, *GZip* |
 
 **Example:**
-```
+```csharp
 //Import raw-data
 QRCodeData qrCodeData = new QRCodeData("C:\\path-to\\raw-data.qrr", QRCodeData.Compression.Uncompressed);
 
