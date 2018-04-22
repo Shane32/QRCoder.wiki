@@ -52,7 +52,7 @@ Bitmap qrCodeImage = qrCode.GetGraphic(20);
 And that's it! now you have a Bitmap-object called "qrCodeImage" which can be saved to disk, printed, shown on an application form, etc.
 
 ### Parameters of the CreateQrCode method
-You may have wondered about the *QRCodeGenerator.ECCLevel.Q*-parameter in the *CreateQrCode*-function call. So let's talk about the parameters of this function. The *CreateQrCode*-function has four parameters whereby two are mandatory and two are optional.
+You may have wondered about the *QRCodeGenerator.ECCLevel.Q*-parameter in the *CreateQrCode*-function call. So let's talk about the parameters of this function. The *CreateQrCode*-function has six parameters whereby two are mandatory and four are optional.
 
 | Parameter name | Type | Default| Description |
 | --- | --- | --- | --- |
@@ -60,6 +60,8 @@ You may have wondered about the *QRCodeGenerator.ECCLevel.Q*-parameter in the *C
 |eccLevel|QRCodeGenerator.ECCLevel||The error correction level. Either L (7%), M (15%), Q (25%) or H (30%). Tells how much of the QR Code can get corrupted before the code isn't readable any longer. |
 |forceUtf8|bool|false|This parameter enables you to force text encoding in UTF-8. Be default (and as required by QR code ISO/IEC standard) text in Byte mode will be encoded in ISO-8859-1. Only if chars are detected, which can't be encoded in ISO-8859-1, QRCoder will switch to UTF-8.|
 |utf8BOM|bool|false|This parameter enables you to set ByteOrderMark (BOM) when QRCoder uses UTF-8 for text-encoding.|
+|eciMode|EciMode|EciMode.Default|This parameter allows you to specify a fixed EciMode. Possible values are: *EciMode.Default, EciMode.Iso8859_1, EciMode.Iso8859_2, EciMode.Utf8*. Use this only if you really need to. Otherwise keep the value default.|
+|requestedVersion|int|-1|If set other than default (= -1), it will set a fixed QR code version. When doing so, keep in mind to choose a version that has enough space to save your payload. Otherwise use -1 and QRCoder will automatically choose the right version.|
 
 That is everything you have to know, when creating simple QR Codes. If you want more special code, have a look at the next paragraph regarding the "advanced usage".
 
