@@ -14,7 +14,7 @@
 ## 1. Introduction to the "QR Code Renderers"
 As explained in the [architectural overview](https://github.com/codebude/QRCoder/wiki#4-how-does-qrcoders-architecture-look), the QRCoder separates data/information from output/representation. So in data/core layer you create the QR Code information:
 
-```
+```csharp
 CodeGenerator qrGenerator = new QRCodeGenerator();
 QRCodeData qrCodeData = qrGenerator.CreateQrCode("The payload aka the text which should be encoded.", QRCodeGenerator.ECCLevel.Q);
 ```
@@ -43,7 +43,7 @@ Before we have a look at each of the renderers, let's have a quick look onto the
 Use it if you want a pixel-based image (=Bitmap) and if you are working with .NET Framework. Use it if you want to show the QR Code in your app, save the QR Code as image file or deliver the QR Code as download.
 
 #### How to use it - simple way
-```
+```csharp
 QRCodeGenerator qrGenerator = new QRCodeGenerator();
 QRCodeData qrCodeData = qrGenerator.CreateQrCode("The text which should be encoded.", QRCodeGenerator.ECCLevel.Q);
 QRCode qrCode = new QRCode(qrCodeData);
@@ -101,7 +101,7 @@ This renderer is the way to go, if you want to draw an icon onto the QR Code.In 
 Useful for web- and retro-environments. By use of this encoder you get a QR code encoded as string just build out of ASCII chars.
 
 #### How to use it - simple way
-```
+```csharp
 QRCodeGenerator qrGenerator = new QRCodeGenerator();
 QRCodeData qrCodeData = qrGenerator.CreateQrCode("The text which should be encoded.", QRCodeGenerator.ECCLevel.Q);
 AsciiQRCode qrCode = new AsciiQRCode(qrCodeData);
@@ -153,7 +153,7 @@ If you use overload 2 or 4 you should take care that the string length of *darkC
 Usually very helpful in web and database environments. You can embed the Base64 images into html code, easily trafer them via HTTP requests or write them into databases without any hassle.
 
 #### How to use it - simple way
-```
+```csharp
 QRCodeGenerator qrGenerator = new QRCodeGenerator();
 QRCodeData qrCodeData = qrGenerator.CreateQrCode("The text which should be encoded.", QRCodeGenerator.ECCLevel.Q);
 Base64QRCode qrCode = new Base64QRCode(qrCodeData);
@@ -204,7 +204,7 @@ There are four different overloads:
 
 #### Good to know
 The string returned by the *GetGraphic*-method just contains the image as Base64 string. It does **not** contain any HTML tags, etc. If you like to embed the image for example, you have to add the img-tag. E.g.
-``` 
+```csharp 
 //...
 var imgType = Base64QRCode.ImageType.Jpeg;
 Base64QRCode qrCode = new Base64QRCode(qrCodeData);
@@ -220,7 +220,7 @@ var htmlPictureTag =  $"<img alt=\"Embedded QR Code\" src=\"data:image/{imgType.
 When using the PCL version of the QRCoder (e.g. in mobile projects) this is, besides *PngByteQRCode*, the only available renderer. It returns the QR code as byte-array which contains a Bitmap graphic. Since many of the platforms where the PCL library is available have different implementations of Bitmap class, but nearly any platform can create an image from byte[], this is some way of dealing with images cross-platforms.
 
 #### How to use it - simple way
-```
+```csharp
 QRCodeGenerator qrGenerator = new QRCodeGenerator();
 QRCodeData qrCodeData = qrGenerator.CreateQrCode("The text which should be encoded.", QRCodeGenerator.ECCLevel.Q);
 BitmapByteQRCode qrCode = new BitmapByteQRCode(qrCodeData);
@@ -279,7 +279,7 @@ Since this method shall be 100% platform independent the Bitmap in the byte[] is
 When using the PCL version of the QRCoder (e.g. in mobile projects) this is, besides *BitmapByteQRCode*, the available renderer. It returns the QR code as byte-array which contains a PNG graphic. Since many of the platforms where the PCL library is available have different implementations of Imaging classes, but nearly any platform can create an image from byte[] (or write a byte-array to file), this is some way of dealing with images cross-platforms.
 
 #### How to use it - simple way
-```
+```csharp
 QRCodeGenerator qrGenerator = new QRCodeGenerator();
 QRCodeData qrCodeData = qrGenerator.CreateQrCode("The text which should be encoded.", QRCodeGenerator.ECCLevel.Q);
 PngByteQRCode qrCode = new PngByteQRCode(qrCodeData);
@@ -338,7 +338,7 @@ Since this method shall be 100% platform independent the Png in the byte[] is cr
 Use this if you want to print the QR code in a huge size or when dealing with scalable (in sense of screensize) web applications. The SvgQRCode returns a scalable vector graphic which never gets blurry by its nature.
 
 #### How to use it - simple way
-```
+```csharp
 QRCodeGenerator qrGenerator = new QRCodeGenerator();
 QRCodeData qrCodeData = qrGenerator.CreateQrCode("The text which should be encoded.", QRCodeGenerator.ECCLevel.Q);
 SvgQRCode qrCode = new SvgQRCode(qrCodeData);
@@ -408,7 +408,7 @@ The string returned just contains the plain SVG. You can save it to file via *St
 Use this renderer if you are working on an Unity-based app or game. This renderer return a Texture2D object for easier handling. It saves you some time, compared to the other renders.
 
 #### How to use it - simple way
-```
+```csharp
 QRCodeGenerator qrGenerator = new QRCodeGenerator();
 QRCodeData qrCodeData = qrGenerator.CreateQrCode("The text which should be encoded.", QRCodeGenerator.ECCLevel.Q);
 UnityQRCode qrCode = new UnityQRCode(qrCodeData);
@@ -451,7 +451,7 @@ This renderer is some kind of experimental. There are some reports that it somet
 Use this if you want to print the QR code in an XAML application (e.g. WPF, Silverlight). The XamlQRCode returns a scalable vector XAML object tree which never gets blurry by its nature.
 
 #### How to use it - simple way
-```
+```csharp
 QRCodeGenerator qrGenerator = new QRCodeGenerator();
 QRCodeData qrCodeData = qrGenerator.CreateQrCode("The text which should be encoded.", QRCodeGenerator.ECCLevel.Q);
 XamlQRCode qrCode = new XamlQRCode(qrCodeData);
