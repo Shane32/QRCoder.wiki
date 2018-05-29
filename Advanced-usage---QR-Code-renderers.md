@@ -7,8 +7,8 @@
    2.5. [PngByteQRCode-Renderer in detail](#25-pngbyteqrcode-renderer-in-detail)    
    2.6. [SvgQRCode-Renderer in detail](#26-svgqrcode-renderer-in-detail)    
    2.7. [UnityQRCode-Renderer in detail](#27-unityqrcode-renderer-in-detail)    
-   2.8. [XamlQRCode-Renderer in detail](#26-xamlqrcode-renderer-in-detail)    
-
+   2.8. [XamlQRCode-Renderer in detail](#28-xamlqrcode-renderer-in-detail)    
+   2.9. [PostscriptQRCode-Renderer in detail](#29-postscriptqrcode-renderer-in-detail)    
 
 
 ## 1. Introduction to the "QR Code Renderers"
@@ -449,7 +449,7 @@ There are 3 overloads:
 This renderer is some kind of experimental. There are some reports that it sometimes is buggy on iOS devices, whilst Android, Windows and Linux should be working fine. So please test your project in an appropriate manner when using this renderer.
 
 
-## 2.6 XamlQRCode-Renderer in detail
+## 2.8 XamlQRCode-Renderer in detail
 **Classname/Classfile:** XamlQRCode / XamlQRCode.cs
 
 #### When to use?
@@ -506,3 +506,79 @@ There are five overloads:
 
 #### Good to know
 The object tree returned can be assigned to an System.Windows.Controls.Image (<Image> in XAML) element's Source property. In the MVVM approach, the Source property can be bound to a model's string property and QR generation code can be implemented as an IValueConverter to convert a string value to QR code and return the System.Windows.Media.DrawingImage generated.
+
+
+## 2.9 PostscriptQRCode-Renderer in detail
+**Classname/Classfile:** PostscriptQRCode / PostsscriptQRCode.cs
+
+#### When to use?
+Use this if you want to print the QR code on a postscript printer, or if youwant to create a pdf file
+
+#### How to use it - simple way
+```csharp
+QRCodeGenerator qrGenerator = new QRCodeGenerator();
+QRCodeData qrCodeData = qrGenerator.CreateQrCode("The text which should be encoded.", QRCodeGenerator.ECCLevel.Q);
+PostscriptQRCode qrCode = new PostscriptQRCode(qrCodeData);
+string qrCodeAsPostscript = qrCode.GetGraphic(20);
+```
+
+#### Parameter table
+There are six overloads:
+
+**Overload 1** *(Return type: string)*
+
+|Parameter name|Type|Default|Description|
+|---|---|---|---|
+|pointsPerModule|int||The point per b/w QR code module. This x module count = ViewBox size |
+|epsMode|bool|false|If true create the file as Encapsulated Postscript (EPS)|
+
+**Overload 2** *(Return type: string)*
+
+|Parameter name|Type|Default|Description|
+|---|---|---|---|
+|viewBox|Size||Size of the Postscript viewbox|
+|drawQuietZones|bool|true|If true a white border is drawn around the whole QR Code|
+|epsMode|bool|false|If true create the file as Encapsulated Postscript (EPS)|
+
+**Overload 3** *(Return type: string)*
+
+|Parameter name|Type|Default|Description|
+|---|---|---|---|
+|pointsPerModule|int||The point per b/w QR code module. This x module count = ViewBox size |
+|darkColor|Color||The color of the dark/black modules|
+|lightColor|Color||The color of the light/white modules|
+|drawQuietZones|bool|true|If true a white border is drawn around the whole QR Code|
+|epsMode|bool|false|If true create the file as Encapsulated Postscript (EPS)|
+
+**Overload 4** *(Return type: string)*
+
+|Parameter name|Type|Default|Description|
+|---|---|---|---|
+|pointsPerModule|int||The point per b/w QR code module. This x module count = ViewBox size |
+|darkColorHtmlHex|string||The color of the dark/black modules in hex (e.g. #000000) representation|
+|lightColorHtmlHex|string||The color of the light/white modules in hex (e.g. #ffffff) representation|
+|drawQuietZones|bool|true|If true a white border is drawn around the whole QR Code|
+|epsMode|bool|false|If true create the file as Encapsulated Postscript (EPS)|
+
+**Overload 5** *(Return type: string)*
+
+|Parameter name|Type|Default|Description|
+|---|---|---|---|
+|viewBox|Size||Size of the Postscript viewbox|
+|darkColor|Color||The color of the dark/black modules|
+|lightColor|Color||The color of the light/white modules|
+|drawQuietZones|bool|true|If true a white border is drawn around the whole QR Code|
+|epsMode|bool|false|If true create the file as Encapsulated Postscript (EPS)|
+
+**Overload 6** *(Return type: string)*
+
+|Parameter name|Type|Default|Description|
+|---|---|---|---|
+|viewBox|Size||Size of the Postscript viewbox|
+|darkColorHtmlHex|string||The color of the dark/black modules in hex (e.g. #000000) representation|
+|lightColorHtmlHex|string||The color of the light/white modules in hex (e.g. #ffffff) representation|
+|drawQuietZones|bool|true|If true a white border is drawn around the whole QR Code|
+|epsMode|bool|false|If true create the file as Encapsulated Postscript (EPS)|
+
+#### Good to know
+The string returned just contains the plain Postscript. You can save it to file via *StreamWriter*-class or *File.WriteAllText*-method.
