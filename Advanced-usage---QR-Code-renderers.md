@@ -509,10 +509,10 @@ The object tree returned can be assigned to an System.Windows.Controls.Image (<I
 
 
 ## 2.9 PostscriptQRCode-Renderer in detail
-**Classname/Classfile:** PostscriptQRCode / PostsscriptQRCode.cs
+**Classname/Classfile:** PostscriptQRCode / PostscriptQRCode.cs
 
 #### When to use?
-Use this if you want to print the QR code on a postscript printer, or if youwant to create a pdf file
+Use this if you want to print the QR code on a postscript printer or if you want to create a pdf file.
 
 #### How to use it - simple way
 ```csharp
@@ -530,7 +530,7 @@ There are six overloads:
 |Parameter name|Type|Default|Description|
 |---|---|---|---|
 |pointsPerModule|int||The point per b/w QR code module. This x module count = ViewBox size |
-|epsMode|bool|false|If true create the file as Encapsulated Postscript (EPS)|
+|epsMode|bool|false|If true, create the file as Encapsulated Postscript (EPS)|
 
 **Overload 2** *(Return type: string)*
 
