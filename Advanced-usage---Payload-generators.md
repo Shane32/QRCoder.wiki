@@ -329,9 +329,29 @@ Description:   Generates contact data payload in different formats.
 |zipCode|string|null|Zip code|
 |country|string|null|Country|
 |note|string|null|Memo text / notes|
+|stateRegion|string|null|State / Region|
+|addressOrder|AddressOrder|AddressOrder.Default|enum to define address order (see below)|
 
 #### Good to know
 Via the parameter *outputType* you can choose between different formats. Supported formats are: vCard 2.1, vCard 3.0, vCard 4.0 and MeCard. Choose the format which fits your needs. Right now vCard 3.0 is the most used format.
+
+The *addressOrder* `enum` specifies in which format the address is rendered. The two options are:
+* **Default** \
+   The address format used in European countries and others.  
+   ***Sample***
+   >John Doe  
+   >Königsallee 1  
+   >40210 Düsseldorf  
+   >Germany  
+
+* **Reversed** \
+   The address format used in North America and others.  
+   ***Sample***
+   >John Doe  
+   >123 Fake St.  
+   >Cleveland, OH, 12345  
+   >USA  
+
 
 ***
 
