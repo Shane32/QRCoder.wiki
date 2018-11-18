@@ -34,7 +34,8 @@ Before we have a look at each of the renderers, let's have a quick look onto the
 |PngByteQRCode|In .NET Standard/.NET Core/Third-Party environments|Byte-Array containing raw PNG image|
 |SvgQRCode|In full .NET Framework environments|String (QR Coded as SVG vector graphic)|
 |UnityQRCode|In full .NET Framework environments|Texture2D (UnityEngine.Texture2D)|
-
+|XamlQRCode|In full .NET Framework environments|DrawingImage (for usage in WPF, Silverlight, etc.)|
+|PostscriptQRCode|In full .NET Framework environments|String (QR code encoded as PS/EPS string.)|
 
 ## 2.1 QRCode-Renderer in detail
 **Classname/Classfile:** QRCode/QRCode.cs
@@ -407,10 +408,11 @@ The string returned just contains the plain SVG. You can save it to file via *St
 
 
 ## 2.7 UnityQRCode-Renderer in detail
-**Classname/Classfile:** UnityQRCode / UnityQRCode.cs
+**Classname/Classfile:** *(external) See [QRCoder.Unity-package](https://github.com/codebude/QRCoder.Unity)*
 
 #### When to use?
-Use this renderer if you are working on an Unity-based app or game. This renderer return a Texture2D object for easier handling. It saves you some time, compared to the other renders.
+Use this renderer if you are working on an Unity-based app or game. This renderer return a Texture2D object for easier handling. It saves you some time, compared to the other renders.  
+Install via Nuget: `PM> Install-Package QRCoder.Unity`
 
 #### How to use it - simple way
 ```csharp
