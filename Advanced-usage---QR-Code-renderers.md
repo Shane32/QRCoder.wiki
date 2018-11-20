@@ -412,8 +412,8 @@ The string returned just contains the plain SVG. You can save it to file via *St
 
 #### When to use?
 Use this renderer if you are working on an Unity-based app or game. This renderer return a Texture2D object for easier handling. It saves you some time, compared to the other renders.  
-Install via Nuget: `PM> Install-Package QRCoder.Unity` (with UnityEngine dependency) or `PM> Install-Package QRCoder.Unity.Light` (without UnityEngine dependency)
-
+Install via Nuget: `PM> Install-Package QRCoder.Unity`
+  
 #### How to use it - simple way
 ```csharp
 QRCodeGenerator qrGenerator = new QRCodeGenerator();
