@@ -936,7 +936,7 @@ var qrCodeAsBitmap = qrCode.GetGraphic(20);
 ```
 
 #### Parameter table
-There is 1 overload:
+There are 2 overloads:
 
 **Overload 1**   
 Description: Generates a new WhatsApp message.
@@ -945,8 +945,16 @@ Description: Generates a new WhatsApp message.
 |---|---|---|---|
 |message|string||The message text|
 
+**Overload 2**   
+Description: Generates a new WhatsApp message towards a given contact.
+
+|Parameter name|Type|Default|Description|
+|---|---|---|---|
+|number|string||Recipient/contact number|
+|message|string||The message text|
+
 #### Good to know
-Unfortunately it is impossible to handover a contact/phonenumber, because WhatsApp only accepts its internal contact ids, which can't be known at time of QR code creation.
+-/-
 
 ***
 
