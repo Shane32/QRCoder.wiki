@@ -878,7 +878,7 @@ Description: Generates a new Swiss Qr code.
 #### Good to know
 
 - **Important:** As per official specification Swiss QR codes have to be generated with ECC-Level M (15%).
-- **Important:** As per official specification a Swiss cross logo (can be downloaded [here](https://www.paymentstandards.ch/dam/downloads/swiss-cross.zip)) has to be drawn on the code with a size of ~14%. (Per spec the Swiss cross has to be 7mm per side and the Swiss Qr code should be printed with 46mm without queit zones or 49,2mm per side with quietzones. So we get 7/(49,2/100) = 14% icon size.)
+- **Important:** As per official specification a Swiss cross logo (can be downloaded [here](https://www.paymentstandards.ch/dam/downloads/swiss-cross.zip)) has to be drawn on the code with a size of ~14%. (Per spec the Swiss cross has to be 7mm per side and the Swiss Qr code should be printed with 46mm without quiet zones or 49,2mm per side with quietzones. So we get 7/(49,2/100) = 14% icon size.)
 
 ***
 
