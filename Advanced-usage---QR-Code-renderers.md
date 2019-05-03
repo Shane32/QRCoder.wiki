@@ -507,7 +507,9 @@ There are five overloads:
 |drawQuietZones|bool|true|If true a white border is drawn around the whole QR Code|
 
 #### Good to know
-The object tree returned can be assigned to an System.Windows.Controls.Image (<Image> in XAML) element's Source property. In the MVVM approach, the Source property can be bound to a model's string property and QR generation code can be implemented as an IValueConverter to convert a string value to QR code and return the System.Windows.Media.DrawingImage generated.
+The object tree returned can be assigned to an System.Windows.Controls.Image (`<Image>` in XAML) element's Source property. In the MVVM approach, the Source property can be bound to a model's string property and QR generation code can be implemented as an IValueConverter to convert a string value to QR code and return the System.Windows.Media.DrawingImage generated.
+
+The `<Image>` element uses anti-aliased rendering by default, which makes the readability of a QR code worse. In order to display it with aliased rendering, set the RenderOptions.EdgeMode attached property to "Aliased".
 
 
 ## 2.9 PostscriptQRCode-Renderer in detail
