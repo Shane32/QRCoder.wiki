@@ -6,7 +6,7 @@
 
 ***
 
-## 1. What is the "raw data"-export  
+## 1. What is the "raww data"-export  
 The raw data export is a functionalty of the QRCoder lib which enables exporting raw QRCode data in a small, optionally compressed, logical format which can be imported for later renders.
 
 To do this,
