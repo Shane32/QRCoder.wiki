@@ -841,12 +841,13 @@ Opens a banking app for bank transfer or donations. Mostly common in Switzerland
 
 ```csharp
 SwissQrCode.Contact contactGeneral = new SwissQrCode.Contact("John Doe", "3003", "Bern", "CH", "Parlamentsgebäude", "1");
-SwissQrCode.Iban iban = new SwissQrCode.Iban("CH2609000000857666015", PayloadGenerator.SwissQrCode.Iban.IbanType.Iban);
+SwissQrCode.Iban iban = new SwissQrCode.Iban("CH2609000000857666015", PayloadGenerator.SwissQrCode.Iban.IbanType.QrIban);
 SwissQrCode.Reference reference = new SwissQrCode.Reference(SwissQrCode.Reference.ReferenceType.QRR, "990005000000000320071012303", SwissQrCode.Reference.ReferenceTextType.QrReference);
+SwissQrCode.AdditionalInformation additionalInformation = new SwissQrCode.AdditionalInformation("This is my unstructured message.", "Some bill information here...");
 SwissQrCode.Currency currency = SwissQrCode.Currency.CHF;
 decimal amount = 100.25m;
 
-SwissQrCode generator = new SwissQrCode(iban, currency, contactGeneral, reference, null, amount, null, null);
+SwissQrCode generator = new SwissQrCode(iban, currency, contactGeneral, additionalInformation, reference, null, amount, null, null);
 string payload = generator.ToString();
 
 QRCodeGenerator qrGenerator = new QRCodeGenerator();
@@ -867,9 +868,10 @@ Description: Generates a new Swiss Qr code.
 |currency|Currency||Currency (either EUR or CHF)|
 |creditor|Contact||Creditor (payee) information|
 |reference|Reference||Reference information|
+|additionalInformation|AdditionalInformation|null|Additional information texts|
 |debitor|Contact|null|Debitor (payer) information|
 |amount|decimal?|null|Amount|
-|requestedDateOfPayment|DateTime?|null|Requested date of debitor's payment|
+|requestedDateOfPayment|DateTime?|null|_Obsolete_ ~~Requested date of debitor's payment~~|
 |ultimateCreditor|Contact|null|Ultimate creditor information (use only in consultation with your bank!)|
 |alternativeProcedure1|string|null|Optional command for alternative processing mode - line 1|
 |alternativeProcedure2|string|null|Optional command for alternative processing mode - line 2|
