@@ -2,7 +2,7 @@
 2. [Overview of the different payload types](#2-overview-of-the-different-payload-types)   
 3. [Usage of the payload generators](#3-usage-of-the-payload-generators)   
    3.1 [BezahlCode](#31-bezahlcode)   
-   3.2 [Crypto Payment Address (e.g. Bitcoin, Litecoin, ...)](#32-bitcoin-payment-address)   
+   3.2 [Crypto Payment Address (e.g. Bitcoin, Litecoin, ...)](#32-bitcoin-like-crypto-currency-payment-address)   
    3.3 [Bookmark](#33-bookmark)   
    3.4 [Calendar events (iCal/vEvent)](#34-calendar-events-icalvevent)   
    3.5 [ContactData (MeCard/vCard)](#35-contactdata-mecardvcard)   
