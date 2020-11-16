@@ -2,7 +2,7 @@
 2. [Overview of the different payload types](#2-overview-of-the-different-payload-types)   
 3. [Usage of the payload generators](#3-usage-of-the-payload-generators)   
    3.1 [BezahlCode](#31-bezahlcode)   
-   3.2 [Bitcoin Payment Address](#32-bitcoin-payment-address)   
+   3.2 [Crypto Payment Address (e.g. Bitcoin, Litecoin, ...)](#32-bitcoin-payment-address)   
    3.3 [Bookmark](#33-bookmark)   
    3.4 [Calendar events (iCal/vEvent)](#34-calendar-events-icalvevent)   
    3.5 [ContactData (MeCard/vCard)](#35-contactdata-mecardvcard)   
@@ -41,7 +41,7 @@ Right now there are 19 different payload generators. To get a quick overview, ha
 | (Class-)Name | What does it do, when scanned? | Specification |
 | --- | --- | --- |
 |BezahlCode|Opens the banking app for bank transfers, debits and banker's order. It's common in German-speaking countries and competes with the more common GiroCode.|[Bezahlcode specification](http://www.bezahlcode.de/wp-content/uploads/BezahlCode_TechDok.pdf)|
-|BitcoinAddress|Starts Bitcoin app for transfers.|[BIP 0021](https://github.com/bitcoin/bips/blob/master/bip-0021.mediawiki)|
+|Bitcoin(LikeCryptoCurrency)Address|Starts crypto currency app for transfers.|[BIP 0021](https://github.com/bitcoin/bips/blob/master/bip-0021.mediawiki)|
 |Bookmark|Saves a bookmark to the default webbrowser.|[NTTdocomo MEBKM](https://translate.google.com/translate?sl=auto&tl=en&js=y&prev=_t&hl=de&ie=UTF-8&u=https%3A%2F%2Fwww.nttdocomo.co.jp%2Fservice%2Fdeveloper%2Fmake%2Fcontent%2Fbarcode%2Ffunction%2Fapplication%2Fbookmark%2F&edit-text=)|
 |CalendarEvent|Adds an event to the user's calendar. Supports iCal and vEvent format.|[RFC 5545](https://tools.ietf.org/html/rfc5545)|
 |ContactData|Adds a contact to the user's address book. Supports MeCard, vCard 2.1, vCard 3.0 and vCard 4.0 format.|[NTTdocomo MeCard](https://web.archive.org/web/20160304025131/https://www.nttdocomo.co.jp/english/service/developer/make/content/barcode/function/application/addressbook/index.html), [RFC 2425 (vCard 2.1)](https://tools.ietf.org/html/rfc2425), [RFC 2426 (vCard 3.0)](https://tools.ietf.org/html/rfc2426), [RFC 6350 (vCard 4.0)](https://tools.ietf.org/html/rfc6350)|
@@ -172,12 +172,12 @@ BezahlCode is a format which competes with the GiroCode. Both can be used for ba
 
 ***
 
-### 3.2 Bitcoin Payment Address
+### 3.2 (Bitcoin like) Crypto Currency Payment Address
 
-**Classname/Classfile:** BitcoinAddress / PayloadGenerator.cs
+**Classname/Classfile:** BitcoinAddress|BitcoinCashAddress|LitecoinAddress / PayloadGenerator.cs
 
 #### When to use?
-Use this payload to share Bitcoin addresses or initiate  Bitcoin payments.
+Use this payload to share Bitcoin/Bitcoin Cash/Litecoin addresses or initiate payments in one of those currencies.
 
 #### How to use it - simple way
 
@@ -205,7 +205,7 @@ Description: Creates a Bitcoin address with or without amount to transfer and me
 |message|string|null|Referece text aka message|
 
 #### Good to know
-If you want to share only the Bitcoin address without any amount of Bitcoins, set the variable *amount* to *null*.
+If you want to share only the crypto currency address without any amount of coins, set the variable *amount* to *null*. Replace "Bitcoin" by "BitcoinCash" or "Litecoin" to generate payloads for those currencies.
 
 ***
 
