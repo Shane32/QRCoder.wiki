@@ -9,6 +9,7 @@
    2.7. [UnityQRCode-Renderer in detail](#27-unityqrcode-renderer-in-detail)    
    2.8. [XamlQRCode-Renderer in detail](#28-xamlqrcode-renderer-in-detail)    
    2.9. [PostscriptQRCode-Renderer in detail](#29-postscriptqrcode-renderer-in-detail)    
+   3.0. [PdfByteQRCode-Renderer in detail](#30-pdfbyteqrcode-renderer-in-detail)        
 
 
 ## 1. Introduction to the "QR Code Renderers"
@@ -36,6 +37,7 @@ Before we have a look at each of the renderers, let's have a quick look onto the
 |UnityQRCode|In full .NET Framework environments|Texture2D (UnityEngine.Texture2D)|
 |XamlQRCode|In full .NET Framework environments|DrawingImage (for usage in WPF, Silverlight, etc.)|
 |PostscriptQRCode|In full .NET Framework environments|String (QR code encoded as PS/EPS string.)|
+|PdfByteQRCode|In .NET Standard/.NET Core|Byte-Array containing raw PDF document|
 
 ## 2.1 QRCode-Renderer in detail
 **Classname/Classfile:** QRCode/QRCode.cs
@@ -586,3 +588,43 @@ There are six overloads:
 
 #### Good to know
 The string returned just contains the plain Postscript. You can save it to file via *StreamWriter*-class or *File.WriteAllText*-method.
+
+
+
+## 3.0 PdfByteQRCode-Renderer in detail
+**Classname/Classfile:** PdfByteQRCode / PdfByteQRCode.cs
+
+#### When to use?
+This renderer returns the QR code as byte-array which contains a PDF document. It is available on all platforms that support System.Drawing (e.g. .NET Framework >= 3.5, .NET Standard 2.0, ...) but isn't supported in .NET Standard 1.1 environments. Since many of the platforms have different implementations of PDF classes, but any platform can write a byte[] into a file, this is some way of dealing with PDFs cross-platforms.
+
+#### How to use it - simple way
+```csharp
+QRCodeGenerator qrGenerator = new QRCodeGenerator();
+QRCodeData qrCodeData = qrGenerator.CreateQrCode("The text which should be encoded.", QRCodeGenerator.ECCLevel.Q);
+PdfByteQRCode qrCode = new PdfByteQRCode(qrCodeData);
+byte[] qrCodeAsPdfByteArr = qrCode.GetGraphic(20);
+
+//From here on, you can implement your platform-dependent byte[]-to-(PDF-)file code 
+```
+
+#### Parameter table
+There are two overloads:
+
+**Overload 1** *(Return type: byte[])*
+
+|Parameter name|Type|Default|Description|
+|---|---|---|---|
+|pixelsPerModule|int||The pixel size each b/w module is drawn|
+
+**Overload 2** *(Return type: byte[])*
+
+|Parameter name|Type|Default|Description|
+|---|---|---|---|
+|pixelsPerModule|int||The pixel size each b/w module is drawn|
+|darkColorHtmlHex|string||The color of the dark modules, as hex string e.g. #000000|
+|lightColorHtmlHex|string||The color of the light modules, as hex string e.g. #ffffff|
+|dpi|int|150|DPI (dots per inch) resolution of the PDF document|
+|jpgQuality|long|85|Quality of the QR code graphic inside the PDF. From 1 (bad) to 100 (perfect).|
+
+#### Good to know
+n/a
