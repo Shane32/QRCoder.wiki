@@ -9,7 +9,7 @@
    2.7. [UnityQRCode-Renderer in detail](#27-unityqrcode-renderer-in-detail)    
    2.8. [XamlQRCode-Renderer in detail](#28-xamlqrcode-renderer-in-detail)    
    2.9. [PostscriptQRCode-Renderer in detail](#29-postscriptqrcode-renderer-in-detail)    
-   3.0. [PdfByteQRCode-Renderer in detail](#30-pdfbyteqrcode-renderer-in-detail)        
+   2.10. [PdfByteQRCode-Renderer in detail](#210-pdfbyteqrcode-renderer-in-detail)        
 
 
 ## 1. Introduction to the "QR Code Renderers"
@@ -591,7 +591,7 @@ The string returned just contains the plain Postscript. You can save it to file 
 
 
 
-## 3.0 PdfByteQRCode-Renderer in detail
+## 2.10 PdfByteQRCode-Renderer in detail
 **Classname/Classfile:** PdfByteQRCode / PdfByteQRCode.cs
 
 #### When to use?
