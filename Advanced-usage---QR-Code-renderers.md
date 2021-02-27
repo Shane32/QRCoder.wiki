@@ -211,7 +211,7 @@ The string returned by the *GetGraphic*-method just contains the image as Base64
 //...
 var imgType = Base64QRCode.ImageType.Jpeg;
 Base64QRCode qrCode = new Base64QRCode(qrCodeData);
-string qrCodeImageAsBase64 = GetGraphic(20,Color.Black, Color.White, true, imgType);
+string qrCodeImageAsBase64 = qrCode.GetGraphic(20,Color.Black, Color.White, true, imgType);
 var htmlPictureTag =  $"<img alt=\"Embedded QR Code\" src=\"data:image/{imgType.ToString().ToLower()};base64,{qrCodeImageAsBase64}\" />";
 ```
 
