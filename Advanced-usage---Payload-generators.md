@@ -331,6 +331,7 @@ Description:   Generates contact data payload in different formats.
 |note|string|null|Memo text / notes|
 |stateRegion|string|null|State / Region|
 |addressOrder|AddressOrder|AddressOrder.Default|enum to define address order (see below)|
+|org|string|null|Organization/Company|
 
 #### Good to know
 Via the parameter *outputType* you can choose between different formats. Supported formats are: vCard 2.1, vCard 3.0, vCard 4.0 and MeCard. Choose the format which fits your needs. Right now vCard 3.0 is the most used format.
