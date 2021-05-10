@@ -33,26 +33,26 @@ To understand QRCoder's architecture we have to look at the structure of QR Code
 
 In QRCoder we separated the data (and QR Code generator) logic from the represenation logic.
 
+```cs
+using var qrGenerator = new QRCodeGenerator();
+using var qrCodeData = qrGenerator.CreateQrCode("My payload to be encoded.");
 ```
-QRCodeGenerator qrGenerator = new QRCodeGenerator();
-QRCodeData qrCodeData = qrGenerator.CreateQrCode("My payload to be encoded.");
-```
-The example above represents the data logic. By calling the *CreateQrCode*-function the payload will be encoded as QR Code and returned to the *QRCodeData*-object named *qrCodeData*. This data object contains the information about all the modules - e.g. first row, first column = black, first row, second column = white, ... and so on.
+The example above represents the data logic. By calling the `CreateQrCode`-method the payload will be encoded as QR Code and returned to the `QRCodeData`-object named `qrCodeData`. This data object contains the information about all the modules - e.g. first row, first column = black, first row, second column = white, ... and so on.
 
 Now you could write your own renderer to make an image out of this information. This gives you 100% flexibility. You want circles instead of squares? Draw the information as circles. You want the modules to be opaque? Draw ...
 
-If you don't like flexibility or just want to get fast results, don't panic. For this case we implemented the representation logic, which is a set of different classes (also called renderers) which take the QrCodeData and output the QR Code in your favourite file format.
+If you don't like flexibility or just want to get fast results, don't panic. For this case we implemented the representation logic, which is a set of different classes (also called renderers) which take the `QrCodeData` and output the QR Code in your favourite file format.
 
 At the moment the following renderers are implemented:
 
-* QRCode (Returns a Bitmap object which can be saved as .bmp, .jpg, .png, .gif, ...)
-* AsciiQRCode (Returns a string or string[] which contains the QR code as "ASCII art", built just out of ASCII chars.)
-* Base64QRCode (Returns the QR Code as Base64 image which can be embedded in websites, etc.)
-* BitmapByteQRCode (Returns a Byte-Array which contains a Bitmap. This works as best on platforms which don't support System.Drawing)
-* PngByteQRCode (Returns a Byte-Array which contains a PNG image. This works as best on platforms which don't support System.Drawing)
-* SvgQRCode (Returns a String which contains the QR Code as SVG vector graphic)
-* UnityQRCode (Returns a Texture2D object for usage in Unity projects)
-* XamlQRCode (Returns a scalable vector XAML object tree to be used in XAML-based apps like WPF, Silverlight, ...)
+* `QRCode` (Returns a Bitmap object which can be saved as .bmp, .jpg, .png, .gif, ...)
+* `AsciiQRCode` (Returns a string or string[] which contains the QR code as "ASCII art", built just out of ASCII chars.)
+* `Base64QRCode` (Returns the QR Code as Base64 image which can be embedded in websites, etc.)
+* `BitmapByteQRCode` (Returns a Byte-Array which contains a Bitmap. This works as best on platforms which don't support System.Drawing)
+* `PngByteQRCode` (Returns a Byte-Array which contains a PNG image. This works as best on platforms which don't support System.Drawing)
+* `SvgQRCode` (Returns a String which contains the QR Code as SVG vector graphic)
+* `UnityQRCode` (Returns a Texture2D object for usage in Unity projects)
+* `XamlQRCode` (Returns a scalable vector XAML object tree to be used in XAML-based apps like WPF, Silverlight, ...)
 
 We would be proud to see your renderer in this list, too. So feel free to write a new renderer and contribute it to this project.
 
