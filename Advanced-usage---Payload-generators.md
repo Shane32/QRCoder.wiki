@@ -991,11 +991,12 @@ Description: Generates WiFi login credentials.
 |ssid|string||SSID of the WiFi network|
 |password|string||Password of the WiFi network|
 |authenticationMode|Authentication||Authentification mode (WEP, WPA, WPA2)|
-|isHiddenSSID|bool|false|Set flag, if the WiFi network hides its SSID|
-
+|isHiddenSSID|bool|false|Set flag to true, if the WiFi network hides its SSID|
+|escapeHexStrings|bool|true|Set flag to false, if SSID/password shouldn't be escaped, even if passed as HEX string|
 
 #### Good to know
-Don't get confused when choosing *authenticationMode*-parameter. The value *WiFi.Authentication.WPA* also includes not only WPA but also WPA2!
+- Don't get confused when choosing *authenticationMode*-parameter. The value *WiFi.Authentication.WPA* also includes not only WPA but also WPA2!
+- For widest compatibility you may set `escapeHexStrings` to `false`, because if SSID/password are provided in HEX style ([A-F0-9] and will be escaped, the QR code may become unreadable by Apple devices. More info: )
 
 ***
 
