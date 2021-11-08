@@ -112,41 +112,29 @@ string qrCodeAsAsciiArt = qrCode.GetGraphic(1);
 ```
 
 #### Parameter table
-There are four different overloads:
+There are two different overloads:
 
 **Overload 1** *(Return type: string)*
 
 |Parameter name|Type|Default|Description|
 |---|---|---|---|
 |repeatPerModule|int||Number of repeated darkColorString/whiteSpaceString per module.|
-
-**Overload 2** *(Return type: string)*
-
-|Parameter name|Type|Default|Description|
-|---|---|---|---|
-|repeatPerModule|int||Number of repeated darkColorString/whiteSpaceString per module.|
-|darkColorString|string||String for use as dark color modules. In case of string make sure whiteSpaceString has the same length.|
-|whiteSpaceString|string||String for use as white modules (whitespace). In case of string make sure darkColorString has the same length.|
+|darkColorString|string|`██`|String for use as dark color modules. In case of string make sure whiteSpaceString has the same length.|
+|whiteSpaceString|string|<code>`  `</code>|String for use as white modules (whitespace). In case of string make sure darkColorString has the same length.|
+|drawQuietZones|bool|true|If true a white border is "drawn" around the whole QR Code|
 |endOfLine|string|"\n"|End of line separator. (Default: \n)|
 
-**Overload 3** *(Return type: string[])*
+**Overload 2** *(Functionname: GetLineByLineGraphic, Return type: string[])*
 
 |Parameter name|Type|Default|Description|
 |---|---|---|---|
 |repeatPerModule|int||Number of repeated darkColorString/whiteSpaceString per module.|
-
-
-**Overload 4** *(Return type: string[])*
-
-|Parameter name|Type|Default|Description|
-|---|---|---|---|
-|repeatPerModule|int||Number of repeated darkColorString/whiteSpaceString per module.|
-|darkColorString|string||String for use as dark color modules. In case of string make sure whiteSpaceString has the same length.|
-|whiteSpaceString|string||String for use as white modules (whitespace). In case of string make sure darkColorString has the same length.|
-
+|darkColorString|string|`██`|String for use as dark color modules. In case of string make sure whiteSpaceString has the same length.|
+|whiteSpaceString|string|<code>`  `</code>|String for use as white modules (whitespace). In case of string make sure darkColorString has the same length.|
+|drawQuietZones|bool|true|If true a white border is "drawn" around the whole QR Code|
 
 #### Good to know
-If you use overload 2 or 4 you should take care that the string length of *darkColorString* equals the string length of *whiteSpaceString*. Also you should keep in mind that this type of rendering only works when shown in a so called "Monospace" font.
+If you set *darkColorString* or *whiteSpaceString* you have to ensure that they are both of the same length. Also you should keep in mind that this type of rendering only works when shown in a so called "Monospace" font.
 
 
 ## 2.3 Base64QRCode-Renderer in detail
