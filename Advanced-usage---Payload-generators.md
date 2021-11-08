@@ -13,14 +13,15 @@
    3.10 [Monero address/payment](#310-monero-addresspayment)   
    3.11 [One-Time-Password](#311-one-time-password)   
    3.12 [Phonenumber](#312-phonenumber)   
-   3.13 [Shadowsocks configuration](#313-shadowsocks-configuration)   
-   3.14 [Skype call](#314-skype-call)   
-   3.15 [Slovenian QR Code for UPN QR Forms](#315-slovenianupnqr)   
-   3.16 [SMS](#316-sms)   
-   3.17 [SwissQrCode (ISO-20022)](#317-swissqrcode-iso-20022)   
-   3.18 [URL](#318-url)   
-   3.19 [WhatsAppMessage](#319-whatsappmessage)   
-   3.20 [WiFi](#320-wifi)   
+   3.13 [Russia Payment Order](#313-russiapaymentorder)   
+   3.14 [Shadowsocks configuration](#314-shadowsocks-configuration)   
+   3.15 [Skype call](#315-skype-call)   
+   3.16 [Slovenian QR Code for UPN QR Forms](#316-slovenianupnqr)   
+   3.17 [SMS](#317-sms)   
+   3.18 [SwissQrCode (ISO-20022)](#318-swissqrcode-iso-20022)   
+   3.19 [URL](#319-url)   
+   3.20 [WhatsAppMessage](#320-whatsappmessage)   
+   3.21 [WiFi](#321-wifi)   
 4. [Development of own payload types](#4-development-of-own-payload-types)
 
 
@@ -653,7 +654,53 @@ There is no right or wrong formatting of the given phonenumber. Type the number 
 
 ***
 
-### 3.13 Shadowsocks configuration
+### 3.13 RussiaPaymentOrder
+
+**Classname/Classfile:** RussiaPaymentOrder / PayloadGenerator.cs
+
+#### When to use?
+Use it to generate QR codes for payments in Russia that are compliant to the standard ГОСТ Р 56042-2014.
+
+#### How to use it - simple way
+
+```csharp
+var account = "40702810138250123017";
+var bic = "044525225";
+var bankName = "ОАО \"БАНК\"";
+var name = "ООО «Три кита»";
+var correspAcc = "30101810965770000413";
+var generator = new PayloadGenerator.RussiaPaymentOrder(name, account, bankName, bic, correspAcc);
+string payload = generator.ToString();
+
+QRCodeGenerator qrGenerator = new QRCodeGenerator();
+QRCodeData qrCodeData = qrGenerator.CreateQrCode(payload, QRCodeGenerator.ECCLevel.Q);
+QRCode qrCode = new QRCode(qrCodeData);
+var qrCodeAsBitmap = qrCode.GetGraphic(3);
+```
+
+#### Parameter table
+There is 1 overload:
+
+**Overload 1**   
+Description: Generates a RussiaPaymentOrder configuration QR code payload.
+
+|Parameter name|Type|Default|Description|
+|---|---|---|---|
+|name|string||Name of the payee (Наименование получателя платежа)|
+|personalAcc|string||Beneficiary account number (Номер счета получателя платежа)|
+|bankName|string||Name of the beneficiary's bank (Наименование банка получателя платежа)|
+|BIC|string||BIC (БИК)|
+|correspAcc|string|null|Box number / account payee's bank (Номер кор./сч. банка получателя платежа)|
+|optionalFields|OptionalFields|null|Optional additional fields/information|
+|characterSet|CharacterSets|CharacterSets.utf_8|Encoding of the payload string|
+
+#### Good to know
+- If CharacterSets was set to windows-1251 or koi8-r you should use ToBytes() instead of ToString() and pass the byte-array directly to CreateQrCode()!
+- The maximum length of a RussiaPaymentOrder is 300 byte as defined by the offical standard. Thus it isn't possible to use all additional fields at the same time.
+
+***
+
+### 3.14 Shadowsocks configuration
 
 **Classname/Classfile:** ShadowSocksConfig / PayloadGenerator.cs
 
@@ -691,7 +738,7 @@ The value of *port* must be in the range within 1 and 65535. The *tag* parameter
 
 ***
 
-### 3.14 Skype call
+### 3.15 Skype call
 
 **Classname/Classfile:** SkypeCall / PayloadGenerator.cs
 
@@ -726,7 +773,7 @@ n/a
 ***
 
 
-### 3.15 SlovenianUpnQr
+### 3.16 SlovenianUpnQr
 
 **Classname/Classfile:** SlovenianUpnQr / PayloadGenerator.cs
 
@@ -788,7 +835,7 @@ qrCodeImage.Save(@"GeneratedQRCode.bmp");
 
 ***
 
-### 3.16 SMS
+### 3.17 SMS
 
 **Classname/Classfile:** SMS / PayloadGenerator.cs
 
@@ -832,7 +879,7 @@ This payload supports different output formats. In most cases/regions you should
 
 ***
 
-### 3.17 SwissQrCode (ISO-20022)
+### 3.18 SwissQrCode (ISO-20022)
 
 **Classname/Classfile:** SwissQRCode / PayloadGenerator.cs
 
@@ -886,7 +933,7 @@ Description: Generates a new Swiss Qr code.
 
 ***
 
-### 3.18 URL
+### 3.19 URL
 
 **Classname/Classfile:** Url / PayloadGenerator.cs
 
@@ -920,7 +967,7 @@ If you a domain (without http:// or https://) is given, the payload generater pr
 
 ***
 
-### 3.19 WhatsAppMessage
+### 3.20 WhatsAppMessage
 
 **Classname/Classfile:** WhatsAppMessage / PayloadGenerator.cs
 
@@ -962,7 +1009,7 @@ Description: Generates a new WhatsApp message towards a given contact.
 
 ***
 
-### 3.20 WiFi
+### 3.21 WiFi
 
 **Classname/Classfile:** WiFi / PayloadGenerator.cs
 
@@ -1002,3 +1049,23 @@ Description: Generates WiFi login credentials.
 ***
 
 ## 4. Development of own payload types
+
+Implementing your own, custom payload generator is quite easy. Simply create a new class for your custom payload and implement the `QRCoder.PayloadGenerator.Payload`-interface. The only method you have to implement/override is the `ToString()`-method.
+
+```csharp
+public class HelloWorldPayload : Payload
+{
+    private string _name;
+    public HelloWorldPayload(string name)
+    {
+        _name = name;
+    }
+
+    public override string ToString()
+    {
+        return $"Hello {_name}";
+    }
+}
+```
+
+If you have written a cool generator, feel free to send it in as [PullRequest](https://github.com/codebude/QRCoder/pulls).
