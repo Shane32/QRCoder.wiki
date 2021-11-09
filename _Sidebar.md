@@ -1,4 +1,5 @@
 * [Home](home)
+* [Release notes](Release-notes)
 * [How to use QRCoder](How-to-use-QRCoder)
   * [QR Code renderers](Advanced-usage---QR-Code-renderers)
   * [Raw format export](Advanced-usage---QR-Code-raw-data-export)
