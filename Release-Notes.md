@@ -1,6 +1,3 @@
-# Release notes
-***
-
 ## 1.4.2
 |Released on|Status|Link|
 |---|---|---|
