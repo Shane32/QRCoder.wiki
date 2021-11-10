@@ -8,6 +8,7 @@
 - [Feature] Added new payload generator called "RussiaPaymentOrder", following the *56042:2014*-standard, that can be used to generate QR codes for payment purposes. (PR [#338](https://github.com/codebude/QRCoder/pull/338))
 - [Feature] Support for .NET5 (PR [#286](https://github.com/codebude/QRCoder/pull/286))
 - [Feature] Added strong-name signing (PR [#331](https://github.com/codebude/QRCoder/pull/331))
+- [Feature] New parameter/option to render a logo on SvgQrCodes (Commit [9fe1f2b](https://github.com/codebude/QRCoder/commit/9fe1f2bcbf15dd8901f850d82658a6f4de6f0d16))
 - [Enhancement] Added 'organization' and 'organization title' to the ContactData payload generator (PRs [#276](https://github.com/codebude/QRCoder/pull/276), [#325](https://github.com/codebude/QRCoder/pull/325))
 - [Enhancement] Added DataTooLong exception to warn users for too long payloads in combination with too small *requestVersion*-parameter (Commit [49d5b35](https://github.com/codebude/QRCoder/commit/49d5b35e186437c086de152f50a0c7348f7c84cc))
 - [Enhancement] Improved performance and reduced filesize for SvgQrCodes (PR [#265](https://github.com/codebude/QRCoder/pull/265))
