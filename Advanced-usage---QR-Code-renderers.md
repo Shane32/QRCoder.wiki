@@ -1,7 +1,7 @@
 1. [Introduction to the "QR Code Renderers"](#1-introduction-to-the-qr-code-renderers)
 2. [Overview of the different Renderers](#2-overview-of-the-different-renderers)  
    2.1. [QRCode-Renderer in detail](#21-qrcode-renderer-in-detail)    
-   2.2. [AsciiQrCode-Renderer in detail](#22-asciiqrcode-renderer-in-detail)    
+   2.2. [AsciiQRCode-Renderer in detail](#22-asciiqrcode-renderer-in-detail)    
    2.3. [Base64QRCode-Renderer in detail](#23-base64qrcode-renderer-in-detail)    
    2.4. [BitmapByteQRCode-Renderer in detail](#24-bitmapbyteqrcode-renderer-in-detail)    
    2.5. [PngByteQRCode-Renderer in detail](#25-pngbyteqrcode-renderer-in-detail)    
@@ -10,6 +10,7 @@
    2.8. [XamlQRCode-Renderer in detail](#28-xamlqrcode-renderer-in-detail)    
    2.9. [PostscriptQRCode-Renderer in detail](#29-postscriptqrcode-renderer-in-detail)    
    2.10. [PdfByteQRCode-Renderer in detail](#210-pdfbyteqrcode-renderer-in-detail)        
+   2.11. [ArtQRCode-Renderer in detail](#211-artqrcode-renderer-in-detail)
 
 
 ## 1. Introduction to the "QR Code Renderers"
@@ -26,18 +27,21 @@ Before we have a look at each of the renderers, let's have a quick look onto the
 
 ## 2. Overview of the different Renderers
 
-| Name | Where to use? | Output Format |
-| --- | --- | --- |
-|QRCode|In full .NET Framework environments|Bitmap-object (System.Drawing.Bitmap)|
-|AsciiQrCode|In .NET Standard/.NET Core/Third-Party environments|String (QR Code encoded as ASCII chars)|
-|Base64QRCode|In full .NET Framework environments|String (QR Code encoded as Base64)|
-|BitmapByteQRCode|In .NET Standard/.NET Core/Third-Party environments|Byte-Array containing raw Bitmap|
-|PngByteQRCode|In .NET Standard/.NET Core/Third-Party environments|Byte-Array containing raw PNG image|
-|SvgQRCode|In full .NET Framework environments|String (QR Coded as SVG vector graphic)|
-|UnityQRCode|In full .NET Framework environments|Texture2D (UnityEngine.Texture2D)|
-|XamlQRCode|In full .NET Framework environments|DrawingImage (for usage in WPF, Silverlight, etc.)|
-|PostscriptQRCode|In full .NET Framework environments|String (QR code encoded as PS/EPS string.)|
-|PdfByteQRCode|In .NET Standard/.NET Core|Byte-Array containing raw PDF document|
+The following table gives an overview of which renderer is available on which target platforms and which datatype it generates.
+
+| Name | Output Format | .NET3.5+ | .NET4.0+ | .NET5.0 | .NETStandard1.3+ | .NETStandard2.0+ |
+| --- | --- | --- | --- | --- | --- | --- |
+|QRCode|Bitmap-object (System.Drawing.Bitmap)|✔|✔|✔|❌|✔|
+|AsciiQrCode|String (QR Code encoded as ASCII chars)|✔|✔|✔|✔|✔|
+|Base64QRCode|String (QR Code encoded as Base64)|✔|✔|✔|❌|✔|
+|BitmapByteQRCode|Byte-Array containing raw Bitmap|✔|✔|✔|✔|✔|
+|PngByteQRCode|Byte-Array containing raw PNG image|✔|✔|✔|✔|✔|
+|SvgQRCode|String (QR Coded as SVG vector graphic)|✔|✔|✔|❌|✔|
+|UnityQRCode|Texture2D (UnityEngine.Texture2D)|✔|✔|❌|❌|❌|
+|XamlQRCode|DrawingImage (for usage in WPF, Silverlight, etc.)|✔|✔|✔(Windows-only)|❌|❌|
+|PostscriptQRCode|String (QR code encoded as PS/EPS string.)|✔|✔|✔|❌|✔|
+|PdfByteQRCode|Byte-Array containing raw PDF document|✔|✔|✔|❌|✔|
+|ArtQRCode|Bitmap-object (System.Drawing.Bitmap)|✔|✔|✔|❌|✔|
 
 ## 2.1 QRCode-Renderer in detail
 **Classname/Classfile:** QRCode/QRCode.cs
@@ -621,3 +625,50 @@ There are two overloads:
 
 #### Good to know
 n/a
+
+## 2.11 ArtQRCode-Renderer in detail
+**Classname/Classfile:** QRCode/ArtQRCode.cs
+
+#### When to use?
+Use it if you want a pixel-based image (=Bitmap) with a more "artistic" style. You can set background images and define how the module are rendered. (As default they will be rendered as dots/circular).
+
+#### How to use it - simple way
+```csharp
+QRCodeGenerator qrGenerator = new QRCodeGenerator();
+QRCodeData qrCodeData = qrGenerator.CreateQrCode("The text which should be encoded.", QRCodeGenerator.ECCLevel.Q);
+ArtQRCode qrCode = new ArtQRCode(qrCodeData);
+Bitmap qrCodeImage = qrCode.GetGraphic(10);
+```
+
+#### Parameter table
+There are three different overloads:
+
+**Overload 1** *(Return type: Bitmap)*
+
+|Parameter name|Type|Default|Description|
+|---|---|---|---|
+|pixelsPerModule|int||Amount of px each dark/light module of the QR code shall take place in the final QR code image|
+
+**Overload 2** *(Return type: Bitmap)*
+
+|Parameter name|Type|Default|Description|
+|---|---|---|---|
+|backgroundImage|Bitmap|null|A bitmap object that will be used as background picture|
+
+**Overload 3** *(Return type: Bitmap)*
+
+|Parameter name|Type|Default|Description|
+|---|---|---|---|
+|pixelsPerModule|int||The pixel size each b/w module is drawn|
+|darkColor|Color||Color of the dark modules|
+|lightColor|Color||Color of the light modules|
+|backgroundColor|Color||Color of the background|
+|backgroundImage|Bitmap|null|A bitmap object that will be used as background picture|
+|pixelSizeFactor|double|0.8|Value between 0.0 to 1.0 that defines how big the module dots are. The bigger the value, the less round the dots will be.|
+|drawQuietZones|bool|true|If true a white border is drawn around the whole QR Code|
+|quietZoneRenderingStyle|QuietZoneStyle|QuietZoneStyle.Dotted|Defines how the quiet zones shall be rendered. (Dotted or flat/filled.)|
+|backgroundImageStyle|BackgroundImageStyle|BackgroundImageStyle.DataAreaOnly|Style of the background image (if set). Fill=spanning complete graphic; DataAreaOnly=Don't paint background into quietzone|
+|finderPatternImage|Bitmap|null|Optional image that should be used instead of the default [finder patterns](https://www.researchgate.net/figure/QR-codes-structure-1-Finder-Pattern-It-is-detecting-position-of-QR-code-structure-is_fig2_295584462)|
+
+#### Good to know
+This renderer allows the creation of visually appealing/beautiful QR codes, but it should be noted that the official QRCode standard does not provide for such a form. Depending on the background image used or if the *pixelSizeFactor*-value is too small, the QRCode may be recognized worse or not at all. This risk cannot be avoided and is the responsibility of the respective developer who includes the ArtQRCode in his/her application. 
