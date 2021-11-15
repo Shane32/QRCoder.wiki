@@ -4,7 +4,7 @@
 |2021-??-??|`In development`|[Github package](https://github.com/codebude/QRCoder/packages)|
 
 ### Notes
-- [Feature] New renderer called "ArtQrCode" for rendering QR codes with dots and background pictures (PR [#295](https://github.com/codebude/QRCoder/pull/295))
+- [Feature] New renderer called "ArtQrCode" for rendering QR codes with dots and background pictures (PRs [#295](https://github.com/codebude/QRCoder/pull/295), [#344](https://github.com/codebude/QRCoder/pull/344))
 - [Feature] Added new payload generator called "RussiaPaymentOrder", following the *56042:2014*-standard, that can be used to generate QR codes for payment purposes. (PR [#338](https://github.com/codebude/QRCoder/pull/338))
 - [Feature] Support for .NET5 (PR [#286](https://github.com/codebude/QRCoder/pull/286))
 - [Feature] Added strong-name signing (PR [#331](https://github.com/codebude/QRCoder/pull/331))
