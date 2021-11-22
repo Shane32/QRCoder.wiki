@@ -460,33 +460,16 @@ var qrCodeAsBitmap = qrCode.GetGraphic(20);
 ```
 
 #### Parameter table   
-There are 3 overloads:
+There is one overload:
 
 **Overload 1**   
-Description: Composes an empty/new mail.
+Description: Creates a new mail with optional subject and body/message.
 
 |Parameter name|Type|Default|Description|
 |---|---|---|---|
-|mailReceiver|string||Receiver's email address|
-|encoding|MailEncoding|MailEncoding.MAILTO|Payload encoding type. Choose dependent on your QR Code scanner app.|
-
-**Overload 2**   
-Description: Creates a new mail with subject.
-
-|Parameter name|Type|Default|Description|
-|---|---|---|---|
-|mailReceiver|string||Receiver's email address|
-|subject|string||Subject line of the email|
-|encoding|MailEncoding|MailEncoding.MAILTO|Payload encoding type. Choose dependent on your QR Code scanner app.|
-
-**Overload 3**   
-Description: Creates a new mail with subject and body/message.
-
-|Parameter name|Type|Default|Description|
-|---|---|---|---|
-|mailReceiver|string||Receiver's email address|
-|subject|string||Subject line of the email|
-|message|string||Message content of the email|
+|mailReceiver|string|null|Receiver's email address|
+|subject|string|null|Subject line of the email|
+|message|string|null|Message content of the email|
 |encoding|MailEncoding|MailEncoding.MAILTO|Payload encoding type. Choose dependent on your QR Code scanner app.|
 
 #### Good to know
