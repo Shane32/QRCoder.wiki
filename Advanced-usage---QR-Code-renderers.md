@@ -312,6 +312,7 @@ There are two overloads:
 |Parameter name|Type|Default|Description|
 |---|---|---|---|
 |pixelsPerModule|int||The pixel size each b/w module is drawn|
+|drawQuietZones|bool|true|If true a white border is drawn around the whole QR Code|
 
 **Overload 2** *(Return type: byte[])*
 
@@ -320,6 +321,7 @@ There are two overloads:
 |pixelsPerModule|int||The pixel size each b/w module is drawn|
 |darkColorRgba|byte[]||The color of the dark modules, as RGB(A) array|
 |lightColorRgba|byte[]||The color of the light modules, as RGB(A) array|
+|drawQuietZones|bool|true|If true a white border is drawn around the whole QR Code|
 
 
 #### Good to know
