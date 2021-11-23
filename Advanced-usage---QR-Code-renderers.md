@@ -95,6 +95,7 @@ There are four different overloads:
 |iconSizePercent|int|15|Value from 1-99. Sets how much % of the QR Code will be covered by the icon|
 |iconBorderWidth|int|6|Width of the border which is drawn around the icon. Minimum: 1|
 |drawQuietZones|bool|true|If true a white border is drawn around the whole QR Code|
+|iconBackgroundColor|Color?|null|Defines the background color of the icon. If `null`(=default) the value of `lightColor`is used. (Icon background is only rendered and thus iconBackgroundColor is only used, if parameter `icon != null` and `iconBorderWidth > 0`.) |
 
 
 #### Good to know
