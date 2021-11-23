@@ -8,13 +8,15 @@
 - [Feature] Added new payload generator called "RussiaPaymentOrder", following the *56042:2014*-standard, that can be used to generate QR codes for payment purposes. (PR [#338](https://github.com/codebude/QRCoder/pull/338))
 - [Feature] Support for .NET5 (PR [#286](https://github.com/codebude/QRCoder/pull/286))
 - [Feature] Added strong-name signing (PR [#331](https://github.com/codebude/QRCoder/pull/331))
-- [Feature] New parameter/option to render a logo on SvgQrCodes (PRs [#281](https://github.com/codebude/QRCoder/pull/281), [#346](https://github.com/codebude/QRCoder/pull/346))
+- [Feature] New parameter/option to render a logo on SvgQrCodes (PRs [#281](https://github.com/codebude/QRCoder/pull/281), [#346](https://github.com/codebude/QRCoder/pull/346), [#347](https://github.com/codebude/QRCoder/pull/347))
 - [Enhancement] Added 'organization' and 'organization title' to the ContactData payload generator (PRs [#276](https://github.com/codebude/QRCoder/pull/276), [#325](https://github.com/codebude/QRCoder/pull/325))
 - [Enhancement] Added DataTooLong exception to warn users for too long payloads in combination with too small *requestVersion*-parameter (Commit [49d5b35](https://github.com/codebude/QRCoder/commit/49d5b35e186437c086de152f50a0c7348f7c84cc))
 - [Enhancement] Improved performance and reduced filesize for SvgQrCodes (PR [#265](https://github.com/codebude/QRCoder/pull/265))
 - [Enhancement] Switched to new Whatsapp url scheme (*https:/wa.me/...*) in Whatsapp payload generator (PR [#333](https://github.com/codebude/QRCoder/pull/333))
 - [Enhancement] Added optional parameter to disable HEX-style escpaing in WiFi payload generator (PR [#334](https://github.com/codebude/QRCoder/pull/334))
 - [Enhancement] Added a new parameter for AsciiQrCode that allows suppression of the quiet zone/border around the code (PR [#339](https://github.com/codebude/QRCoder/pull/339))
+- [Enhancement] Added a new parameter for PngByteQRCode that allows suppression of the quiet zone/border around the code (PR [#xxx](https://github.com/codebude/QRCoder/pull/xxx))
+- [Enhancement] Improved coding of the Mail/SMS/MMS payload generators (PR [#349](https://github.com/codebude/QRCoder/pull/349))
 - [Bugfix] In some cases AsciiQrCodes weren't rendered well/lines were missing (PR [#339](https://github.com/codebude/QRCoder/pull/339))
 
 ***
