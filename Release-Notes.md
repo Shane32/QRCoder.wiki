@@ -18,6 +18,7 @@
 - [Enhancement] Added a new parameter for PngByteQRCode that allows suppression of the quiet zone/border around the code (PR [#350](https://github.com/codebude/QRCoder/pull/350))
 - [Enhancement] Improved coding of the Mail/SMS/MMS payload generators (PR [#349](https://github.com/codebude/QRCoder/pull/349))
 - [Bugfix] In some cases AsciiQrCodes weren't rendered well/lines were missing (PR [#339](https://github.com/codebude/QRCoder/pull/339))
+- [Bugfix] The parameter `iconBorderWith` on the QRCode-renderer stopped working (from QRCoder 1.4.0 on). It got fixed and works again. In addition a new parameter called `iconBackgroundColor` was added, which allows to set the background color of an icon. (PR [#351](https://github.com/codebude/QRCoder/pull/351))
 
 ***
 
