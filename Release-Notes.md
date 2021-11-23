@@ -1,7 +1,17 @@
+## 1.4.3
+|Released on|Status|Link|
+|---|---|---|
+|????-??-??|`In development`|[Github package](https://github.com/codebude/QRCoder/packages)|
+
+### Notes
+*Nothing to report, yet...*
+
+***
+
 ## 1.4.2
 |Released on|Status|Link|
 |---|---|---|
-|2021-??-??|`In development`|[Github package](https://github.com/codebude/QRCoder/packages)|
+|2021-11-23|`Live`|[Nuget](https://www.nuget.org/packages/QRCoder/1.4.2)|
 
 ### Notes
 - [Feature] New renderer called "ArtQrCode" for rendering QR codes with dots and background pictures (PRs [#295](https://github.com/codebude/QRCoder/pull/295), [#344](https://github.com/codebude/QRCoder/pull/344))
