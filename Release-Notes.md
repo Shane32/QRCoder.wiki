@@ -15,7 +15,7 @@
 - [Enhancement] Switched to new Whatsapp url scheme (*https:/wa.me/...*) in Whatsapp payload generator (PR [#333](https://github.com/codebude/QRCoder/pull/333))
 - [Enhancement] Added optional parameter to disable HEX-style escpaing in WiFi payload generator (PR [#334](https://github.com/codebude/QRCoder/pull/334))
 - [Enhancement] Added a new parameter for AsciiQrCode that allows suppression of the quiet zone/border around the code (PR [#339](https://github.com/codebude/QRCoder/pull/339))
-- [Enhancement] Added a new parameter for PngByteQRCode that allows suppression of the quiet zone/border around the code (PR [#xxx](https://github.com/codebude/QRCoder/pull/xxx))
+- [Enhancement] Added a new parameter for PngByteQRCode that allows suppression of the quiet zone/border around the code (PR [#350](https://github.com/codebude/QRCoder/pull/350))
 - [Enhancement] Improved coding of the Mail/SMS/MMS payload generators (PR [#349](https://github.com/codebude/QRCoder/pull/349))
 - [Bugfix] In some cases AsciiQrCodes weren't rendered well/lines were missing (PR [#339](https://github.com/codebude/QRCoder/pull/339))
 
