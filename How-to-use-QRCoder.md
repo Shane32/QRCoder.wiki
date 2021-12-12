@@ -8,7 +8,7 @@
 
 ## 1. Introduction
 
-As described on the wiki's [home page](/home#how-does-qrcoders-architecture-look) the usage of QRCoder is really easy. To produce a QR Code you need only some lines of code. But if you want, you can parametrize nearly every thing. So this part of the wiki is split into simple- and advanced usage. For a quick start just read the next two paragraphs. If you want to go in detail, just have a look at the [advanced usage examples](#4-advanced-usage).
+As described on the wiki's [home page](https://github.com/codebude/QRCoder/wiki#4-how-does-qrcoders-architecture-look-like) the usage of QRCoder is really easy. To produce a QR Code you need only some lines of code. But if you want, you can parametrize nearly every thing. So this part of the wiki is split into simple- and advanced usage. For a quick start just read the next two paragraphs. If you want to go in detail, just have a look at the [advanced usage examples](#4-advanced-usage).
 
 ## 2. Installation
 #### 2.1 Via NuGet Package Manager
@@ -22,7 +22,7 @@ PM> Install-Package QRCoder
 #### 2.2 Latest/Nightly Builds
 
 The NuGet.org feed contains only **major/stable** releases. If you want the latest functions and features, you can use the CI builds [via Github packages](https://github.com/codebude/qrcoder/packages).
-_(More information on how to use Github Packages in Nuget Package Manager can be [found here](http://webcache.googleusercontent.com/search?q=cache:i_gL6oIwpr8J:www.catiawidgets.net/2021/04/20/creating-github-packages-and-accessing-them-in-nuget/+&cd=1&hl=de&ct=clnk&gl=de).)_
+_(More information on how to use Github Packages in Nuget Package Manager can be [found here](http://www.catiawidgets.net/2021/04/20/creating-github-packages-and-accessing-them-in-nuget/).)_
 
 #### 2.3 Development and sourcecode
 
