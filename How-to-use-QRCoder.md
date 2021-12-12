@@ -67,12 +67,12 @@ That is everything you have to know, when creating simple QR Codes. If you want 
 Now, since you know the basic usage, let's have a look at the advanced "skills" of the QRCoder library. For further reading we divide these into two categories:
 
 ### Graphics related articles
-- [Advanced usage: Different output formats / the renderers](Advanced-usage---QR-Code-renderers)
-- [Advanced usage: QR Code raw data export](Advanced-usage---QR-Code-raw-data-export)
+- [Advanced usage: Different output formats / the renderers](https://github.com/codebude/QRCoder/wiki/Advanced-usage---QR-Code-renderers)
+- [Advanced usage: QR Code raw data export](https://github.com/codebude/QRCoder/wiki/Advanced-usage---QR-Code-raw-data-export)
 - Advanced usage: How to write your own QR Code renderer (*coming soon*)
 
 ### Content (payload) related articles
-- [Advanced usage: The PayloadGenerator-class](Advanced-usage---Payload-generators)
-- Advanced usage: How to add new payload generators (*coming soon*)
+- [Advanced usage: The PayloadGenerator-class](https://github.com/codebude/QRCoder/wiki/Advanced-usage---Payload-generators)
+- [Advanced usage: How to add new payload generators](https://github.com/codebude/QRCoder/wiki/Advanced-usage---Payload-generators#4-development-of-own-payload-types)
 
 Choose one of the links above to become a QRCoder expert! And don't forget - we appreciate your feedback.
