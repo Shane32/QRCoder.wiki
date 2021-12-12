@@ -21,11 +21,11 @@ If you are not interested in general-/background information, but want to start 
 To put it in a nutshell - QRCoder can **generate** QR Codes but it can't **read** them. Its strength lays in the generation of QR Codes in many different ways. So if you want to show QR Codes in your mobile app or business application, print them on invoices, show them on your website, ... then QR Coder suits your needs. But if you want to create a QR Code reader, than you should use another library.
 
 ## 3. On which systems is QRCoder available?
-Since QRCoder is written in C#.NET it runs - in the first place - on every platform which supports the .NET-Framework. The [Nuget-Package](https://www.nuget.org/packages/QRCoder/) contains different versions (.NET 4.0, .NET 3.5 and .NET Standard/.NETCore/PCL) binaries, so that it supports multiple platforms. 
+Since QRCoder is written in C#.NET it runs - in the first place - on every platform which supports the .NET-Framework/.NET Core/.NET The [Nuget-Package](https://www.nuget.org/packages/QRCoder/) contains different versions (.NET 3.5, .NET 4.0, .NET 5.0, .NET 6.0 and .NET Standard/Core) binaries, so that it supports multiple platforms. 
 
-Unfortunately we have to admit, that it comes to some constraints when using the PCL version. Since this PCL library version has to run on a bunch of different systems and not every of this systems supports the full System.Drawing stack, we had to remove some of the QRCoder output types. But if you keep this in mind, this won't stop you to get the same results as in the full version. (You only have to write some more lines of platform dependent code.)
+Unfortunately we have to admit, that it comes to some constraints when using the .NET Standard/.NET >=5.0 (non-Windows) versions. Since these library versions have to run on a bunch of different systems and OS and not every of this systems/OS supports the full System.Drawing stack, we had to remove some of the [QRCoder renderer types](https://github.com/codebude/QRCoder/wiki/Advanced-usage---QR-Code-renderers). But if you keep this in mind, this won't stop you to get the same results as in the full version. (You only have to write some more lines of platform dependent code.)
 
-As of now we know from projects in C# Winforms, C# WPF, ASP.NET, Mono on Linux, .NET Core on Ubuntu, Unity on Android and Microsoft Office VBA which use QRCoder for their QR Code generation.
+As of now we know from projects in C# Winforms/WPF/WinUI3, ASP.NET, Blazor, Mono on Linux, .NET Core on Ubuntu, Unity on Android and Microsoft Office VBA and more which use QRCoder for their QR Code generation.
 
 
 ## 4. How does QRCoder's architecture look like? 
@@ -46,19 +46,23 @@ If you don't like flexibility or just want to get fast results, don't panic. For
 At the moment the following renderers are implemented:
 
 * `QRCode` (Returns a Bitmap object which can be saved as .bmp, .jpg, .png, .gif, ...)
+* `ArtQRCode` (Returns a Bitmap object same as QRCode, but allows to render QR Codes with a more "artistic" style. You can set background images and define how the module are rendered. (As default they will be rendered as dots/circular).)
 * `AsciiQRCode` (Returns a string or string[] which contains the QR code as "ASCII art", built just out of ASCII chars.)
 * `Base64QRCode` (Returns the QR Code as Base64 image which can be embedded in websites, etc.)
 * `BitmapByteQRCode` (Returns a Byte-Array which contains a Bitmap. This works as best on platforms which don't support System.Drawing)
+* `PdfByteQRCode` (Returns the a byte-array which contains a PDF document that contains the QR Code.)
 * `PngByteQRCode` (Returns a Byte-Array which contains a PNG image. This works as best on platforms which don't support System.Drawing)
+* `PostscriptQRCode` (Returns a string in Postscript format that can be send to printers.)
 * `SvgQRCode` (Returns a String which contains the QR Code as SVG vector graphic)
 * `UnityQRCode` (Returns a Texture2D object for usage in Unity projects)
 * `XamlQRCode` (Returns a scalable vector XAML object tree to be used in XAML-based apps like WPF, Silverlight, ...)
 
+You can find more information on the different renderers [right here](https://github.com/codebude/QRCoder/wiki/Advanced-usage---QR-Code-renderers).
 We would be proud to see your renderer in this list, too. So feel free to write a new renderer and contribute it to this project.
 
 ## 5. What makes QRCoder special?
-Let us just list some points:
-* Single .dll solution
-* Multi-platform (through .NET 3.5, .NET 4.0, .NET Standard 2.0 and PCL versions - all included in the main NuGET package)
+Let us just list some points...
+* Easy and compact solution
+* Multi-platform (through different target frameworks: net35, net40, netstandard1.3, netstandard2.0, net5.0, net5.0-windows, net6.0, net6.0-windows - all included in the [main NuGET package](https://www.nuget.org/packages/QRCoder/))
 * Multiple output formats (see the paragraph about renderers above)
-* Massive payload generator which support a lot of special payload types 
+* Massive payload generator which support a lot of special payload types (for more information check [this wiki page](https://github.com/codebude/QRCoder/wiki/Advanced-usage---Payload-generators))
