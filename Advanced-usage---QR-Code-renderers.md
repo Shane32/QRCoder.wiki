@@ -29,19 +29,19 @@ Before we have a look at each of the renderers, let's have a quick look onto the
 
 The following table gives an overview of which renderer is available on which target platforms and which datatype it generates.
 
-| Name | Output Format | .NET3.5+ | .NET4.0+ | .NET5.0 | .NETStandard1.3+ | .NETStandard2.0+ |
-| --- | --- | --- | --- | --- | --- | --- |
-|QRCode|Bitmap-object (System.Drawing.Bitmap)|✔|✔|✔|❌|✔|
-|AsciiQrCode|String (QR Code encoded as ASCII chars)|✔|✔|✔|✔|✔|
-|Base64QRCode|String (QR Code encoded as Base64)|✔|✔|✔|❌|✔|
-|BitmapByteQRCode|Byte-Array containing raw Bitmap|✔|✔|✔|✔|✔|
-|PngByteQRCode|Byte-Array containing raw PNG image|✔|✔|✔|✔|✔|
-|SvgQRCode|String (QR Coded as SVG vector graphic)|✔|✔|✔|❌|✔|
-|UnityQRCode|Texture2D (UnityEngine.Texture2D)|✔|✔|❌|❌|❌|
-|XamlQRCode|DrawingImage (for usage in WPF, Silverlight, etc.)|✔|✔|✔(Windows-only)|❌|❌|
-|PostscriptQRCode|String (QR code encoded as PS/EPS string.)|✔|✔|✔|❌|✔|
-|PdfByteQRCode|Byte-Array containing raw PDF document|✔|✔|✔|❌|✔|
-|ArtQRCode|Bitmap-object (System.Drawing.Bitmap)|✔|✔|✔|❌|✔|
+| Name | Output Format | .NET3.5+ | .NET4.0+ | .NET5.0 | .NET5.0-windows | .NET6.0 | .NET6.0-windows | .NETStandard1.3+ | .NETStandard2.0+ |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+|QRCode|Bitmap-object (System.Drawing.Bitmap)|✔|✔|✔|✔|❌|✔|❌|✔|
+|AsciiQrCode|String (QR Code encoded as ASCII chars)|✔|✔|✔|✔|✔|✔|✔|✔|
+|Base64QRCode|String (QR Code encoded as Base64)|✔|✔|✔|✔|❌|✔|❌|✔|
+|BitmapByteQRCode|Byte-Array containing raw Bitmap|✔|✔|✔|✔|✔|✔|✔|✔|
+|PngByteQRCode|Byte-Array containing raw PNG image|✔|✔|✔|✔|✔|✔|✔|✔|
+|SvgQRCode|String (QR Coded as SVG vector graphic)|✔|✔|✔|✔|❌|✔|❌|✔|
+|UnityQRCode (via [QRCoder.Unity](https://www.nuget.org/packages/QRCoder.Unity) nuget-package)|Texture2D (UnityEngine.Texture2D)|✔|✔|❌|❌|❌|❌|❌|❌|
+|XamlQRCode (via [QRCoder.Xaml](https://www.nuget.org/packages/QRCoder.Xaml) nuget-package)|DrawingImage (for usage in WPF, Silverlight, etc.)|✔|✔|❌|✔|❌|✔|❌|❌|
+|PostscriptQRCode|String (QR code encoded as PS/EPS string.)|✔|✔|✔|✔|❌|✔|❌|✔|
+|PdfByteQRCode|Byte-Array containing raw PDF document|✔|✔|✔|✔|❌|✔|❌|✔|
+|ArtQRCode|Bitmap-object (System.Drawing.Bitmap)|✔|✔|✔|✔|❌|✔|❌|✔|
 
 ## 2.1 QRCode-Renderer in detail
 **Classname/Classfile:** QRCode/QRCode.cs
@@ -414,9 +414,10 @@ The string returned just contains the plain SVG. You can save it to file via *St
 
 #### When to use?
 Use this renderer if you are working on an Unity-based app or game. This renderer return a Texture2D object for easier handling. It saves you some time, compared to the other renders.  
-Install via Nuget: `PM> Install-Package QRCoder.Unity`
   
 #### How to use it - simple way
+Install via Nuget: `PM> Install-Package QRCoder.Unity`  
+([QRCoder.Unity@nuget](https://www.nuget.org/packages/QRCoder.Unity))
 ```csharp
 QRCodeGenerator qrGenerator = new QRCodeGenerator();
 QRCodeData qrCodeData = qrGenerator.CreateQrCode("The text which should be encoded.", QRCodeGenerator.ECCLevel.Q);
@@ -460,6 +461,9 @@ This renderer is some kind of experimental. There are some reports that it somet
 Use this if you want to print the QR code in an XAML application (e.g. WPF, Silverlight). The XamlQRCode returns a scalable vector XAML object tree which never gets blurry by its nature.
 
 #### How to use it - simple way
+Install via Nuget: `PM> Install-Package QRCoder.Xaml`  
+([QRCoder.Xaml@nuget](https://www.nuget.org/packages/QRCoder.Xaml))
+
 ```csharp
 QRCodeGenerator qrGenerator = new QRCodeGenerator();
 QRCodeData qrCodeData = qrGenerator.CreateQrCode("The text which should be encoded.", QRCodeGenerator.ECCLevel.Q);
