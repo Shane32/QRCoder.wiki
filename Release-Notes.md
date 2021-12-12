@@ -1,10 +1,21 @@
-## 1.4.3
+## 1.4.4
 |Released on|Status|Link|
 |---|---|---|
 |????-??-??|`In development`|[Github package](https://github.com/codebude/QRCoder/packages)|
 
 ### Notes
 *Nothing to report, yet...*
+
+***
+
+## 1.4.3
+|Released on|Status|Link|
+|---|---|---|
+|2021-12-12|`Live`|[Nuget](https://www.nuget.org/packages/QRCoder/1.4.3)|
+
+### Notes
+- [Enhancement] Added `net6.0` and `net6.0-windows` as target frameworks to avoid conflicts on applications that use QRCoder while targeting net6.0 on non-Windows platforms. (PRs [#358](https://github.com/codebude/QRCoder/pull/358), [#359](https://github.com/codebude/QRCoder/pull/359); Commits [2c78d05](https://github.com/codebude/QRCoder/commit/2c78d05dd7050b436ec272f1d73683d0acf6fb09), [84afafc](https://github.com/codebude/QRCoder/commit/84afafc1ea216b5dc8266de9551a8829327f4965))
+- [Enhancement] Decoupled `XamlQRCode` from `QRCoder`-main, to avoid unnecessary Windows-dependencies on non-Windos platforms. (PRs [#358](https://github.com/codebude/QRCoder/pull/358), [#359](https://github.com/codebude/QRCoder/pull/359); Commits [2c78d05](https://github.com/codebude/QRCoder/commit/2c78d05dd7050b436ec272f1d73683d0acf6fb09), [84afafc](https://github.com/codebude/QRCoder/commit/84afafc1ea216b5dc8266de9551a8829327f4965))
 
 ***
 
