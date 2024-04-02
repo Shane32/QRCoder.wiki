@@ -36,7 +36,7 @@ The following table gives an overview of which renderer is available on which ta
 |Base64QRCode|String (QR Code encoded as Base64)|✔|✔|✔|✔|❌|✔|❌|✔|
 |BitmapByteQRCode|Byte-Array containing raw Bitmap|✔|✔|✔|✔|✔|✔|✔|✔|
 |PngByteQRCode|Byte-Array containing raw PNG image|✔|✔|✔|✔|✔|✔|✔|✔|
-|SvgQRCode|String (QR Coded as SVG vector graphic)|✔|✔|✔|✔|❌|✔|❌|✔|
+|SvgQRCode|String (QR Coded as SVG vector graphic)|✔|✔|✔|✔|✔|✔|❌|✔|
 |UnityQRCode (via [QRCoder.Unity](https://www.nuget.org/packages/QRCoder.Unity) nuget-package)|Texture2D (UnityEngine.Texture2D)|✔|✔|❌|❌|❌|❌|❌|❌|
 |XamlQRCode (via [QRCoder.Xaml](https://www.nuget.org/packages/QRCoder.Xaml) nuget-package)|DrawingImage (for usage in WPF, Silverlight, etc.)|✔|✔|❌|✔|❌|✔|❌|❌|
 |PostscriptQRCode|String (QR code encoded as PS/EPS string.)|✔|✔|✔|✔|❌|✔|❌|✔|
