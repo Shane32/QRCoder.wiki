@@ -7,8 +7,9 @@
 - [Enhancement] Added Linux support for PostscriptQRCode (PR [#493](https://github.com/codebude/QRCoder/pull/493)) 
 - [Enhancement] Added Linux support under .NET5 (or greater) for SvgQRCode incl. logo handling (PRs [#490](https://github.com/codebude/QRCoder/pull/490), [#491](https://github.com/codebude/QRCoder/pull/491))
 - [Enhancement] Improved README.MD and the examples in it (PRs [#456](https://github.com/codebude/QRCoder/pull/456), [#481](https://github.com/codebude/QRCoder/pull/481))
+- [Bugfix] Fixed bug in ASCIIQRCode renderer that lead to mirrored/false rendering of ASCII QR codes (PR [#476](https://github.com/codebude/QRCoder/pull/476))
 
-Thanks for PRs and support to: [@Shane32](https://github.com/Shane32), [@MarkusG](https://github.com/MarkusG), [@PolnerA](https://github.com/PolnerA)
+Thanks for PRs and support to: [@Shane32](https://github.com/Shane32), [@MarkusG](https://github.com/MarkusG), [@PolnerA](https://github.com/PolnerA), [@Timwi](https://github.com/Timwi)
 
 ***
 
