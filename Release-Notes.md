@@ -1,10 +1,14 @@
-## 1.4.4
+## 1.5.0
 |Released on|Status|Link|
 |---|---|---|
 |????-??-??|`In development`|[Github package](https://github.com/codebude/QRCoder/packages)|
 
 ### Notes
-*Nothing to report, yet...*
+- [Enhancement] Added Linux support for PostscriptQRCode (PR #493) 
+- [Enhancement] Added Linux support under .NET5 (or greater) for SvgQRCode incl. logo handling (PRs #490, #491)
+- [Enhancement] Improved README.MD and the examples in it (PRs #456, #481)
+
+Thanks for PRs and support to: @Shane32, @MarkusG, @PolnerA
 
 ***
 

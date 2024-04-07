@@ -39,7 +39,7 @@ The following table gives an overview of which renderer is available on which ta
 |SvgQRCode|String (QR Coded as SVG vector graphic)|✔|✔|✔|✔|✔|✔|❌|✔|
 |UnityQRCode (via [QRCoder.Unity](https://www.nuget.org/packages/QRCoder.Unity) nuget-package)|Texture2D (UnityEngine.Texture2D)|✔|✔|❌|❌|❌|❌|❌|❌|
 |XamlQRCode (via [QRCoder.Xaml](https://www.nuget.org/packages/QRCoder.Xaml) nuget-package)|DrawingImage (for usage in WPF, Silverlight, etc.)|✔|✔|❌|✔|❌|✔|❌|❌|
-|PostscriptQRCode|String (QR code encoded as PS/EPS string.)|✔|✔|✔|✔|❌|✔|❌|✔|
+|PostscriptQRCode|String (QR code encoded as PS/EPS string.)|✔|✔|✔|✔|✔|✔|❌|✔|
 |PdfByteQRCode|Byte-Array containing raw PDF document|✔|✔|✔|✔|❌|✔|❌|✔|
 |ArtQRCode|Bitmap-object (System.Drawing.Bitmap)|✔|✔|✔|✔|❌|✔|❌|✔|
 
