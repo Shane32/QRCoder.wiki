@@ -671,7 +671,7 @@ There are three different overloads:
 |lightColor|Color||Color of the light modules|
 |backgroundColor|Color||Color of the background|
 |backgroundImage|Bitmap|null|A bitmap object that will be used as background picture|
-|pixelSizeFactor|double|0.8|Value between 0.0 to 1.0 that defines how big the module dots are. The bigger the value, the less round the dots will be.|
+|pixelSizeFactor|double|1.0|Value between 0.0 to 1.0 that defines how big the module dots are. The bigger the value, the less round the dots will be.|
 |drawQuietZones|bool|true|If true a white border is drawn around the whole QR Code|
 |quietZoneRenderingStyle|QuietZoneStyle|QuietZoneStyle.Dotted|Defines how the quiet zones shall be rendered. (Dotted or flat/filled.)|
 |backgroundImageStyle|BackgroundImageStyle|BackgroundImageStyle.DataAreaOnly|Style of the background image (if set). Fill=spanning complete graphic; DataAreaOnly=Don't paint background into quietzone|
