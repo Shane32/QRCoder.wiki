@@ -4,13 +4,14 @@
 |????-??-??|`In development`|[Github package](https://github.com/codebude/QRCoder/packages)|
 
 ### Notes
+- [Enhancement] Added support for explicit WPA2 in `PayloadGenerator.Wifi` (PR [#494](https://github.com/codebude/QRCoder/pull/494))
 - [Enhancement] Added Linux support for PostscriptQRCode (PR [#493](https://github.com/codebude/QRCoder/pull/493)) 
 - [Enhancement] Added Linux support under .NET5 (or greater) for SvgQRCode incl. logo handling (PRs [#490](https://github.com/codebude/QRCoder/pull/490), [#491](https://github.com/codebude/QRCoder/pull/491))
 - [Enhancement] Improved README.MD and the examples in it (PRs [#456](https://github.com/codebude/QRCoder/pull/456), [#481](https://github.com/codebude/QRCoder/pull/481))
 - [Bugfix] Fixed bug in ASCIIQRCode renderer that lead to mirrored/false rendering of ASCII QR codes (PR [#476](https://github.com/codebude/QRCoder/pull/476))
 - [Bugfix] Added missing url encoding of the issuer field in OneTimePassword payload generator (PR [#391](https://github.com/codebude/QRCoder/pull/391))
 
-Thanks for PRs and support to: [@Shane32](https://github.com/Shane32), [@MarkusG](https://github.com/MarkusG), [@PolnerA](https://github.com/PolnerA), [@Timwi](https://github.com/Timwi), [@josh-](https://github.com/josh-)
+Thanks for PRs and support to: [@Shane32](https://github.com/Shane32), [@MarkusG](https://github.com/MarkusG), [@PolnerA](https://github.com/PolnerA), [@Timwi](https://github.com/Timwi), [@josh-](https://github.com/josh-), [@doggy8088](https://github.com/doggy8088)
 
 ***
 
