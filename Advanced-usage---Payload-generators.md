@@ -57,7 +57,7 @@ Right now there are 19 different payload generators. To get a quick overview, ha
 |SkypeCall|Opens Skype app and calls given contact.|[Skype URI API reference](https://msdn.microsoft.com/en-us/library/office/dn745882.aspx)|
 |SlovenianUpnQr|Used for creation of Slovenian QR Code for UPN QR Forms (UPN = __Univerzalni plačilni nalog__ - Universal Payment Order).|[Technical description](https://www.upn-qr.si/uploads/files/Tehnicni%20standard%20UPN%20QR.pdf), [Advice for programmers](https://www.upn-qr.si/uploads/files/NavodilaZaProgramerjeUPNQR.pdf)|
 |SMS|Open SMS app and composes new message. Supports *sms:*, *sms:* (for iOS) and *SMSTO:* format.|[RFC 5724 (sms)](https://tools.ietf.org/html/rfc5724), [sms URI for iOS](http://stackoverflow.com/a/39572784/251719), [SMSTO (not common)](https://books.google.de/books?id=znquwoVIPGwC&pg=PA319&lpg=PA319&dq=%22smsto%22+specification&source=bl&ots=y3M-NvOaY8&sig=9VmWcLLa1nhYh84PNfwL9-TIegY&hl=en&sa=X&ved=0ahUKEwjvxsfft_LTAhVDnRoKHeMBCUMQ6AEIWzAI#v=onepage&q=%22smsto%22%20specification&f=false)|
-|SwissQrCode|Opens a banking app for bank transfer or donations. Mostly common in Switzerland. Will be part of the new "QR-Rechnung" (former Einzahlungsschein).|[ISO 20022](https://www.paymentstandards.ch/dam/downloads/ig-qr-bill-de.pdf)|
+|SwissQrCode|Opens a banking app for bank transfer or donations. Mostly common in Switzerland. Is part of the "QR-Rechnung" (former Einzahlungsschein).|[ISO 20022](https://www.paymentstandards.ch/dam/downloads/ig-qr-bill-de.pdf)|
 |Url|Opens the given URL in default webbrowser.|[RFC 3986](https://tools.ietf.org/html/rfc3986)|
 |WhatsAppMessage|Open whatsapp, lets you choose a contact and composes a new message with given text.|[WhatsApp URL Scheme](https://www.whatsapp.com/faq/en/iphone/23559013)|
 |WiFi|When scanned, the scanning device can login to the given WiFi without typing the credentials.|[Short description](https://www.reddit.com/r/InternetIsBeautiful/comments/33evqp/generate_a_qr_code_for_wifi_networks/cqkhhoa/)|
@@ -867,12 +867,12 @@ This payload supports different output formats. In most cases/regions you should
 **Classname/Classfile:** SwissQRCode / PayloadGenerator.cs
 
 #### When to use?
-Opens a banking app for bank transfer or donations. Mostly common in Switzerland. Will be part of the new "QR-Rechnung" (former Einzahlungsschein). Note: Take care of the advices from the "Good to know" section.
+Opens a banking app for bank transfer or donations. Mostly common in Switzerland. Is part of the "QR-Rechnung" (former Einzahlungsschein). Note: Take care of the advices from the "Good to know" section.
 
 #### How to use it - simple way
 
 ```csharp
-SwissQrCode.Contact contactGeneral = new SwissQrCode.Contact("John Doe", "3003", "Bern", "CH", "Parlamentsgebäude", "1");
+SwissQrCode.Contact contactGeneral = SwissQrCode.Contact.WithStructuredAddress("John Doe", "3003", "Bern", "CH", "Parlamentsgebäude", "1");
 SwissQrCode.Iban iban = new SwissQrCode.Iban("CH2609000000857666015", PayloadGenerator.SwissQrCode.Iban.IbanType.QrIban);
 SwissQrCode.Reference reference = new SwissQrCode.Reference(SwissQrCode.Reference.ReferenceType.QRR, "990005000000000320071012303", SwissQrCode.Reference.ReferenceTextType.QrReference);
 SwissQrCode.AdditionalInformation additionalInformation = new SwissQrCode.AdditionalInformation("This is my unstructured message.", "Some bill information here...");
@@ -883,7 +883,7 @@ SwissQrCode generator = new SwissQrCode(iban, currency, contactGeneral, addition
 string payload = generator.ToString();
 
 QRCodeGenerator qrGenerator = new QRCodeGenerator();
-QRCodeData qrCodeData = qrGenerator.CreateQrCode(payload, QRCodeGenerator.ECCLevel.M);
+QRCodeData qrCodeData = qrGenerator.CreateQrCode(payload, QRCodeGenerator.ECCLevel.M, forceUtf8: true);
 QRCode qrCode = new QRCode(qrCodeData);
 var qrCodeAsBitmap = qrCode.GetGraphic(20, Color.Black, Color.White, (Bitmap)Bitmap.FromFile(Application.StartupPath + "\\CH-Kreuz_7mm.png"), 14, 1);
 ```
@@ -912,7 +912,8 @@ Description: Generates a new Swiss Qr code.
 #### Good to know
 
 - **Important:** As per official specification Swiss QR codes have to be generated with ECC-Level M (15%).
-- **Important:** As per official specification a Swiss cross logo (can be downloaded [here](https://www.paymentstandards.ch/dam/downloads/swiss-cross.zip)) has to be drawn on the code with a size of ~14%. (Per spec the Swiss cross has to be 7mm per side and the Swiss Qr code should be printed with 46mm without quiet zones or 49,2mm per side with quietzones. So we get 7/(49,2/100) = 14% icon size.)
+- **Important:** As per official specification a Swiss cross logo (can be downloaded [here](https://www.six-group.com/dam/download/banking-services/standardization/qr-bill/swiss-cross-graphic-en.zip)) has to be drawn on the code with a size of ~14%. (Per spec the Swiss cross has to be 7mm per side and the Swiss Qr code should be printed with 46mm without quiet zones or 49,2mm per side with quietzones. So we get 7/(49,2/100) = 14% icon size.)
+- **Important:** When passing a SwissQRCode payload to the `CreateQrCode()`-function, always set the `forceUtf8`-parameter to `true`.
 
 ***
 
