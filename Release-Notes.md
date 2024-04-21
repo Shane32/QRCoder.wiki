@@ -10,6 +10,7 @@
 - [Enhancement] Improved README.MD and the examples in it (PRs [#456](https://github.com/codebude/QRCoder/pull/456), [#481](https://github.com/codebude/QRCoder/pull/481))
 - [Enhancement] Optimized performance of `GenerateQrCode`-function for payloads of type `byte[]` (PR [#438](https://github.com/codebude/QRCoder/pull/438))
 - [Update] Updated the allowed character set for contacts/addresses in `PayloadGenerator.SwissQRCode` (PR [#432](https://github.com/codebude/QRCoder/pull/432))
+- [Update] Updated the valid country code list by `XK` for contacts/addresses in `PayloadGenerator.SwissQRCode` (PR [#497](https://github.com/codebude/QRCoder/pull/497))
 - [Bugfix] Changed linebreak behaviour after `StrdBkgInf`-field in `PayloadGenerator.SwissQRCode` as it is additional instead of optional since SwissQRCode standard version 2.2 (PR [#411](https://github.com/codebude/QRCoder/pull/411))
 - [Bugfix] Fixed use of `pixelSizeFactor` in `ArtQrCode`-renderer, which had no effect before (PR [#408](https://github.com/codebude/QRCoder/pull/408))
 - [Bugfix] `PayloadGenerator.Url` didn't handle upper-case input correctly (PR [#447](https://github.com/codebude/QRCoder/pull/447))
