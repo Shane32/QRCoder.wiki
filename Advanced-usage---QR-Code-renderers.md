@@ -73,7 +73,7 @@ There are four different overloads:
 |pixelsPerModule|int||The pixel size each b/w module is drawn|
 |darkColor|Color||The color of the dark/black modules|
 |lightColor|Color||The color of the light/white modules|
-|drawQuietZones|bool|true|If true a white border is drawn around the whole QR Code|
+|drawQuietZones|bool|`true`|If true a white border is drawn around the whole QR Code|
 
 **Overload 3** *(Return type: Bitmap)*
 
@@ -82,7 +82,7 @@ There are four different overloads:
 |pixelsPerModule|int||The pixel size each b/w module is drawn|
 |darkColorHtmlHex|string||The color of the dark/black modules in hex (e.g. #000000) representation|
 |lightColorHtmlHex|string||The color of the light/white modules in hex (e.g. #ffffff) representation|
-|drawQuietZones|bool|true|If true a white border is drawn around the whole QR Code|
+|drawQuietZones|bool|`true`|If true a white border is drawn around the whole QR Code|
 
 **Overload 4** *(Return type: Bitmap)*
 
@@ -91,11 +91,11 @@ There are four different overloads:
 |pixelsPerModule|int||The pixel size each b/w module is drawn|
 |darkColor|Color||The color of the dark/black modules|
 |lightColor|Color||The color of the light/white modules|
-|icon|Bitmap|null|If null, then ignored. If set, the Bitmap is drawn in the middle of the QR Code|
-|iconSizePercent|int|15|Value from 1-99. Sets how much % of the QR Code will be covered by the icon|
-|iconBorderWidth|int|6|Width of the border which is drawn around the icon. Minimum: 1|
-|drawQuietZones|bool|true|If true a white border is drawn around the whole QR Code|
-|iconBackgroundColor|Color?|null|Defines the background color of the icon. If `null`(=default) the value of `lightColor`is used. (Icon background is only rendered and thus iconBackgroundColor is only used, if parameter `icon != null` and `iconBorderWidth > 0`.) |
+|icon|Bitmap|`null`|If null, then ignored. If set, the Bitmap is drawn in the middle of the QR Code|
+|iconSizePercent|int|`15`|Value from 1-99. Sets how much % of the QR Code will be covered by the icon|
+|iconBorderWidth|int|`6`|Width of the border which is drawn around the icon. Minimum: 1|
+|drawQuietZones|bool|`true`|If true a white border is drawn around the whole QR Code|
+|iconBackgroundColor|Color?|`null`|Defines the background color of the icon. If `null`(=default) the value of `lightColor`is used. (Icon background is only rendered and thus iconBackgroundColor is only used, if parameter `icon != null` and `iconBorderWidth > 0`.) |
 
 
 #### Good to know
@@ -144,7 +144,7 @@ There are three different overloads:
 
 |Parameter name|Type|Default|Description|
 |---|---|---|---|
-|drawQuietZones|bool|true|If true a border is "drawn" around the whole QR Code.|
+|drawQuietZones|bool|`true`|If true a border is "drawn" around the whole QR Code.|
 |invert|bool|`false`|If set to true, light- and dark color will be switched.|
 |endOfLine|string|`\n`|End of line separator.|
 
@@ -183,8 +183,8 @@ There are four different overloads:
 |pixelsPerModule|int||The pixel size each b/w module is drawn|
 |darkColor|Color||The color of the dark/black modules|
 |lightColor|Color||The color of the light/white modules|
-|drawQuietZones|bool|true|If true a white border is drawn around the whole QR Code|
-|imgType|Base64QRCode.ImageType|Base64QRCode<br>.ImageType.Png|Sets the image format of the image which is encoded in the Base64 string|
+|drawQuietZones|bool|`true`|If true a white border is drawn around the whole QR Code|
+|imgType|Base64QRCode.ImageType|`Base64QRCode.ImageType.Png`|Sets the image format of the image which is encoded in the Base64 string|
 
 **Overload 3** *(Return type: string)*
 
@@ -194,7 +194,7 @@ There are four different overloads:
 |darkColorHtmlHex|string||The color of the dark/black modules in hex (e.g. #000000) representation|
 |lightColorHtmlHex|string||The color of the light/white modules in hex (e.g. #ffffff) representation|
 |drawQuietZones|bool|true|If true a white border is drawn around the whole QR Code|
-|imgType|Base64QRCode.ImageType|Base64QRCode<br>.ImageType.Png|Sets the image format of the image which is encoded in the Base64 string|
+|imgType|Base64QRCode.ImageType|`Base64QRCode.ImageType.Png`|Sets the image format of the image which is encoded in the Base64 string|
 
 **Overload 4** *(Return type: string)*
 
@@ -203,11 +203,11 @@ There are four different overloads:
 |pixelsPerModule|int||The pixel size each b/w module is drawn|
 |darkColor|Color||The color of the dark/black modules|
 |lightColor|Color||The color of the light/white modules|
-|icon|Bitmap|null|If null, then ignored. If set, the Bitmap is drawn in the middle of the QR Code|
-|iconSizePercent|int|15|Value from 1-99. Sets how much % of the QR Code will be covered by the icon|
-|iconBorderWidth|int|6|Width of the border which is drawn around the icon. Minimum: 1|
-|drawQuietZones|bool|true|If true a white border is drawn around the whole QR Code|
-|imgType|Base64QRCode.ImageType|Base64QRCode<br>.ImageType.Png|Sets the image format of the image which is encoded in the Base64 string|
+|icon|Bitmap|`null`|If null, then ignored. If set, the Bitmap is drawn in the middle of the QR Code|
+|iconSizePercent|int|`15`|Value from 1-99. Sets how much % of the QR Code will be covered by the icon|
+|iconBorderWidth|int|`6`|Width of the border which is drawn around the icon. Minimum: 1|
+|drawQuietZones|bool|`true`|If true a white border is drawn around the whole QR Code|
+|imgType|Base64QRCode.ImageType|`Base64QRCode.ImageType.Png`|Sets the image format of the image which is encoded in the Base64 string|
 
 #### Good to know
 The string returned by the *GetGraphic*-method just contains the image as Base64 string. It does **not** contain any HTML tags, etc. If you like to embed the image for example, you have to add the img-tag. E.g.
@@ -324,7 +324,7 @@ There are two overloads:
 |Parameter name|Type|Default|Description|
 |---|---|---|---|
 |pixelsPerModule|int||The pixel size each b/w module is drawn|
-|drawQuietZones|bool|true|If true a white border is drawn around the whole QR Code|
+|drawQuietZones|bool|`true`|If true a white border is drawn around the whole QR Code|
 
 **Overload 2** *(Return type: byte[])*
 
@@ -333,7 +333,7 @@ There are two overloads:
 |pixelsPerModule|int||The pixel size each b/w module is drawn|
 |darkColorRgba|byte[]||The color of the dark modules, as RGB(A) array|
 |lightColorRgba|byte[]||The color of the light modules, as RGB(A) array|
-|drawQuietZones|bool|true|If true a white border is drawn around the whole QR Code|
+|drawQuietZones|bool|`true`|If true a white border is drawn around the whole QR Code|
 
 
 #### Good to know
@@ -368,9 +368,9 @@ There are six overloads:
 |Parameter name|Type|Default|Description|
 |---|---|---|---|
 |viewBox|Size||Size of the SVG viewbox|
-|drawQuietZones|bool|true|If true a white border is drawn around the whole QR Code|
-|sizingMode|SizingMode|SizingMode.WidthHeightAttribute|Changes how the size attributes of main `<svg>`-tag are created. Either `width="xxx" height="xxx"` (=*SizingMode.WidthHeightAttribute*) or `viewBox="0 0 xxx xxx"` (=*SizingMode.ViewBoxAttribute*) is used.|
-|logo|SvgLogo|null|An optional logo (svg or bitmap) to be rendered on the QR code|
+|drawQuietZones|bool|`true`|If true a white border is drawn around the whole QR Code|
+|sizingMode|SizingMode|`SizingMode.WidthHeightAttribute`|Changes how the size attributes of main `<svg>`-tag are created. Either `width="xxx" height="xxx"` (=*SizingMode.WidthHeightAttribute*) or `viewBox="0 0 xxx xxx"` (=*SizingMode.ViewBoxAttribute*) is used.|
+|logo|SvgLogo|`null`|An optional logo (svg or bitmap) to be rendered on the QR code|
 
 **Overload 3** *(Return type: string)*
 
@@ -379,9 +379,9 @@ There are six overloads:
 |pixelsPerModule|int||The pixel per b/w QR code module. This x module count = ViewBox size |
 |darkColor|Color||The color of the dark/black modules|
 |lightColor|Color||The color of the light/white modules|
-|drawQuietZones|bool|true|If true a white border is drawn around the whole QR Code|
-|sizingMode|SizingMode|SizingMode.WidthHeightAttribute|Changes how the size attributes of main `<svg>`-tag are created. Either `width="xxx" height="xxx"` (=*SizingMode.WidthHeightAttribute*) or `viewBox="0 0 xxx xxx"` (=*SizingMode.ViewBoxAttribute*) is used.|
-|logo|SvgLogo|null|An optional logo (svg or bitmap) to be rendered on the QR code|
+|drawQuietZones|bool|`true`|If true a white border is drawn around the whole QR Code|
+|sizingMode|SizingMode|`SizingMode.WidthHeightAttribute`|Changes how the size attributes of main `<svg>`-tag are created. Either `width="xxx" height="xxx"` (=*SizingMode.WidthHeightAttribute*) or `viewBox="0 0 xxx xxx"` (=*SizingMode.ViewBoxAttribute*) is used.|
+|logo|SvgLogo|`null`|An optional logo (svg or bitmap) to be rendered on the QR code|
 
 **Overload 4** *(Return type: string)*
 
@@ -390,9 +390,9 @@ There are six overloads:
 |pixelsPerModule|int||The pixel per b/w QR code module. This x module count = ViewBox size |
 |darkColorHtmlHex|string||The color of the dark/black modules in hex (e.g. #000000) representation|
 |lightColorHtmlHex|string||The color of the light/white modules in hex (e.g. #ffffff) representation|
-|drawQuietZones|bool|true|If true a white border is drawn around the whole QR Code|
-|sizingMode|SizingMode|SizingMode.WidthHeightAttribute|Changes how the size attributes of main `<svg>`-tag are created. Either `width="xxx" height="xxx"` (=*SizingMode.WidthHeightAttribute*) or `viewBox="0 0 xxx xxx"` (=*SizingMode.ViewBoxAttribute*) is used.|
-|logo|SvgLogo|null|An optional logo (svg or bitmap) to be rendered on the QR code|
+|drawQuietZones|bool|`true`|If true a white border is drawn around the whole QR Code|
+|sizingMode|SizingMode|`SizingMode.WidthHeightAttribute`|Changes how the size attributes of main `<svg>`-tag are created. Either `width="xxx" height="xxx"` (=*SizingMode.WidthHeightAttribute*) or `viewBox="0 0 xxx xxx"` (=*SizingMode.ViewBoxAttribute*) is used.|
+|logo|SvgLogo|`null`|An optional logo (svg or bitmap) to be rendered on the QR code|
 
 **Overload 5** *(Return type: string)*
 
@@ -401,9 +401,9 @@ There are six overloads:
 |viewBox|Size||Size of the SVG viewbox|
 |darkColor|Color||The color of the dark/black modules|
 |lightColor|Color||The color of the light/white modules|
-|drawQuietZones|bool|true|If true a white border is drawn around the whole QR Code|
-|sizingMode|SizingMode|SizingMode.WidthHeightAttribute|Changes how the size attributes of main `<svg>`-tag are created. Either `width="xxx" height="xxx"` (=*SizingMode.WidthHeightAttribute*) or `viewBox="0 0 xxx xxx"` (=*SizingMode.ViewBoxAttribute*) is used.|
-|logo|SvgLogo|null|An optional logo (svg or bitmap) to be rendered on the QR code|
+|drawQuietZones|bool|`true`|If true a white border is drawn around the whole QR Code|
+|sizingMode|SizingMode|`SizingMode.WidthHeightAttribute`|Changes how the size attributes of main `<svg>`-tag are created. Either `width="xxx" height="xxx"` (=*SizingMode.WidthHeightAttribute*) or `viewBox="0 0 xxx xxx"` (=*SizingMode.ViewBoxAttribute*) is used.|
+|logo|SvgLogo|`null`|An optional logo (svg or bitmap) to be rendered on the QR code|
 
 **Overload 6** *(Return type: string)*
 
@@ -412,9 +412,9 @@ There are six overloads:
 |viewBox|Size||Size of the SVG viewbox|
 |darkColorHtmlHex|string||The color of the dark/black modules in hex (e.g. #000000) representation|
 |lightColorHtmlHex|string||The color of the light/white modules in hex (e.g. #ffffff) representation|
-|drawQuietZones|bool|true|If true a white border is drawn around the whole QR Code|
-|sizingMode|SizingMode|SizingMode.WidthHeightAttribute|Changes how the size attributes of main `<svg>`-tag are created. Either `width="xxx" height="xxx"` (=*SizingMode.WidthHeightAttribute*) or `viewBox="0 0 xxx xxx"` (=*SizingMode.ViewBoxAttribute*) is used.|
-|logo|SvgLogo|null|An optional logo (svg or bitmap) to be rendered on the QR code|
+|drawQuietZones|bool|`true`|If true a white border is drawn around the whole QR Code|
+|sizingMode|SizingMode|`SizingMode.WidthHeightAttribute`|Changes how the size attributes of main `<svg>`-tag are created. Either `width="xxx" height="xxx"` (=*SizingMode.WidthHeightAttribute*) or `viewBox="0 0 xxx xxx"` (=*SizingMode.ViewBoxAttribute*) is used.|
+|logo|SvgLogo|`null`|An optional logo (svg or bitmap) to be rendered on the QR code|
 
 #### Good to know
 The string returned just contains the plain SVG. You can save it to file via *StreamWriter*-class or *File.WriteAllText*-method or you can embed into a website. But don't forget to write the correct tags around the SVG string. (Have a look [here](https://www.sitepoint.com/add-svg-to-web-page/).)
@@ -503,7 +503,7 @@ There are five overloads:
 |Parameter name|Type|Default|Description|
 |---|---|---|---|
 |viewBox|Size||Size of the SVG viewbox|
-|drawQuietZones|bool|true|If true a white border is drawn around the whole QR Code|
+|drawQuietZones|bool|`true`|If true a white border is drawn around the whole QR Code|
 
 **Overload 4** *(Return type: System.Windows.Media.DrawingImage)*
 
@@ -512,7 +512,7 @@ There are five overloads:
 |pixelsPerModule|int||The pixel per b/w QR code module. This x module count = ViewBox size |
 |darkColorHex|string||The color of the dark/black modules in hex (e.g. #000000) representation|
 |lightColorHex|string||The color of the light/white modules in hex (e.g. #ffffff) representation|
-|drawQuietZones|bool|true|If true a white border is drawn around the whole QR Code|
+|drawQuietZones|bool|`true`|If true a white border is drawn around the whole QR Code|
 
 **Overload 5** *(Return type: System.Windows.Media.DrawingImage)*
 
@@ -521,7 +521,7 @@ There are five overloads:
 |viewBox|Size||Size of the SVG viewbox|
 |darkBrush|Brush||The brush of the dark/black modules|
 |lightBrush|Brush||The brush of the light/white modules|
-|drawQuietZones|bool|true|If true a white border is drawn around the whole QR Code|
+|drawQuietZones|bool|`true`|If true a white border is drawn around the whole QR Code|
 
 #### Good to know
 The object tree returned can be assigned to an System.Windows.Controls.Image (`<Image>` in XAML) element's Source property. In the MVVM approach, the Source property can be bound to a model's string property and QR generation code can be implemented as an IValueConverter to convert a string value to QR code and return the System.Windows.Media.DrawingImage generated.
@@ -551,15 +551,15 @@ There are six overloads:
 |Parameter name|Type|Default|Description|
 |---|---|---|---|
 |pointsPerModule|int||The point per b/w QR code module. This x module count = ViewBox size |
-|epsMode|bool|false|If true, create the file as Encapsulated Postscript (EPS)|
+|epsMode|bool|`false`|If true, create the file as Encapsulated Postscript (EPS)|
 
 **Overload 2** *(Return type: string)*
 
 |Parameter name|Type|Default|Description|
 |---|---|---|---|
 |viewBox|Size||Size of the Postscript viewbox|
-|drawQuietZones|bool|true|If true a white border is drawn around the whole QR Code|
-|epsMode|bool|false|If true create the file as Encapsulated Postscript (EPS)|
+|drawQuietZones|bool|`true`|If true a white border is drawn around the whole QR Code|
+|epsMode|bool|`false`|If true create the file as Encapsulated Postscript (EPS)|
 
 **Overload 3** *(Return type: string)*
 
@@ -568,8 +568,8 @@ There are six overloads:
 |pointsPerModule|int||The point per b/w QR code module. This x module count = ViewBox size |
 |darkColor|Color||The color of the dark/black modules|
 |lightColor|Color||The color of the light/white modules|
-|drawQuietZones|bool|true|If true a white border is drawn around the whole QR Code|
-|epsMode|bool|false|If true create the file as Encapsulated Postscript (EPS)|
+|drawQuietZones|bool|`true`|If true a white border is drawn around the whole QR Code|
+|epsMode|bool|`false`|If true create the file as Encapsulated Postscript (EPS)|
 
 **Overload 4** *(Return type: string)*
 
@@ -578,8 +578,8 @@ There are six overloads:
 |pointsPerModule|int||The point per b/w QR code module. This x module count = ViewBox size |
 |darkColorHtmlHex|string||The color of the dark/black modules in hex (e.g. #000000) representation|
 |lightColorHtmlHex|string||The color of the light/white modules in hex (e.g. #ffffff) representation|
-|drawQuietZones|bool|true|If true a white border is drawn around the whole QR Code|
-|epsMode|bool|false|If true create the file as Encapsulated Postscript (EPS)|
+|drawQuietZones|bool|`true`|If true a white border is drawn around the whole QR Code|
+|epsMode|bool|`false`|If true create the file as Encapsulated Postscript (EPS)|
 
 **Overload 5** *(Return type: string)*
 
@@ -588,8 +588,8 @@ There are six overloads:
 |viewBox|Size||Size of the Postscript viewbox|
 |darkColor|Color||The color of the dark/black modules|
 |lightColor|Color||The color of the light/white modules|
-|drawQuietZones|bool|true|If true a white border is drawn around the whole QR Code|
-|epsMode|bool|false|If true create the file as Encapsulated Postscript (EPS)|
+|drawQuietZones|bool|`true`|If true a white border is drawn around the whole QR Code|
+|epsMode|bool|`false`|If true create the file as Encapsulated Postscript (EPS)|
 
 **Overload 6** *(Return type: string)*
 
@@ -598,8 +598,8 @@ There are six overloads:
 |viewBox|Size||Size of the Postscript viewbox|
 |darkColorHtmlHex|string||The color of the dark/black modules in hex (e.g. #000000) representation|
 |lightColorHtmlHex|string||The color of the light/white modules in hex (e.g. #ffffff) representation|
-|drawQuietZones|bool|true|If true a white border is drawn around the whole QR Code|
-|epsMode|bool|false|If true create the file as Encapsulated Postscript (EPS)|
+|drawQuietZones|bool|`true`|If true a white border is drawn around the whole QR Code|
+|epsMode|bool|`false`|If true create the file as Encapsulated Postscript (EPS)|
 
 #### Good to know
 The string returned just contains the plain Postscript. You can save it to file via *StreamWriter*-class or *File.WriteAllText*-method.
@@ -638,8 +638,8 @@ There are two overloads:
 |pixelsPerModule|int||The pixel size each b/w module is drawn|
 |darkColorHtmlHex|string||The color of the dark modules, as hex string e.g. #000000|
 |lightColorHtmlHex|string||The color of the light modules, as hex string e.g. #ffffff|
-|dpi|int|150|DPI (dots per inch) resolution of the PDF document|
-|jpgQuality|long|85|Quality of the QR code graphic inside the PDF. From 1 (bad) to 100 (perfect).|
+|dpi|int|`150`|DPI (dots per inch) resolution of the PDF document|
+|jpgQuality|long|`85`|Quality of the QR code graphic inside the PDF. From 1 (bad) to 100 (perfect).|
 
 #### Good to know
 n/a
@@ -671,7 +671,7 @@ There are three different overloads:
 
 |Parameter name|Type|Default|Description|
 |---|---|---|---|
-|backgroundImage|Bitmap|null|A bitmap object that will be used as background picture|
+|backgroundImage|Bitmap|`null`|A bitmap object that will be used as background picture|
 
 **Overload 3** *(Return type: Bitmap)*
 
@@ -681,12 +681,12 @@ There are three different overloads:
 |darkColor|Color||Color of the dark modules|
 |lightColor|Color||Color of the light modules|
 |backgroundColor|Color||Color of the background|
-|backgroundImage|Bitmap|null|A bitmap object that will be used as background picture|
-|pixelSizeFactor|double|1.0|Value between 0.0 to 1.0 that defines how big the module dots are. The bigger the value, the less round the dots will be.|
-|drawQuietZones|bool|true|If true a white border is drawn around the whole QR Code|
-|quietZoneRenderingStyle|QuietZoneStyle|QuietZoneStyle.Dotted|Defines how the quiet zones shall be rendered. (Dotted or flat/filled.)|
-|backgroundImageStyle|BackgroundImageStyle|BackgroundImageStyle.DataAreaOnly|Style of the background image (if set). Fill=spanning complete graphic; DataAreaOnly=Don't paint background into quietzone|
-|finderPatternImage|Bitmap|null|Optional image that should be used instead of the default [finder patterns](https://www.researchgate.net/figure/QR-codes-structure-1-Finder-Pattern-It-is-detecting-position-of-QR-code-structure-is_fig2_295584462)|
+|backgroundImage|Bitmap|`null`|A bitmap object that will be used as background picture|
+|pixelSizeFactor|double|`1.0`|Value between 0.0 to 1.0 that defines how big the module dots are. The bigger the value, the less round the dots will be.|
+|drawQuietZones|bool|`true`|If true a white border is drawn around the whole QR Code|
+|quietZoneRenderingStyle|QuietZoneStyle|`QuietZoneStyle.Dotted`|Defines how the quiet zones shall be rendered. (Dotted or flat/filled.)|
+|backgroundImageStyle|BackgroundImageStyle|`BackgroundImageStyle.DataAreaOnly`|Style of the background image (if set). Fill=spanning complete graphic; DataAreaOnly=Don't paint background into quietzone|
+|finderPatternImage|Bitmap|`null`|Optional image that should be used instead of the default [finder patterns](https://www.researchgate.net/figure/QR-codes-structure-1-Finder-Pattern-It-is-detecting-position-of-QR-code-structure-is_fig2_295584462)|
 
 #### Good to know
-This renderer allows the creation of visually appealing/beautiful QR codes, but it should be noted that the official QRCode standard does not provide for such a form. Depending on the background image used or if the *pixelSizeFactor*-value is too small, the QRCode may be recognized worse or not at all. This risk cannot be avoided and is the responsibility of the respective developer who includes the ArtQRCode in his/her application. 
+This renderer allows the creation of visually appealing/beautiful QR codes, but it should be noted that the official QRCode standard does not provide for such a form. Depending on the background image used or if the *pixelSizeFactor*-value is too small, the QRCode may be recognized worse or not at all. This risk cannot be avoided and is the responsibility of the respective developer who includes the ArtQRCode in his/her application.
