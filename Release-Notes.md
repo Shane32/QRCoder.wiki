@@ -9,6 +9,7 @@
 - [Enhancement] Added Linux support under .NET5 (or greater) for `SvgQRCode` incl. logo handling (PRs [#490](https://github.com/codebude/QRCoder/pull/490), [#491](https://github.com/codebude/QRCoder/pull/491))
 - [Enhancement] Improved README.MD and the examples in it (PRs [#456](https://github.com/codebude/QRCoder/pull/456), [#481](https://github.com/codebude/QRCoder/pull/481))
 - [Enhancement] Optimized performance of `GenerateQrCode`-function for payloads of type `byte[]` (PR [#438](https://github.com/codebude/QRCoder/pull/438))
+- [Enhancement] Added another overload of `GetGraphic()` to the `ASCIIQrCode`-renderer that allows to render smaller representations of the QR code graphic by pressing to rows of modules into one char (PR [#384](https://github.com/codebude/QRCoder/pull/384) with inspiration from [#430](https://github.com/codebude/QRCoder/pull/430))
 - [Update] Updated the allowed character set for contacts/addresses in `PayloadGenerator.SwissQRCode` (PR [#432](https://github.com/codebude/QRCoder/pull/432))
 - [Update] Updated the valid country code list by `XK` for contacts/addresses in `PayloadGenerator.SwissQRCode` (PR [#497](https://github.com/codebude/QRCoder/pull/497))
 - [Bugfix] Changed linebreak behaviour after `StrdBkgInf`-field in `PayloadGenerator.SwissQRCode` as it is additional instead of optional since SwissQRCode standard version 2.2 (PR [#411](https://github.com/codebude/QRCoder/pull/411))
@@ -18,7 +19,7 @@
 - [Bugfix] Fixed bug in `ASCIIQRCode` renderer that lead to mirrored/false rendering of ASCII QR codes (PR [#476](https://github.com/codebude/QRCoder/pull/476))
 - [Bugfix] Added missing url encoding of the issuer field in `OneTimePassword` payload generator (PR [#391](https://github.com/codebude/QRCoder/pull/391))
 
-Thanks for PRs and support to: [@Shane32](https://github.com/Shane32), [@MarkusG](https://github.com/MarkusG), [@PolnerA](https://github.com/PolnerA), [@Timwi](https://github.com/Timwi), [@josh-](https://github.com/josh-), [@doggy8088](https://github.com/doggy8088), [@mharen](https://github.com/mharen), [@Tragen](https://github.com/Tragen), [@HolyOne](https://github.com/HolyOne), [@gfoidl](https://github.com/gfoidl), [@RamonaFrickCH](https://github.com/RamonaFrickCH), [@koaqiu](https://github.com/koaqiu)
+Thanks for PRs and support to: [@Shane32](https://github.com/Shane32), [@MarkusG](https://github.com/MarkusG), [@PolnerA](https://github.com/PolnerA), [@Timwi](https://github.com/Timwi), [@josh-](https://github.com/josh-), [@doggy8088](https://github.com/doggy8088), [@mharen](https://github.com/mharen), [@Tragen](https://github.com/Tragen), [@HolyOne](https://github.com/HolyOne), [@gfoidl](https://github.com/gfoidl), [@RamonaFrickCH](https://github.com/RamonaFrickCH), [@koaqiu](https://github.com/koaqiu), [@hbdbim](https://github.com/hbdbim), [@gliljas](https://github.com/gliljas)
 
 ***
 
