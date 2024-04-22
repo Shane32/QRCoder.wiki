@@ -12,12 +12,13 @@
 - [Update] Updated the allowed character set for contacts/addresses in `PayloadGenerator.SwissQRCode` (PR [#432](https://github.com/codebude/QRCoder/pull/432))
 - [Update] Updated the valid country code list by `XK` for contacts/addresses in `PayloadGenerator.SwissQRCode` (PR [#497](https://github.com/codebude/QRCoder/pull/497))
 - [Bugfix] Changed linebreak behaviour after `StrdBkgInf`-field in `PayloadGenerator.SwissQRCode` as it is additional instead of optional since SwissQRCode standard version 2.2 (PR [#411](https://github.com/codebude/QRCoder/pull/411))
+- [Bugfix] Fixed bug in placement of finder patterns in `ArtQrCode`-renderer that occured when quietzones should be drawn and a custom `finderPatternImage` was set at the same time (PR [#474](https://github.com/codebude/QRCoder/pull/474))
 - [Bugfix] Fixed use of `pixelSizeFactor` in `ArtQrCode`-renderer, which had no effect before (PR [#408](https://github.com/codebude/QRCoder/pull/408))
 - [Bugfix] `PayloadGenerator.Url` didn't handle upper-case input correctly (PR [#447](https://github.com/codebude/QRCoder/pull/447))
 - [Bugfix] Fixed bug in `ASCIIQRCode` renderer that lead to mirrored/false rendering of ASCII QR codes (PR [#476](https://github.com/codebude/QRCoder/pull/476))
 - [Bugfix] Added missing url encoding of the issuer field in `OneTimePassword` payload generator (PR [#391](https://github.com/codebude/QRCoder/pull/391))
 
-Thanks for PRs and support to: [@Shane32](https://github.com/Shane32), [@MarkusG](https://github.com/MarkusG), [@PolnerA](https://github.com/PolnerA), [@Timwi](https://github.com/Timwi), [@josh-](https://github.com/josh-), [@doggy8088](https://github.com/doggy8088), [@mharen](https://github.com/mharen), [@Tragen](https://github.com/Tragen), [@HolyOne](https://github.com/HolyOne), [@gfoidl](https://github.com/gfoidl), [@RamonaFrickCH](https://github.com/RamonaFrickCH)
+Thanks for PRs and support to: [@Shane32](https://github.com/Shane32), [@MarkusG](https://github.com/MarkusG), [@PolnerA](https://github.com/PolnerA), [@Timwi](https://github.com/Timwi), [@josh-](https://github.com/josh-), [@doggy8088](https://github.com/doggy8088), [@mharen](https://github.com/mharen), [@Tragen](https://github.com/Tragen), [@HolyOne](https://github.com/HolyOne), [@gfoidl](https://github.com/gfoidl), [@RamonaFrickCH](https://github.com/RamonaFrickCH), [@koaqiu](https://github.com/koaqiu)
 
 ***
 
