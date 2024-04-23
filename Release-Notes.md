@@ -18,6 +18,7 @@
 - [Bugfix] `PayloadGenerator.Url` didn't handle upper-case input correctly (PR [#447](https://github.com/codebude/QRCoder/pull/447))
 - [Bugfix] Fixed bug in `ASCIIQRCode` renderer that lead to mirrored/false rendering of ASCII QR codes (PR [#476](https://github.com/codebude/QRCoder/pull/476))
 - [Bugfix] Added missing url encoding of the issuer field in `OneTimePassword` payload generator (PR [#391](https://github.com/codebude/QRCoder/pull/391))
+- [Bugfix] Fixed 300 byte limit validator in PaymentOrder payload generator. Now only mandatory fields will be inspected. (PR [#498](https://github.com/codebude/QRCoder/pull/498))
 
 Thanks for PRs and support to: [@Shane32](https://github.com/Shane32), [@MarkusG](https://github.com/MarkusG), [@PolnerA](https://github.com/PolnerA), [@Timwi](https://github.com/Timwi), [@josh-](https://github.com/josh-), [@doggy8088](https://github.com/doggy8088), [@mharen](https://github.com/mharen), [@Tragen](https://github.com/Tragen), [@HolyOne](https://github.com/HolyOne), [@gfoidl](https://github.com/gfoidl), [@RamonaFrickCH](https://github.com/RamonaFrickCH), [@koaqiu](https://github.com/koaqiu), [@hbdbim](https://github.com/hbdbim), [@gliljas](https://github.com/gliljas)
 
