@@ -33,7 +33,7 @@ The following table gives an overview of which renderer is available on which ta
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 |QRCode|Bitmap-object (System.Drawing.Bitmap)|✔|✔|✔|✔|❌|✔|❌|✔|
 |AsciiQrCode|String (QR Code encoded as ASCII chars)|✔|✔|✔|✔|✔|✔|✔|✔|
-|Base64QRCode|String (QR Code encoded as Base64)|✔|✔|✔|✔|❌|✔|❌|✔|
+|Base64QRCode|String (QR Code encoded as Base64)|✔|✔|✔|✔|✔<sup>(1)</sup>|✔|❌|✔|
 |BitmapByteQRCode|Byte-Array containing raw Bitmap|✔|✔|✔|✔|✔|✔|✔|✔|
 |PngByteQRCode|Byte-Array containing raw PNG image|✔|✔|✔|✔|✔|✔|✔|✔|
 |SvgQRCode|String (QR Coded as SVG vector graphic)|✔|✔|✔|✔|✔|✔|❌|✔|
@@ -42,6 +42,9 @@ The following table gives an overview of which renderer is available on which ta
 |PostscriptQRCode|String (QR code encoded as PS/EPS string.)|✔|✔|✔|✔|✔|✔|❌|✔|
 |PdfByteQRCode|Byte-Array containing raw PDF document|✔|✔|✔|✔|❌|✔|❌|✔|
 |ArtQRCode|Bitmap-object (System.Drawing.Bitmap)|✔|✔|✔|✔|❌|✔|❌|✔|
+
+<sup>(1)</sup> *On platforms other than Windows only PNG is supported in Base64QRCode*
+
 
 ## 2.1 QRCode-Renderer in detail
 **Classname/Classfile:** QRCode/QRCode.cs
