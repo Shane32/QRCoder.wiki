@@ -8,6 +8,20 @@
 
 ***
 
+## 1.5.1
+|Released on|Status|Link|
+|---|---|---|
+|2024-04-27|`Live`|[Nuget](https://www.nuget.org/packages/QRCoder/1.5.1)|
+
+### Notes
+- [Bugfix] The `SupportedOSPlatformAttribute` attributes were missing in the 1.5.0 build. Fixed build steps in workflows. (PRs [#504](https://github.com/codebude/QRCoder/pull/504), [#505](https://github.com/codebude/QRCoder/pull/505))
+- [Note] Added automated API approval tests to ensure that all changes to the public APIs are deliberate and documented (PR [#504](https://github.com/codebude/QRCoder/pull/504))
+
+Special thanks for PRs and support goes to: [@Shane32](https://github.com/Shane32) and the [GraphQL for .NET](https://github.com/graphql-dotnet/graphql-dotnet) project.
+
+***
+
+## 1.5.0
 |Released on|Status|Link|
 |---|---|---|
 |2024-04-26|`Live`|[Nuget](https://www.nuget.org/packages/QRCoder/1.5.0)|
