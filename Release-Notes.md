@@ -1,10 +1,12 @@
-## X.X.X
+## 1.5.2
 |Released on|Status|Link|
 |---|---|---|
 |????-??-??|`In development`|[Github package](https://github.com/codebude/QRCoder/packages)|
 
 ### Notes
-*Work in progress*
+- [Note] Added performance benchmark project to ensure that future enhancement don't affect performance negatively (PR [#508](https://github.com/codebude/QRCoder/pull/508))
+
+Special thanks for PRs and support goes to: [@Shane32](https://github.com/Shane32)
 
 ***
 
