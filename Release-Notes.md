@@ -4,7 +4,7 @@
 |????-??-??|`In development`|[Github package](https://github.com/codebude/QRCoder/packages)|
 
 ### Notes
-- [Note] Added performance benchmark project to ensure that future enhancement don't affect performance negatively (PR [#508](https://github.com/codebude/QRCoder/pull/508))
+- [Note] Added performance benchmark project to ensure that future enhancement don't affect performance negatively (PRs [#508](https://github.com/codebude/QRCoder/pull/508), [#510](https://github.com/codebude/QRCoder/pull/510))
 
 Special thanks for PRs and support goes to: [@Shane32](https://github.com/Shane32)
 
