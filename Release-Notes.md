@@ -4,9 +4,10 @@
 |????-??-??|`In development`|[Github package](https://github.com/codebude/QRCoder/packages)|
 
 ### Notes
+- [Enhancement] Huge performance (runtime and memory) optimization in `QrCodeGenerator` (PR [#509](https://github.com/codebude/QRCoder/pull/509))
 - [Note] Added performance benchmark project to ensure that future enhancement don't affect performance negatively (PRs [#508](https://github.com/codebude/QRCoder/pull/508), [#510](https://github.com/codebude/QRCoder/pull/510))
 
-Special thanks for PRs and support goes to: [@Shane32](https://github.com/Shane32)
+Special thanks for PRs and support goes to: [@Shane32](https://github.com/Shane32), [@gfoidl](https://github.com/gfoidl)
 
 ***
 
