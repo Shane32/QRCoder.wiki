@@ -6,7 +6,7 @@
 ### Notes
 - [Enhancement] Huge performance (runtime and memory) optimization in `QrCodeGenerator` (PRs [#509](https://github.com/codebude/QRCoder/pull/509), [#519](https://github.com/codebude/QRCoder/pull/519), [#520](https://github.com/codebude/QRCoder/pull/520), [#521](https://github.com/codebude/QRCoder/pull/521), [#524](https://github.com/codebude/QRCoder/pull/524))
 - [Enhancement] Added ECC level mismatch detection when using payloads from payload generator (PR [#526](https://github.com/codebude/QRCoder/pull/526))
-- [Refactoring] Restructured `QRCodeGenerator` classes into separate files for better manageability (PR [#516](https://github.com/codebude/QRCoder/pull/516))
+- [Refactoring] Restructured `QRCodeGenerator` classes into separate files and partially restructured code for better manageability (PRs [#516](https://github.com/codebude/QRCoder/pull/516), [#528](https://github.com/codebude/QRCoder/pull/528))
 - [Refactoring] Improved code documentation by adding comments to generator methods (PR [#517](https://github.com/codebude/QRCoder/pull/517))
 - [Note] Added performance benchmark project to ensure that future enhancement don't affect performance negatively (PRs [#508](https://github.com/codebude/QRCoder/pull/508), [#510](https://github.com/codebude/QRCoder/pull/510))
 
