@@ -420,11 +420,10 @@ Use this payload type if you want to share payment contact information and/or ba
 #### How to use it - simple way
 
 ```csharp
-Girocode generator = new Girocode("DE33100205000001194700", "BFSWDE33BER", "Wikimedia", 1337.99m);
-string payload = generator.ToString();
+var payload = new Girocode("DE33100205000001194700", "BFSWDE33BER", "Wikimedia", 1337.99m);
 
 QRCodeGenerator qrGenerator = new QRCodeGenerator();
-QRCodeData qrCodeData = qrGenerator.CreateQrCode(payload, QRCodeGenerator.ECCLevel.M);
+QRCodeData qrCodeData = qrGenerator.CreateQrCode(payload);
 QRCode qrCode = new QRCode(qrCodeData);
 var qrCodeAsBitmap = qrCode.GetGraphic(20);
 ```
@@ -798,11 +797,6 @@ var payload = new PayloadGenerator.SlovenianUpnQr(payerName, payerAddress, payer
                                     recipientSiModel, recipientSiReference, 
                                     code);
 
-QRCodeData qrCodeData = qrGenerator.CreateQrCode(payload.ToString(), QRCodeGenerator.ECCLevel.M, 
-                                     false, false, 
-                                     QRCodeGenerator.EciMode.Iso8859_2,
-                                     15);
-//or overloaded method                                     
 QRCodeData qrCodeData = qrGenerator.CreateQrCode(payload);
 
 QRCode qrCode = new QRCode(qrCodeData);
@@ -894,11 +888,10 @@ SwissQrCode.AdditionalInformation additionalInformation = new SwissQrCode.Additi
 SwissQrCode.Currency currency = SwissQrCode.Currency.CHF;
 decimal amount = 100.25m;
 
-SwissQrCode generator = new SwissQrCode(iban, currency, contactGeneral, additionalInformation, reference, null, amount, null, null);
-string payload = generator.ToString();
+SwissQrCode payload = new SwissQrCode(iban, currency, contactGeneral, additionalInformation, reference, null, amount, null, null);
 
 QRCodeGenerator qrGenerator = new QRCodeGenerator();
-QRCodeData qrCodeData = qrGenerator.CreateQrCode(payload, QRCodeGenerator.ECCLevel.M, forceUtf8: true);
+QRCodeData qrCodeData = qrGenerator.CreateQrCode(payload);
 QRCode qrCode = new QRCode(qrCodeData);
 var qrCodeAsBitmap = qrCode.GetGraphic(20, Color.Black, Color.White, (Bitmap)Bitmap.FromFile(Application.StartupPath + "\\CH-Kreuz_7mm.png"), 14, 1);
 ```
