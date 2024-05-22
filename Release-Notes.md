@@ -1,4 +1,4 @@
-## 1.5.2
+## 1.6.0
 |Released on|Status|Link|
 |---|---|---|
 |????-??-??|`In development`|[Github package](https://github.com/codebude/QRCoder/packages)|
