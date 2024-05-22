@@ -13,7 +13,7 @@
 ### Breaking Changes:
 - If the function `GenerateQrCode(payload, eccLevel)` is called and the payload has set an ECC level "X" that differs from the ECC level from the parameter `eccLevel`, the QRCoder now throws an `ArgumentOutOfRangeException` to prevent the contract violation in the context of the payload. (Previously, the EccLevel was taken from `eccLevel` parameter without further checking, which in the worst case could lead to unreadable payloads.)
 
-Special thanks for PRs and support goes to: [@Shane32](https://github.com/Shane32), [@gfoidl](https://github.com/gfoidl)
+Special thanks for PRs and support goes to: [@Shane32](https://github.com/Shane32), [@gfoidl](https://github.com/gfoidl), [@csturm83](https://github.com/csturm83)
 
 ***
 
