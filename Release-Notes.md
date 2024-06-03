@@ -12,6 +12,7 @@
 - [Refactoring] Restructured `PayloadGenerator` classes into separate files for better manageability (PR [#556](https://github.com/codebude/QRCoder/pull/556))
 - [Refactoring] Improved code documentation by adding comments to generator methods (PR [#517](https://github.com/codebude/QRCoder/pull/517))
 - [Refactoring] Refactored and cleaned up the (needed for backwards compatibility) Stream- and String extension methods (PR [#534](https://github.com/codebude/QRCoder/pull/534))
+- [Refactoring] Added nullable reference type (NRT) metadata to all possible members (PR [#559](https://github.com/codebude/QRCoder/pull/559))
 - [Note] Added performance benchmark project to ensure that future enhancement don't affect performance negatively (PRs [#508](https://github.com/codebude/QRCoder/pull/508), [#510](https://github.com/codebude/QRCoder/pull/510))
 
 ### Breaking Changes:
