@@ -320,7 +320,7 @@ using (InMemoryRandomAccessStream stream = new InMemoryRandomAccessStream())
 ```
 
 #### Parameter table
-There are two overloads:
+There are three overloads:
 
 **Overload 1** *(Return type: byte[])*
 
@@ -336,6 +336,17 @@ There are two overloads:
 |pixelsPerModule|int||The pixel size each b/w module is drawn|
 |darkColorRgba|byte[]||The color of the dark modules, as RGB(A) array|
 |lightColorRgba|byte[]||The color of the light modules, as RGB(A) array|
+|drawQuietZones|bool|`true`|If true a white border is drawn around the whole QR Code|
+
+
+**Overload 3** *(Return type: byte[])*  
+<sup>Not available under NET_STANDARD_1_3</sup>
+
+|Parameter name|Type|Default|Description|
+|---|---|---|---|
+|pixelsPerModule|int||The pixel size each b/w module is drawn|
+|darkColor|Color||The color of the dark/black modules|
+|lightColor|Color||The color of the light/white modules|
 |drawQuietZones|bool|`true`|If true a white border is drawn around the whole QR Code|
 
 
