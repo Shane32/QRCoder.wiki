@@ -15,6 +15,7 @@
 - [Refactoring] Refactored and cleaned up the (needed for backwards compatibility) Stream- and String extension methods (PR [#534](https://github.com/codebude/QRCoder/pull/534))
 - [Refactoring] Added nullable reference type (NRT) metadata to all possible members (PR [#559](https://github.com/codebude/QRCoder/pull/559))
 - [Refactoring] Removed not longer necessary framework overrides in project files (PR [#560](https://github.com/codebude/QRCoder/pull/560))
+- [Refactoring] Reformatted code and added `dotnet format` toolchain (PR [#562](https://github.com/codebude/QRCoder/pull/562)) 
 - [Note] Added performance benchmark project to ensure that future enhancement don't affect performance negatively (PRs [#508](https://github.com/codebude/QRCoder/pull/508), [#510](https://github.com/codebude/QRCoder/pull/510))
 
 ### Breaking Changes:
