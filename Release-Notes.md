@@ -28,7 +28,7 @@
 - <kbd>class</kbd> `QRCoder.Extensions.StringValueAttribute`
 
 
-Special thanks for PRs and support goes to: [@Shane32](https://github.com/Shane32), [@gfoidl](https://github.com/gfoidl), [@csturm83](https://github.com/csturm83)
+Special thanks for PRs and support goes to: [@Shane32](https://github.com/Shane32), [@gfoidl](https://github.com/gfoidl), [@csturm83](https://github.com/csturm83), [@Apflkuacha](https://github.com/Apflkuacha)
 
 ***
 
