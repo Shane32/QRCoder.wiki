@@ -5,6 +5,7 @@
 
 ### Notes
 - [Enhancement] Huge performance (runtime and memory) optimization in `QrCodeGenerator` (PRs [#509](https://github.com/codebude/QRCoder/pull/509), [#519](https://github.com/codebude/QRCoder/pull/519), [#520](https://github.com/codebude/QRCoder/pull/520), [#521](https://github.com/codebude/QRCoder/pull/521), [#524](https://github.com/codebude/QRCoder/pull/524), [#530](https://github.com/codebude/QRCoder/pull/530), [#532](https://github.com/codebude/QRCoder/pull/532))
+- [Enhancement] Major performance (runtime and memory) optimization in `BitmapByteQRCode` (PR [#566](https://github.com/codebude/QRCoder/pull/566))
 - [Enhancement] Added ECC level mismatch detection when using payloads from payload generator (PR [#526](https://github.com/codebude/QRCoder/pull/526))
 - [Enhancement] Implementation of encoding constraints (EccLevel, EciMode) in SwissQRCode and GiroCode payloads to enforce that the payloads comply with the specifications of the respective standards (PR [#533](https://github.com/codebude/QRCoder/pull/533))
 - [Enhancement] Added support for trimming (`IsTrimmable` project property) (PR [#539](https://github.com/codebude/QRCoder/pull/539))
