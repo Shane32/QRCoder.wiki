@@ -14,6 +14,8 @@
 - [Enhancement] Updated the Bitmap header from BITMAPCOREHEADER to BITMAPINFOHEADER in `BitmapByteQRCode` (PR [#565](https://github.com/codebude/QRCoder/pull/565))
 - [Refactoring] Restructured `QRCodeGenerator` classes into separate files and partially restructured code for better manageability (PRs [#516](https://github.com/codebude/QRCoder/pull/516), [#528](https://github.com/codebude/QRCoder/pull/528), [#531](https://github.com/codebude/QRCoder/pull/531))
 - [Refactoring] Restructured `PayloadGenerator` classes into separate files for better manageability (PR [#556](https://github.com/codebude/QRCoder/pull/556))
+- [Refactoring] Restructured the `PayloadGeneratorTests` into separate files for better manageability (PR [#569](https://github.com/codebude/QRCoder/pull/569))
+- [Refactoring] Removed category attribute from tests as it is no longer used/useful (PR [#568](https://github.com/codebude/QRCoder/pull/568))
 - [Refactoring] Improved code documentation by adding comments to generator methods (PR [#517](https://github.com/codebude/QRCoder/pull/517))
 - [Refactoring] Refactored and cleaned up the (needed for backwards compatibility) Stream- and String extension methods (PR [#534](https://github.com/codebude/QRCoder/pull/534))
 - [Refactoring] Added nullable reference type (NRT) metadata to all possible members (PR [#559](https://github.com/codebude/QRCoder/pull/559))
