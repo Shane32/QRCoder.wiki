@@ -1,7 +1,12 @@
-## 1.6.0
+## 1.6.X
 |Released on|Status|Link|
 |---|---|---|
 |????-??-??|`In development`|[Github package](https://github.com/codebude/QRCoder/packages)|
+
+## 1.6.0
+|Released on|Status|Link|
+|---|---|---|
+|2024-06-30|`Live`|[Nuget](https://www.nuget.org/packages/QRCoder/1.6.0)|
 
 ### Notes
 - [Enhancement] Huge performance (runtime and memory) optimization in `QrCodeGenerator` (PRs [#509](https://github.com/codebude/QRCoder/pull/509), [#519](https://github.com/codebude/QRCoder/pull/519), [#520](https://github.com/codebude/QRCoder/pull/520), [#521](https://github.com/codebude/QRCoder/pull/521), [#524](https://github.com/codebude/QRCoder/pull/524), [#530](https://github.com/codebude/QRCoder/pull/530), [#532](https://github.com/codebude/QRCoder/pull/532))
