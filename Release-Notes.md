@@ -3,6 +3,10 @@
 |---|---|---|
 |????-??-??|`In development`|[Github package](https://github.com/codebude/QRCoder/packages)|
 
+### Notes
+Work in progress...
+
+
 ## 1.6.0
 |Released on|Status|Link|
 |---|---|---|
