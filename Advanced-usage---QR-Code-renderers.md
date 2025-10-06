@@ -31,7 +31,7 @@ The following table gives an overview of which renderer is available on which ta
 
 | Name | Output Format | .NET3.5+ | .NET4.0+ | .NET5.0 | .NET5.0-windows | .NET6.0 | .NET6.0-windows | .NETStandard1.3+ | .NETStandard2.0+ |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-|QRCode|Bitmap-object (System.Drawing.Bitmap)|✔|✔|✔|✔|❌|✔|❌|✔|
+|QRCode|Bitmap-object (System.Drawing.Bitmap)|✔|✔|✔|✔|✔|✔|❌|✔|
 |AsciiQrCode|String (QR Code encoded as ASCII chars)|✔|✔|✔|✔|✔|✔|✔|✔|
 |Base64QRCode|String (QR Code encoded as Base64)|✔|✔|✔|✔|✔<sup>(1)</sup>|✔|❌|✔|
 |BitmapByteQRCode|Byte-Array containing raw Bitmap|✔|✔|✔|✔|✔|✔|✔|✔|
@@ -41,7 +41,7 @@ The following table gives an overview of which renderer is available on which ta
 |XamlQRCode (via [QRCoder.Xaml](https://www.nuget.org/packages/QRCoder.Xaml) nuget-package)|DrawingImage (for usage in WPF, Silverlight, etc.)|✔|✔|❌|✔|❌|✔|❌|❌|
 |PostscriptQRCode|String (QR code encoded as PS/EPS string.)|✔|✔|✔|✔|✔|✔|❌|✔|
 |PdfByteQRCode|Byte-Array containing raw PDF document|✔|✔|✔|✔|✔|✔|✔|✔|
-|ArtQRCode|Bitmap-object (System.Drawing.Bitmap)|✔|✔|✔|✔|❌|✔|❌|✔|
+|ArtQRCode|Bitmap-object (System.Drawing.Bitmap)|✔|✔|✔|✔|✔|✔|❌|✔|
 
 <sup>(1)</sup> *On platforms other than Windows only PNG is supported in Base64QRCode*
 
