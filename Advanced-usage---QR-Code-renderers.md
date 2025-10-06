@@ -44,7 +44,8 @@ The following table gives an overview of which renderer is available on which ta
 |ArtQRCode|Bitmap-object (System.Drawing.Bitmap)|✔|✔|✔|✔|✔<sup>(2)</sup>|✔|❌|✔|
 
 <sup>(1)</sup> *On platforms other than Windows only PNG is supported in Base64QRCode*
-<sup>(2)</sup> *Only supported on Windows
+
+<sup>(2)</sup> *Only supported on Windows*
 
 ## 2.1 QRCode-Renderer in detail
 **Classname/Classfile:** QRCode/QRCode.cs
