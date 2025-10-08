@@ -1,10 +1,6 @@
-## 1.6.X
-|Released on|Status|Link|
-|---|---|---|
-|????-??-??|`In development`|[Github package](https://github.com/codebude/QRCoder/packages)|
+## 1.6.X and newer
 
-### Notes
-Work in progress...
+Please refer to https://github.com/Shane32/QRCoder/releases for release notes
 
 
 ## 1.6.0
