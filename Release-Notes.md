@@ -1,4 +1,4 @@
-## 1.6.X and newer
+## 1.7.0 and newer
 
 Please refer to https://github.com/Shane32/QRCoder/releases for release notes
 
