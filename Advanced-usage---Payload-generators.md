@@ -656,7 +656,7 @@ There is no right or wrong formatting of the given phonenumber. Type the number 
 **Classname/Classfile:** RussiaPaymentOrder / PayloadGenerator.cs
 
 #### When to use?
-Use it to generate QR codes for payments in Russia that are compliant to the standard ГОСТ Р 56042-2014.
+Use it to generate Russian payment QR codes in the GOST R 56042-2014 format.
 
 #### How to use it - simple way
 
@@ -667,10 +667,9 @@ var bankName = "ОАО \"БАНК\"";
 var name = "ООО «Три кита»";
 var correspAcc = "30101810965770000413";
 var generator = new PayloadGenerator.RussiaPaymentOrder(name, account, bankName, bic, correspAcc);
-string payload = generator.ToString();
+byte[] payload = generator.ToBytes();
 
-QRCodeGenerator qrGenerator = new QRCodeGenerator();
-QRCodeData qrCodeData = qrGenerator.CreateQrCode(payload, QRCodeGenerator.ECCLevel.Q);
+QRCodeData qrCodeData = QRCodeGenerator.GenerateQrCode(payload, QRCodeGenerator.ECCLevel.Q);
 QRCode qrCode = new QRCode(qrCodeData);
 var qrCodeAsBitmap = qrCode.GetGraphic(3);
 ```
@@ -687,13 +686,13 @@ Description: Generates a RussiaPaymentOrder configuration QR code payload.
 |personalAcc|string||Beneficiary account number (Номер счета получателя платежа)|
 |bankName|string||Name of the beneficiary's bank (Наименование банка получателя платежа)|
 |BIC|string||BIC (БИК)|
-|correspAcc|string|null|Box number / account payee's bank (Номер кор./сч. банка получателя платежа)|
+|correspAcc|string||Correspondent account of the payee's bank (Номер кор./сч. банка получателя платежа)|
 |optionalFields|OptionalFields|null|Optional additional fields/information|
 |characterSet|CharacterSets|CharacterSets.utf_8|Encoding of the payload string|
 
 #### Good to know
-- If CharacterSets was set to windows-1251 or koi8-r you should use ToBytes() instead of ToString() and pass the byte-array directly to CreateQrCode()!
-- The maximum length of a RussiaPaymentOrder is 300 byte as defined by the offical standard. Thus it isn't possible to use all additional fields at the same time.
+- Pass the result of `ToBytes()` to the byte-array overload of `GenerateQrCode()` for UTF-8, Windows-1251, and KOI8-R. This preserves the bytes in the character set declared in the payment header.
+- The standard limits the mandatory fields to 300 characters. Releases that enforce this as a 300-byte limit can reject longer UTF-8 text. Optional fields count toward the capacity of the QR code.
 
 ***
 
